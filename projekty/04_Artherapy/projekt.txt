@@ -4,6 +4,7 @@
 #
 # DOPLŇ: rok focení (řádek „Rok:“). Pokud chceš, uprav název nebo podtitul.
 
+Pořadí: 1
 Název: Ivana · artherapy.cz
 Podtitul: Portréty pro web terapeutky Ivany
 Obor: Portrétní fotografie
