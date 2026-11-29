@@ -274,6 +274,7 @@
     if (!sec) return;
     sec.hidden = !list.length;
     if ($("navProj")) $("navProj").hidden = !list.length;
+    $("prGrid").classList.toggle("is-odd", list.length % 2 === 1); /* lichý počet: první projekt přes celou šířku */
     $("prGrid").innerHTML = list.map(function (p) {
       var meta = [p.field, p.year].filter(Boolean).join(" · ");
       return '<a class="pr-card" href="projekty/' + encodeURIComponent(p.id) + '/">' +

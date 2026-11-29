@@ -733,3 +733,13 @@ figcaption span{font-size:.875rem}
 @media (min-width:701px){
   .hp-slide img,.hp-slide.is-side img{height:calc(100svh - var(--head-h));min-height:520px;max-height:1200px}
 }
+
+/* ---------- Projekty: při lichém počtu je první projekt přes celou šířku (žádná osamocená karta na konci) ---------- */
+@media (min-width:641px){
+  .pr-grid.is-odd>.pr-card:first-child{grid-column:1 / -1}
+  .pr-grid.is-odd>.pr-card:first-child .pr-img{aspect-ratio:21 / 9}
+  .pr-grid.is-odd>.pr-card:first-child .pr-txt b{font-size:2.1rem}
+}
+/* ---------- Recenze: karty vyplní šířku podle počtu (2 recenze = 2 sloupce přes celou šířku) ---------- */
+.rev-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+@media (max-width:600px){.rev-grid{grid-template-columns:minmax(0,1fr)}}
