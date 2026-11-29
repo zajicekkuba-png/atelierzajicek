@@ -727,3 +727,9 @@ figcaption span{font-size:.875rem}
 @media (min-width:1800px){
   .hp-slide img,.hp-slide.is-side img{height:min(80vh,920px)}
 }
+
+/* ---------- Úvod vyplní celou první obrazovku (počítač): výška okna minus hlavička ---------- */
+:root{--head-h:67px}
+@media (min-width:701px){
+  .hp-slide img,.hp-slide.is-side img{height:calc(100svh - var(--head-h));min-height:520px;max-height:1200px}
+}
