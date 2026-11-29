@@ -198,7 +198,7 @@ def process(path, cat, proj, proj_title, img_dir, names=None):
 # ---------- Projekty: složka projekty/<nazev>/ s projekt.txt a fotkami -> podstránka /projekty/<nazev>/ ----------
 PROJ_SRC = ROOT / "projekty"
 SITE_URL = "https://atelierzajicek.cz"
-FIELDS = {"nazev": "title", "název": "title", "podtitul": "sub", "rok": "year", "klient": "client",
+FIELDS = {"pořadí": "order", "poradi": "order", "nazev": "title", "název": "title", "podtitul": "sub", "rok": "year", "klient": "client",
           "obor": "field", "role": "role", "obal": "cover", "popis": "desc"}
 
 def esc(s):
@@ -341,8 +341,15 @@ def build_projects(img_dir, css):
         if meta.get("cover"):
             want = norm(meta["cover"])
             cover = next((p for p in imgs if norm(p["file"]) == want), cover)
-        projects.append({"id": pid, "meta": meta, "text": text, "imgs": imgs, "cover": cover, "files": files})
+        projects.append({"id": pid, "meta": meta, "text": text, "imgs": imgs, "cover": cover, "files": files, "fold": split_order(folder.name)[0]})
 
+    # Pořadí: řádek „Pořadí: 1“ v projekt.txt (dá se upravit i z mobilu), jinak číslo na začátku názvu složky.
+    def _order(pr):
+        try:
+            return int(re.sub(r"\D", "", pr["meta"].get("order", "")) or pr["fold"])
+        except ValueError:
+            return pr["fold"]
+    projects.sort(key=_order)
     for i, pr in enumerate(projects):
         m, cover = pr["meta"], pr["cover"]
         nxt = projects[(i + 1) % len(projects)] if len(projects) > 1 else None
