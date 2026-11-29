@@ -1,6 +1,7 @@
 Název: Morphies
 Podtitul: Krabička na sušenky pro soutěž Model Young Package
 Obor: Obalový design
+Rok: 2025
 Role: Koncept, konstrukce obalu a vizuál
 Obal: 1_titulni.jpg
 ---
