@@ -720,3 +720,10 @@ figcaption span{font-size:.875rem}
   .pj-row{flex-direction:column;gap:12px;max-width:none!important}
   .pj-row .pj-img{flex:none!important;width:100%}
 }
+
+/* ---------- Responzivita: větší dotykové plochy a velké monitory ---------- */
+.hp-dot{height:32px}
+.c-rows dd a{display:inline-block;padding-block:6px}
+@media (min-width:1800px){
+  .hp-slide img,.hp-slide.is-side img{height:min(80vh,920px)}
+}
