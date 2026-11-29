@@ -5,6 +5,7 @@
 #
 # DOPLŇ: rok focení (řádek „Rok:“).
 
+Pořadí: 2
 Název: TOAST ateliér
 Podtitul: Reportáž z ateliéru Lukáše Staše a Miloše Tomana
 Obor: Reportážní fotografie
