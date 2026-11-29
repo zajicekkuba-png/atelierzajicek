@@ -9,7 +9,7 @@ Podtitul: Portréty pro web terapeutky Ivany
 Obor: Portrétní fotografie
 Klient: artherapy.cz
 Role: Koncept, focení v ateliéru a postprodukce
-Rok: 
+Rok: 2026
 Obal: 1_titulni.jpg
 ---
 Ivana se věnuje terapiím a potřebovala portréty pro svůj web artherapy.cz. Fotky měly působit přirozeně a autenticky, aby z nich byla cítit její osobnost a aby klientům, kteří ji ještě neznají, ukázaly, s kým budou mluvit.
