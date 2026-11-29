@@ -1,4 +1,4 @@
-# PROJEKT: TOAST ateliér
+l# PROJEKT: TOAST ateliér
 # Pořadí fotek: číslo na začátku názvu (1_, 2_, 3_ …). První fotka je titulní.
 # Popisky pod fotkami jsou v souboru nazvy.txt.
 # Řádky začínající # se na webu nezobrazí. Text pod čárou --- klidně přepiš.
@@ -11,7 +11,7 @@ Podtitul: Reportáž z ateliéru Lukáše Staše a Miloše Tomana
 Obor: Reportážní fotografie
 Klient: TOAST ateliér
 Role: Focení a postprodukce
-Rok: 
+Rok: 2026
 Obal: 1_titulni.jpg
 ---
 TOAST je ateliér Lukáše Staše a Miloše Tomana. Fotil jsem je přímo při tvorbě i s hotovými díly. Cílem bylo zachytit, jak jejich práce vzniká, a ne jen to, jak vypadá na zdi.
