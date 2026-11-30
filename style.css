@@ -761,3 +761,8 @@ figcaption span{font-size:.875rem}
   .hero-photo.has-slides .hp-dot span{background:rgba(255,255,255,.55)}
   .hero-photo.has-slides .hp-dot span::after{background:#fff}
 }
+
+/* ---------- Drobnosti ---------- */
+::selection{background:var(--green);color:#fff}
+.c-rows div{align-items:center}
+.lb-back:hover svg{transform:rotate(90deg)}
