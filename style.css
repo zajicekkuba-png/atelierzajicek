@@ -743,3 +743,18 @@ figcaption span{font-size:.875rem}
 /* ---------- Recenze: karty vyplní šířku podle počtu (2 recenze = 2 sloupce přes celou šířku) ---------- */
 .rev-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 @media (max-width:600px){.rev-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Mobil: fotka a text úvodu se vejdou na první obrazovku ----------
+   Fotka se přizpůsobí výšce displeje, pod ní nadpis, podtitul a odkazy. */
+@media (max-width:700px){
+  :root{--head-h-m:57px}
+  .hero-photo.has-slides{display:flex;flex-direction:column;height:calc(100svh - var(--head-h-m));min-height:500px;background:none}
+  .hero-photo.has-slides .hp-slides{flex:1;min-height:220px;position:relative}
+  .hero-photo.has-slides .hp-slide{position:absolute;inset:0}
+  .hero-photo.has-slides .hp-slide picture{display:block;height:100%}
+  .hero-photo.has-slides .hp-slide img{height:100%;min-height:0;aspect-ratio:auto;object-fit:cover}
+  .hero-photo.has-slides .hp-text{position:static;padding:20px 20px 22px}
+  .hero-photo.has-slides .hp-text h1{font-size:clamp(2rem,9.5vw,2.5rem)}
+  .hero-photo.has-slides .hp-text .hero-sub{font-size:.95rem;margin-top:10px}
+  .hero-photo.has-slides .hp-text .actions{margin-top:14px}
+}
