@@ -744,17 +744,20 @@ figcaption span{font-size:.875rem}
 .rev-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 @media (max-width:600px){.rev-grid{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- Mobil: fotka a text úvodu se vejdou na první obrazovku ----------
-   Fotka se přizpůsobí výšce displeje, pod ní nadpis, podtitul a odkazy. */
+/* ---------- Mobil: fotka přes celou první obrazovku, text dole přes fotku ----------
+   Fotka vyplní výšku displeje, nadpis a odkazy leží dole na jemném ztmavení bílým písmem, čárky prezentace pod nimi. */
 @media (max-width:700px){
   :root{--head-h-m:57px}
-  .hero-photo.has-slides{display:flex;flex-direction:column;height:calc(100svh - var(--head-h-m));min-height:500px;background:none}
-  .hero-photo.has-slides .hp-slides{flex:1;min-height:220px;position:relative}
-  .hero-photo.has-slides .hp-slide{position:absolute;inset:0}
-  .hero-photo.has-slides .hp-slide picture{display:block;height:100%}
-  .hero-photo.has-slides .hp-slide img{height:100%;min-height:0;aspect-ratio:auto;object-fit:cover}
-  .hero-photo.has-slides .hp-text{position:static;padding:20px 20px 22px}
-  .hero-photo.has-slides .hp-text h1{font-size:clamp(2rem,9.5vw,2.5rem)}
-  .hero-photo.has-slides .hp-text .hero-sub{font-size:.95rem;margin-top:10px}
-  .hero-photo.has-slides .hp-text .actions{margin-top:14px}
+  .hero-photo.has-slides{position:relative;background:#111}
+  .hero-photo.has-slides .hp-slide img{height:calc(100svh - var(--head-h-m));min-height:480px;aspect-ratio:auto;object-fit:cover}
+  .hero-photo.has-slides::after{display:block;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.75) 100%)}
+  .hero-photo.has-slides .hp-text{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px 48px}
+  .hero-photo.has-slides .hp-text h1,.hero-photo.has-slides .hp-text .hero-sub,.hero-photo.has-slides .hp-text .hero-link{color:#fff}
+  .hero-photo.has-slides .hp-text .hero-link{border-color:#fff}
+  .hero-photo.has-slides .hp-text h1{font-size:clamp(2.1rem,10vw,2.7rem)}
+  .hero-photo.has-slides .hp-text .hero-sub{font-size:.95rem;margin-top:10px;color:rgba(255,255,255,.88)}
+  .hero-photo.has-slides .hp-text .actions{margin-top:16px}
+  .hero-photo.has-slides .hp-dots{top:auto;bottom:6px;z-index:3}
+  .hero-photo.has-slides .hp-dot span{background:rgba(255,255,255,.55)}
+  .hero-photo.has-slides .hp-dot span::after{background:#fff}
 }
