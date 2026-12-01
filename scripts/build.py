@@ -410,7 +410,7 @@ def build_projects(img_dir, css):
     {f'<a class="pj-next" href="/projekty/{nxt["id"]}/"><span>Další projekt</span><b>{nb(nxt["meta"]["title"])}</b></a>' if nxt else ''}
   </div>
 </main>
-<footer class="foot"><div class="wrap"><a class="brand" href="/"><span>Jakub</span> <b>Zajíček</b></a><span>Fotograf, videomaker a grafik</span><span>© 2026 Jakub Zajíček</span></div></footer>
+<footer class="foot"><div class="wrap"><a class="brand" href="/"><span>Jakub</span> <b>Zajíček</b></a><span>© 2026 Jakub Zajíček</span></div></footer>
 </body>
 </html>
 """
