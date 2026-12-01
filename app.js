@@ -41,7 +41,7 @@
       DATA.categories.filter(function (x) { return c[x.id]; }).map(function (x) { return { id: x.id, label: x.label, n: c[x.id] }; }));
     f.hidden = !DATA.photos.length || state.view === "list";
     $("viewtog").hidden = !DATA.photos.length;
-    f.innerHTML = defs.map(function (d) { return '<button type="button" class="chip" data-f="' + d.id + '" aria-pressed="' + (d.id === state.filter) + '">' + esc(d.label) + " <small>" + d.n + "</small></button>"; }).join("");
+    f.innerHTML = defs.map(function (d) { return '<button type="button" class="chip" data-f="' + d.id + '" aria-pressed="' + (d.id === state.filter) + '">' + "<span class=\"cl\">" + esc(d.label) + "</span></button>"; }).join("");
   }
   var MQ = window.matchMedia("(max-width:700px)");
   /* Fotky z projektu se v galerii ukáží jen jednou (první fotka), po kliknutí se otevře celý projekt. */
