@@ -798,3 +798,13 @@ figcaption span{font-size:.875rem}
 .gallery-sec .admin-bar{position:absolute;right:var(--pad,24px);top:6px;margin:0}
 .gallery-sec .g-head{padding-right:300px}
 @media (max-width:700px){.gallery-sec .admin-bar{right:20px;top:4px}.gallery-sec .g-head{padding-right:92px}}
+
+/* ---------- Minimalismus: bez formuláře, přepínače a „Nástrojů“ ---------- */
+.gallery-sec .g-head{padding-right:0}
+.contact{grid-template-columns:minmax(0,1fr)}
+.contact>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:72px;align-items:start}
+.contact>div>h2,.contact>div>.lead{grid-column:1}
+.contact>div>.c-rows{grid-column:2;grid-row:1 / span 2;margin:0}
+@media (max-width:860px){.contact>div{display:block}.contact>div>.c-rows{margin-top:8px}}
+.foot .wrap{grid-template-columns:minmax(0,1fr) auto}
+.foot .wrap>*:nth-child(2){text-align:right;font-weight:400;font-size:.875rem;color:var(--muted)}

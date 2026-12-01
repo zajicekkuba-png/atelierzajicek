@@ -63,14 +63,12 @@
       <h2>Vybrané práce</h2>
     </div>
     <div class="filters" role="group" aria-label="Filtrovat podle oboru" id="filters"></div>
-    <div class="admin-bar"><div class="viewtog" role="group" aria-label="Zobrazení galerie" id="viewtog"><button type="button" class="vt" data-v="grid" aria-pressed="true">Mřížka</button><button type="button" class="vt" data-v="list" aria-pressed="false">Podle kategorií</button></div></div>
 
     
 
     <div id="grid" class="masonry"></div>
     <div class="more" id="more"></div>
   </div>
-  <a class="skip-pf" id="skipPf" href="#o-mne">Přeskočit portfolio <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v9M3 7.5 7 11.5l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </section>
 
 <section id="projekty" class="wrap projects" hidden>
@@ -102,10 +100,6 @@
   </div>
 </section>
 
-<section class="wrap tools" aria-label="Nástroje">
-  <span class="when">Nástroje</span>
-  <p>Photoshop, Lightroom, Illustrator, InDesign, Premiere Pro, After Effects, DaVinci Resolve, Firefly, Figma, UXPin, Blender, Claude a&nbsp;ChatGPT</p>
-</section>
 
 <section id="recenze" class="wrap reviews">
   <h2>Řekli o mně</h2>
@@ -145,30 +139,10 @@
       <div><dt>Jinde</dt><dd class="c-social"><a href="https://www.instagram.com/jakub_zajicek_/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/420605105622" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/jakub-zaj%C3%AD%C4%8Dek-038086252/" target="_blank" rel="noopener">LinkedIn</a></dd></div>
     </dl>
   </div>
-  <div class="form" id="form">
-    <div class="f-body">
-      <div class="f-grid">
-        <div class="field"><label for="fName">Jméno</label><input type="text" id="fName" autocomplete="name" placeholder="Vaše jméno"></div>
-        <div class="field"><label for="fEmail">E-mail</label><input type="email" id="fEmail" autocomplete="email" placeholder="Váš e-mail"></div>
-      </div>
-      <div class="field"><label for="fSubj">Předmět</label><input type="text" id="fSubj" placeholder="O čem si chcete napsat?"></div>
-      <div class="field"><label for="fMsg">Zpráva</label><textarea id="fMsg" placeholder="Vaše zpráva"></textarea></div>
-      <p class="err" id="fErr" role="alert"></p>
-      <button type="button" class="btn btn-primary" id="fSend">Odeslat zprávu</button>
-      <p class="hint">Otevře se vaše e-mailová aplikace s předvyplněnou zprávou.</p>
-    </div>
-    <div class="done">
-      <h3 style="font-size:1.4rem">Zpráva je připravená</h3>
-      <p style="margin:0;color:var(--muted)">Otevřete e-mail, zkontrolujte ho a odešlete.</p>
-      <a class="btn btn-primary" id="fMail" href="mailto:zajicekkuba@seznam.cz">Otevřít e-mail</a>
-      <button type="button" class="btn btn-ghost" id="fCopy">Zkopírovat text zprávy</button>
-      <button type="button" class="btn btn-small" id="fBack" style="padding:0">Upravit zprávu</button>
-    </div>
-  </div>
 </section>
 </main>
 
-<footer class="foot"><div class="wrap"><a class="brand" href="#uvod"><span>Jakub</span> <b>Zajíček</b></a><span>Fotograf, videomaker a grafik</span><span>© 2026 Jakub Zajíček</span></div></footer>
+<footer class="foot"><div class="wrap"><a class="brand" href="#uvod"><span>Jakub</span> <b>Zajíček</b></a><span>© 2026 Jakub Zajíček</span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Náhled fotografie">
   <div class="lb-top">

@@ -40,7 +40,7 @@
     var defs = [{ id: "vse", label: "Všechny práce", n: DATA.photos.length }].concat(
       DATA.categories.filter(function (x) { return c[x.id]; }).map(function (x) { return { id: x.id, label: x.label, n: c[x.id] }; }));
     f.hidden = !DATA.photos.length || state.view === "list";
-    $("viewtog").hidden = !DATA.photos.length;
+    if ($("viewtog")) $("viewtog").hidden = !DATA.photos.length;
     f.innerHTML = defs.map(function (d) { return '<button type="button" class="chip" data-f="' + d.id + '" aria-pressed="' + (d.id === state.filter) + '">' + "<span class=\"cl\">" + esc(d.label) + "</span></button>"; }).join("");
   }
   var MQ = window.matchMedia("(max-width:700px)");
@@ -110,8 +110,8 @@
     m.innerHTML = vis.length < list.length ? '<button type="button" class="btn btn-ghost btn-small" id="moreBtn">Načíst další</button>' : "";
     var mb = $("moreBtn"); if (mb) mb.onclick = function () { state.shown += PAGE; renderGrid(); nbsp($("grid")); };
   }
-  function syncView() { Array.prototype.forEach.call($("viewtog").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === state.view)); }); }
-  $("viewtog").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; state.view = b.dataset.v; if (state.view === "list") state.filter = "vse"; syncView(); renderFilters(); renderGrid(); });
+  function syncView() { if (!$("viewtog")) return; Array.prototype.forEach.call($("viewtog").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === state.view)); }); }
+  if ($("viewtog")) $("viewtog").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (!b) return; state.view = b.dataset.v; if (state.view === "list") state.filter = "vse"; syncView(); renderFilters(); renderGrid(); });
   $("filters").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (!b) return; state.filter = b.dataset.f; state.shown = PAGE; renderFilters(); renderGrid(); });
   $("grid").addEventListener("click", function (e) {
     var cr = e.target.closest("[data-cat]");
@@ -169,6 +169,7 @@
   })();
 
   /* ---------- contact ---------- */
+  if ($("form")) {
   function mailBody() { return "Dobrý den,\n\n" + $("fMsg").value.trim() + "\n\n" + $("fName").value.trim() + "\n" + $("fEmail").value.trim(); }
   $("fSend").onclick = function () {
     var err = $("fErr"), name = $("fName").value.trim(), mail = $("fEmail").value.trim(), msg = $("fMsg").value.trim(), bad = null;
@@ -183,6 +184,8 @@
   };
   $("fBack").onclick = function () { $("form").classList.remove("sent"); $("fMsg").focus(); };
   $("fCopy").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(mailBody()).then(function () { toast("Text zprávy je zkopírovaný."); }, function () { toast("Kopírování se nepovedlo, označte text ručně."); }); };
+
+  }
 
   /* ---------- reviews ---------- */
   /* Jen křestní jméno a první písmeno příjmení: „Jakub Zajíček“ → „Jakub Z.“ */
@@ -262,6 +265,7 @@
     skipTick = false;
     var sec = $("portfolio"), r = sec.getBoundingClientRect(), vh = window.innerHeight;
     var show = $("grid").offsetHeight > vh && r.top < vh * 0.25 && r.bottom > vh * 1.2;
+    if (!$("skipPf")) return;
     $("skipPf").classList.toggle("show", show);
     $("skipPf").tabIndex = show ? 0 : -1;
   }
@@ -281,7 +285,7 @@
         '<span class="pr-img"><img src="' + esc(p.thumb) + '" width="' + p.tw + '" height="' + p.th + '" loading="lazy" decoding="async" alt=""></span>' +
         '<span class="pr-txt">' + (meta ? '<span class="pr-meta">' + esc(meta) + '</span>' : '') +
         '<b>' + esc(p.title) + '</b>' + (p.sub ? '<span class="pr-sub">' + esc(p.sub) + '</span>' : '') +
-        '<span class="pr-go">Zobrazit projekt <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>';
+        '</span></a>';
     }).join("");
   }
 
