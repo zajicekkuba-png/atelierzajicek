@@ -1,4 +1,4 @@
-id# Fotky v úvodní prezentaci na hlavní stránce (střídají se po 5 sekundách).
+# Fotky v úvodní prezentaci na hlavní stránce (střídají se po 8 sekundách).
 # Jeden řádek = jedna fotka, pořadí = pořadí na webu. Ideálně 3–5 fotek na šířku.
 #
 # Napiš název fotky (jak je v nazvy.txt) nebo cestu k souboru, třeba:
