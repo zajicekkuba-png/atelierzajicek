@@ -260,21 +260,20 @@ def page_head(title, desc, image, url, css):
 <meta property="og:type" content="article">
 <meta property="og:url" content="{url}">
 {f'<meta property="og:image" content="{image}">' if image else ''}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2336492E'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
 
 <link rel="stylesheet" href="/{css}">
 </head>
 <body class="proj-page">
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Jakub Zajíček – hlavní stránka"><span>Jakub</span> <b>Zajíček</b></a>
-    <nav class="nav" aria-label="Hlavní navigace">
-      <a href="/#portfolio">Portfolio</a>
-      <a class="nav-proj" href="/#projekty">Projekty</a>
-      <a href="/#o-mne">O mně</a>
-      <a href="/#kontakt">Kontakt</a>
-    </nav>
-  </div>
+<header class="site-head solid">
+  <a class="brand" href="/" aria-label="Jakub Zajíček – hlavní stránka">Jakub Zajíček</a>
+  <nav class="nav" aria-label="Hlavní navigace">
+    <a href="/#portfolio">Portfolio</a>
+    <a href="/#projekty">Projekty</a>
+    <a href="/#o-mne">O mně</a>
+    <a href="/#kontakt">Kontakt</a>
+  </nav>
+  <span class="head-r">Ostrava, CZ</span>
 </header>
 """
 
@@ -388,14 +387,15 @@ def build_projects(img_dir, css):
         dl = "".join(f'<a class="pj-file" href="/{x["href"]}" download><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5 8l4 4 4-4M3 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{nb(x["label"])}</b><small>PDF · {x["size"]}</small></span></a>' for x in pr["files"])
         html = page_head(m["title"], desc, f"{SITE_URL}/{cover['full']}", f"{SITE_URL}/projekty/{pr['id']}/", css)
         html += f"""
-<main class="pj">
+<main class="pj-page">
   <div class="wrap">
-    <a class="pj-back" href="/#projekty"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M11 7H3M6.5 3.5 3 7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Všechny projekty</a>
+    <a class="pj-back" href="/#projekty">← Všechny projekty</a>
     <header class="pj-head">
+      <span class="lbl">Projekt{(' · ' + esc(str(m.get('year')))) if m.get('year') else ''}</span>
       <h1>{nb(m['title'])}</h1>
-      {f'<p class="pj-sub">{nb(sub)}</p>' if sub else ''}
-      {('<dl class="pj-meta">' + ''.join(f'<div><dt>{k}</dt><dd>{nb(v)}</dd></div>' for k, v in rows) + '</dl>') if rows else ''}
+      {f'<p class="pj-sub">{nb(sub)}</p>' if sub else '<span></span>'}
     </header>
+    {('<dl class="pj-meta">' + ''.join(f'<div><dt>{k}</dt><dd>{nb(v)}</dd></div>' for k, v in rows) + '</dl>') if rows else ''}
   </div>
   <figure class="pj-cover"><img src="/{cover['full']}" width="{cover['w']}" height="{cover['h']}" alt="{esc(m['title'])}" fetchpriority="high"></figure>
   {f'<div class="wrap pj-text">{body_html(pr["text"])}</div>' if pr["text"] else ''}
@@ -403,14 +403,17 @@ def build_projects(img_dir, css):
   {f'<div class="wrap pj-grid">{"".join(figs)}</div>' if figs else ''}
   <div class="wrap pj-end">
     <div class="pj-cta">
-      <h2>Máte podobný projekt?</h2>
-      <p>Napište mi, co máte v plánu, a domluvíme se.</p>
-      <a class="btn btn-primary" href="/#kontakt">Napsat mi</a>
+      <h2>Máte podobný projekt? Napište mi.</h2>
+      <a class="mail" href="mailto:zajicekkuba@seznam.cz">zajicekkuba@seznam.cz</a>
     </div>
-    {f'<a class="pj-next" href="/projekty/{nxt["id"]}/"><span>Další projekt</span><b>{nb(nxt["meta"]["title"])}</b></a>' if nxt else ''}
+    {f'<a class="pj-next" href="/projekty/{nxt["id"]}/"><span>Další projekt →</span><b>{nb(nxt["meta"]["title"])}</b></a>' if nxt else ''}
   </div>
 </main>
-<footer class="foot"><div class="wrap"><a class="brand" href="/"><span>Jakub</span> <b>Zajíček</b></a><span>© 2026 Jakub Zajíček</span></div></footer>
+<footer class="foot">
+  <div class="foot-top"><span>Fotografie / Video / Design</span><nav aria-label="Patička"><a href="/#portfolio">Portfolio</a><a href="/#projekty">Projekty</a><a href="/#o-mne">O mně</a><a href="/#kontakt">Kontakt</a></nav><span>© 2026</span></div>
+  <div class="foot-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <a class="giant" href="/" aria-label="Hlavní stránka">Jakub Zajíček</a>
+</footer>
 </body>
 </html>
 """
@@ -447,10 +450,15 @@ def build_hero_slides():
     cfg, idx = ROOT / "uvod.txt", OUT / "index.html"
     if not (cfg.exists() and idx.exists()):
         return False
-    items = []
+    items, band = [], None
     for line in cfg.read_text("utf-8-sig").splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
+            continue
+        if line.lower().startswith(("pás:", "pas:")):
+            band = find_photo(line.split(":", 1)[1].strip())
+            if not band:
+                print("Úvod: fotku pro pás jsem nenašel.")
             continue
         parts = [x.strip() for x in line.split("|")]
         spec, opts = parts[0], [x.lower() for x in parts[1:] if x]
@@ -465,10 +473,19 @@ def build_hero_slides():
             elif o in ("vpravo", "celá", "cela", "bokem"):
                 side = True  # celá fotka vpravo, vlevo navazuje barva jejího pozadí
         items.append((f, xpos, side))
-    if not items:
-        return False
     out = OUT / "hero"
     out.mkdir(parents=True, exist_ok=True)
+    if band:
+        with Image.open(band) as im0:
+            bim = ImageOps.exif_transpose(im0).convert("RGB")
+        bim.thumbnail((2400, 2400), Image.LANCZOS)
+        bkey = hashlib.sha1(str(band.relative_to(ROOT)).encode()).hexdigest()[:8]
+        bim.save(out / f"pas-{bkey}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+        s0 = idx.read_text("utf-8")
+        s0 = s0.replace('<img class="band-img" src="hero.jpg"', f'<img class="band-img" src="hero/pas-{bkey}.jpg"', 1)
+        idx.write_text(s0, "utf-8")
+    if not items:
+        return False
     slides, dots = [], []
     for i, (f, xpos, side) in enumerate(items[:8]):
         with Image.open(f) as im0:
@@ -490,7 +507,7 @@ def build_hero_slides():
         big.save(out / f"{key}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
         # výřez na mobil 4:5
         cw = min(w, int(h * 4 / 5)); ch = min(h, int(w * 5 / 4))
-        left = int((w - cw) * xpos / 100); top = (h - ch) // 2
+        left = (w - cw) // 2; top = int((h - ch) * xpos / 100)
         im.crop((left, top, left + cw, top + ch)).resize((1080, 1350), Image.LANCZOS).save(out / f"{key}-m.jpg", "JPEG", quality=82, optimize=True, progressive=True)
         # jas v místě textu (dole vlevo) -> barva textu
         g = im.convert("L")
@@ -504,7 +521,7 @@ def build_hero_slides():
         title = name_meta(find_name(load_names(f.parent), f))[0] or nice(split_order(f.stem)[1])
         first = i == 0
         load_attr = ' fetchpriority="high"' if first else ' loading="lazy"'
-        pos_attr = "" if side else f' style="object-position:{xpos}% 50%"'
+        pos_attr = "" if side else f' style="object-position:50% {xpos}%"'
         slides.append(
             f'<figure class="hp-slide{" is-active" if first else ""}{" is-side" if side else ""}" data-tone="{tone}"{extra}>'
             f'<picture><source media="(max-width: 700px)" srcset="hero/{key}-m.jpg" width="1080" height="1350">'
