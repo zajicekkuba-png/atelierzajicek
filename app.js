@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var PAGE = 24;
+  var PAGE = 12;
   var DATA = { categories: [], photos: [], reviews: [] };
   var CAT = {};
   var state = { view: "grid", filter: "vse", shown: PAGE, lbList: [], lbIndex: -1, lastFocus: null };
@@ -65,9 +65,9 @@
   function tile(x, wide, mob) {
     var p = x.p, c = catOf(p), y = new Date(p.t * 1000).getFullYear();
     /* Na šířku: PC ořízne lehce na 16:9, panoramata a skoro čtvercové fotky neořezává (čtvercové jsou užší a na střed). */
-    var nat = p.tw / p.th, ratio = p.tw + " / " + p.th, fig = "";
+    var nat = p.tw / p.th, ratio = "2 / 3", fig = "";
     if (wide && mob) ratio = p.tw + " / " + p.th;
-    else if (wide) { var R = 16 / 9; if (nat < 1.4) fig = ' style="flex-basis:' + (nat / R * 100).toFixed(1) + '%"'; }
+    else if (wide) { var R = 16 / 9; ratio = nat < R ? (nat < 1.4 ? p.tw + " / " + p.th : "16 / 9") : p.tw + " / " + p.th; if (nat < 1.4) fig = ' style="flex-basis:' + (nat / R * 100).toFixed(1) + '%"'; }
     var sizes = wide ? "(max-width:700px) 100vw, 1184px" : (mob ? "50vw" : "(max-width:1232px) 33vw, 390px");
     return '<figure class="e-item"' + fig + '><button type="button" class="j" data-open="' + x.i + '" style="aspect-ratio:' + ratio + '" aria-label="Otevřít: ' + esc(titleOf(p)) + '">' +
       media(p, sizes) + "</button>" +
@@ -94,6 +94,27 @@
     }
     return out;
   }
+  /* Redakční rozložení: fotky volně v 12sloupcové mřížce, každá s popiskem a číslem. */
+  function workTile(p, i) {
+    var c = catOf(p), meta = [p.d || c.label, p.y].filter(Boolean).join(", "), ratio = p.tw + " / " + p.th;
+    return '<figure class="w ' + (p.tw > p.th * 1.15 ? "h" : "v") + '"><button type="button" class="j" data-open="' + i + '" style="aspect-ratio:' + ratio + '" aria-label="Otevřít: ' + esc(titleOf(p)) + '">' +
+      media(p, "(max-width:700px) 100vw, 50vw") + '</button><figcaption><b>' + esc(titleOf(p)) + '</b><span>' + (i < 9 ? "0" : "") + (i + 1) + '</span>' +
+      (meta ? '<small>' + esc(meta) + '</small>' : '') + '</figcaption></figure>';
+  }
+  /* Rozmístění: fotky na výšku užší (3–4 sloupce), na šířku širší (5–7), střídavě vlevo a vpravo s posunem dolů. */
+  function worksHTML(vis) {
+    var SV = [4, 3, 4, 3], SH = [6, 5, 7, 6], LS = [1, 3, 2, 1], RE = [13, 12, 13, 12], MT = [130, 60, 190, 90], leftEnd = 1, k = 0;
+    return vis.map(function (p, i) {
+      var wide = p.tw > p.th * 1.15, span = (wide ? SH : SV)[k % 4], side = i % 2, start, mt = 0;
+      if (!side) { start = LS[k % 4]; leftEnd = start + span; }
+      else {
+        start = Math.max(leftEnd + 1, RE[k % 4] - span);
+        if (start + span > 13) span = Math.max(3, 13 - start);
+        mt = MT[k % 4]; k++;
+      }
+      return workTile(p, i).replace('<figure class="w', '<figure style="grid-column:' + start + ' / span ' + span + ';margin-top:' + mt + 'px" class="w');
+    }).join("");
+  }
   function renderGrid() {
     var g = $("grid"), m = $("more");
     if (!DATA.photos.length) { g.className = ""; g.innerHTML = '<div class="empty">Galerie se právě připravuje. Ukázky práce rád pošlu e-mailem.</div>'; m.innerHTML = ""; return; }
@@ -106,8 +127,8 @@
       return;
     }
     var list = items(), vis = list.slice(0, state.shown);
-    g.className = "editorial"; g.innerHTML = editorialHTML(vis);
-    m.innerHTML = vis.length < list.length ? '<button type="button" class="btn btn-ghost btn-small" id="moreBtn">Načíst další</button>' : "";
+    g.className = "works"; g.innerHTML = worksHTML(vis);
+    m.innerHTML = vis.length < list.length ? '<button type="button" class="link-btn" id="moreBtn">Načíst další práce ↓</button>' : "";
     var mb = $("moreBtn"); if (mb) mb.onclick = function () { state.shown += PAGE; renderGrid(); nbsp($("grid")); };
   }
   function syncView() { if (!$("viewtog")) return; Array.prototype.forEach.call($("viewtog").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === state.view)); }); }
@@ -196,7 +217,7 @@
     g.hidden = !r.length;
     g.innerHTML = r.map(function (x) {
       x = { name: shortName(x.name), text: x.text };
-      return '<figure class="rev"><blockquote>„' + esc(x.text) + '“</blockquote><figcaption><span class="rev-av" aria-hidden="true">' + esc(initials(x.name)) + "</span><b>" + esc(x.name) + "</b></figcaption></figure>";
+      return '<figure class="rv"><blockquote>„' + esc(x.text) + '“</blockquote><figcaption>' + esc(x.name) + "</figcaption></figure>";
     }).join("");
     $("revLead").textContent = r.length ? "Fotil jsem vás? Budu rád za pár slov." : "Zatím tu žádné recenze nejsou. Fotil jsem vás? Budete první.";
   }
@@ -235,6 +256,7 @@
   /* ---------- start ---------- */
   /* ---------- menu: kategorie portfolia ---------- */
   function renderMenu() {
+    if (!$("ddMenu")) return;
     var c = counts();
     $("ddMenu").innerHTML = '<a href="#portfolio" data-go="vse">Všechny práce</a>' + DATA.categories.filter(function (x) { return c[x.id]; }).map(function (x) {
       return '<a href="#' + x.id + '" data-go="' + x.id + '">' + esc(x.label) + "</a>";
@@ -245,6 +267,7 @@
     syncView(); renderFilters(); renderGrid(); nbsp($("grid"));
     $("portfolio").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
+  if ($("ddBtn")) {
   function ddClose() { $("navDd").classList.remove("open"); $("ddBtn").setAttribute("aria-expanded", "false"); }
   $("ddBtn").onclick = function (e) { e.stopPropagation(); var open = !$("navDd").classList.contains("open"); $("navDd").classList.toggle("open", open); this.setAttribute("aria-expanded", String(open)); if (open) { var f = $("ddMenu").querySelector("a"); if (f) f.focus(); } };
   $("ddMenu").addEventListener("click", function (e) {
@@ -256,6 +279,7 @@
   });
   document.addEventListener("click", function (e) { if (!e.target.closest("#navDd")) ddClose(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("navDd").classList.contains("open")) { ddClose(); $("ddBtn").focus(); } });
+  }
   function fromHash() { var h = decodeURIComponent(location.hash.slice(1)); if (h && CAT[h]) goCat(h); }
   window.addEventListener("hashchange", fromHash);
 
@@ -278,14 +302,11 @@
     if (!sec) return;
     sec.hidden = !list.length;
     if ($("navProj")) $("navProj").hidden = !list.length;
-    $("prGrid").classList.toggle("is-odd", list.length % 2 === 1); /* lichý počet: první projekt přes celou šířku */
-    $("prGrid").innerHTML = list.map(function (p) {
+        $("prGrid").innerHTML = list.map(function (p, i) {
       var meta = [p.field, p.year].filter(Boolean).join(" · ");
-      return '<a class="pr-card" href="projekty/' + encodeURIComponent(p.id) + '/">' +
-        '<span class="pr-img"><img src="' + esc(p.thumb) + '" width="' + p.tw + '" height="' + p.th + '" loading="lazy" decoding="async" alt=""></span>' +
-        '<span class="pr-txt">' + (meta ? '<span class="pr-meta">' + esc(meta) + '</span>' : '') +
-        '<b>' + esc(p.title) + '</b>' + (p.sub ? '<span class="pr-sub">' + esc(p.sub) + '</span>' : '') +
-        '</span></a>';
+      return '<a class="pj" href="projekty/' + encodeURIComponent(p.id) + '/">' +
+        '<span class="ph"><img src="' + esc(p.thumb) + '" width="' + p.tw + '" height="' + p.th + '" loading="lazy" decoding="async" alt=""></span>' +
+        '<span class="pc"><b>' + esc(p.title) + '</b><span>' + (i < 9 ? "0" : "") + (i + 1) + '</span>' + (meta ? '<small>' + esc(meta) + '</small>' : '') + '</span></a>';
     }).join("");
   }
 
@@ -328,7 +349,7 @@
   var slides = [].slice.call(sec.querySelectorAll(".hp-slide")),
       dots = [].slice.call(sec.querySelectorAll(".hp-dot"));
   if (slides.length < 2) return;
-  var TIME = 8000, cur = 0, timer = null, started = 0, left = TIME,
+  var TIME = 5000, cur = 0, timer = null, started = 0, left = TIME,
       still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   sec.style.setProperty("--hp-time", TIME / 1000 + "s");
   function show(i) {
@@ -364,7 +385,7 @@
     if (!sec.classList.contains("is-paused")) return;
     sec.classList.remove("is-paused"); schedule(left);
   }
-  dots.forEach(function (d, k) { d.addEventListener("click", function () { sec.classList.remove("is-paused"); show(k); if (still) sec.classList.add("is-paused"); }); });
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { sec.classList.remove("is-paused"); show(k); }); });
   document.addEventListener("visibilitychange", function () { document.hidden ? pause() : resume(); });
   var x0 = null;
   sec.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
@@ -373,17 +394,16 @@
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1));
   }, { passive: true });
-  var toggle = document.createElement("button");
-  toggle.type = "button"; toggle.className = "hp-pause";
-  toggle.textContent = still ? "Přehrát" : "Pozastavit";
-  toggle.setAttribute("aria-label", "Automatické střídání fotografií");
-  toggle.setAttribute("aria-pressed", String(still));
-  var manualPause = still;
-  sec.querySelector(".hp-dots").appendChild(toggle);
-  toggle.addEventListener("click", function () { manualPause = !manualPause; still = manualPause; toggle.textContent = still ? "Přehrát" : "Pozastavit"; toggle.setAttribute("aria-pressed", String(still)); if (still) pause(); else { sec.classList.remove("is-paused"); schedule(TIME); } });
   show(0);
-  if (manualPause) sec.classList.add("is-paused");
 })();
 
 /* Malý pozdrav pro zvědavce, kteří otevřou vývojářskou konzoli 🙂 */
 try { console.log("%cAhoj, zvědavče 👋%c\nTenhle web nafotil, navrhl a poskládal Jakub Zajíček.\nDívám se na svět po svém → atelierzajicek.cz", "font:600 16px serif;color:#36492E", "font:13px sans-serif;color:#555"); } catch (e) {}
+
+/* Hlavička: nad úvodem průhledná s bílým písmem, po odjetí z úvodu bílá. */
+(function () {
+  var h = document.getElementById("head"), hero = document.getElementById("uvod");
+  if (!h || !hero) return;
+  function upd() { h.classList.toggle("solid", hero.getBoundingClientRect().bottom < 60); }
+  upd(); window.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd);
+})();
