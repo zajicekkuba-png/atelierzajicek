@@ -331,3 +331,14 @@ button{font:inherit;color:inherit}
   .pj-end{grid-template-columns:1fr;padding-top:88px}
   .pj-next{justify-self:start;text-align:left}
 }
+
+/* ---------- Velké jméno na spodním okraji úvodu: bílé na fotce, ocásek „j“ přetéká černě do bílé stránky ---------- */
+.gname{position:relative;height:0;z-index:5;pointer-events:none;font-size:15vw}
+.gname span{position:absolute;left:0;right:0;bottom:-.365em;font-weight:500;line-height:1.5;white-space:nowrap;text-align:center;letter-spacing:-.06em}
+.gname .w{color:#FFFFFF;clip-path:inset(0 0 .365em 0)}
+.gname .k{color:var(--ink);clip-path:inset(calc(100% - .365em) 0 0 0)}
+.gname .k i{font-style:normal;color:transparent}
+.intro{padding-top:clamp(64px,7vw,110px)}
+/* patička: kapitálky přesně na spodním okraji */
+.foot .giant{font-size:13.6vw;letter-spacing:-.045em;line-height:1.5;bottom:-.365em;padding:0;transform:none}
+@media (max-width:700px){.gname{font-size:16vw}.foot .giant{font-size:13.9vw}}
