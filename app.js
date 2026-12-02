@@ -65,9 +65,9 @@
   function tile(x, wide, mob) {
     var p = x.p, c = catOf(p), y = new Date(p.t * 1000).getFullYear();
     /* Na šířku: PC ořízne lehce na 16:9, panoramata a skoro čtvercové fotky neořezává (čtvercové jsou užší a na střed). */
-    var nat = p.tw / p.th, ratio = p.tw + " / " + p.th, fig = "";
+    var nat = p.tw / p.th, ratio = "2 / 3", fig = "";
     if (wide && mob) ratio = p.tw + " / " + p.th;
-    else if (wide) { var R = 16 / 9; if (nat < 1.4) fig = ' style="flex-basis:' + (nat / R * 100).toFixed(1) + '%"'; }
+    else if (wide) { var R = 16 / 9; ratio = nat < R ? (nat < 1.4 ? p.tw + " / " + p.th : "16 / 9") : p.tw + " / " + p.th; if (nat < 1.4) fig = ' style="flex-basis:' + (nat / R * 100).toFixed(1) + '%"'; }
     var sizes = wide ? "(max-width:700px) 100vw, 1184px" : (mob ? "50vw" : "(max-width:1232px) 33vw, 390px");
     return '<figure class="e-item"' + fig + '><button type="button" class="j" data-open="' + x.i + '" style="aspect-ratio:' + ratio + '" aria-label="Otevřít: ' + esc(titleOf(p)) + '">' +
       media(p, sizes) + "</button>" +
@@ -328,7 +328,7 @@
   var slides = [].slice.call(sec.querySelectorAll(".hp-slide")),
       dots = [].slice.call(sec.querySelectorAll(".hp-dot"));
   if (slides.length < 2) return;
-  var TIME = 8000, cur = 0, timer = null, started = 0, left = TIME,
+  var TIME = 5000, cur = 0, timer = null, started = 0, left = TIME,
       still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   sec.style.setProperty("--hp-time", TIME / 1000 + "s");
   function show(i) {
@@ -364,7 +364,7 @@
     if (!sec.classList.contains("is-paused")) return;
     sec.classList.remove("is-paused"); schedule(left);
   }
-  dots.forEach(function (d, k) { d.addEventListener("click", function () { sec.classList.remove("is-paused"); show(k); if (still) sec.classList.add("is-paused"); }); });
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { sec.classList.remove("is-paused"); show(k); }); });
   document.addEventListener("visibilitychange", function () { document.hidden ? pause() : resume(); });
   var x0 = null;
   sec.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
@@ -373,16 +373,7 @@
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 45) show(cur + (dx < 0 ? 1 : -1));
   }, { passive: true });
-  var toggle = document.createElement("button");
-  toggle.type = "button"; toggle.className = "hp-pause";
-  toggle.textContent = still ? "Přehrát" : "Pozastavit";
-  toggle.setAttribute("aria-label", "Automatické střídání fotografií");
-  toggle.setAttribute("aria-pressed", String(still));
-  var manualPause = still;
-  sec.querySelector(".hp-dots").appendChild(toggle);
-  toggle.addEventListener("click", function () { manualPause = !manualPause; still = manualPause; toggle.textContent = still ? "Přehrát" : "Pozastavit"; toggle.setAttribute("aria-pressed", String(still)); if (still) pause(); else { sec.classList.remove("is-paused"); schedule(TIME); } });
   show(0);
-  if (manualPause) sec.classList.add("is-paused");
 })();
 
 /* Malý pozdrav pro zvědavce, kteří otevřou vývojářskou konzoli 🙂 */

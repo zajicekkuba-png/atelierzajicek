@@ -40,7 +40,6 @@
   </div>
 </header>
 
-<a class="skip-link" href="#portfolio">Přejít k tvorbě</a>
 <main>
 <section id="uvod" class="hero-photo">
   <!-- Úvodní fotka. Později ji lze nahradit videem (<video autoplay muted loop playsinline>) ve stejném místě. -->
@@ -49,12 +48,11 @@
     <img src="hero.jpg" width="2400" height="1600" alt="Kruh a prostor – portrét ženy v klobouku v černém kruhu" fetchpriority="high" decoding="async">
   </picture>
   <div class="wrap hp-text">
-    <span class="hero-kicker">Osobní portfolio / Ostrava</span>
     <h1>Dívám se<br>na svět po svém</h1>
-    <p class="hero-sub">Fotografie, video a grafický design. Tři způsoby, jak se dívat na svět.</p>
+    <p class="hero-sub">Fotograf, videomaker a grafik z Ostravy. Kromě fotek točím videa a navrhuji vizuální identity značek.</p>
     <div class="actions">
       <a class="hero-link" href="#portfolio">Prohlédnout práci<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="hero-link" href="#o-mne">O mně<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="hero-link" href="#kontakt">Napsat mi<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </section>
@@ -62,7 +60,7 @@
 <section id="portfolio" class="gallery-sec">
   <div class="wrap">
     <div class="g-head">
-      <span class="section-index">01 / Portfolio</span><h2>Vybrané práce</h2><p class="section-note">Lidé, místa, objekty a všechno mezi tím.</p>
+      <h2>Vybrané práce</h2>
     </div>
     <div class="filters" role="group" aria-label="Filtrovat podle oboru" id="filters"></div>
 
@@ -74,24 +72,24 @@
 </section>
 
 <section id="projekty" class="wrap projects" hidden>
-  <span class="section-index">02 / Projekty</span><h2>Projekty</h2>
+  <h2>Projekty</h2>
   <p class="pr-lead">Projekty a spolupráce, u kterých stojí za to ukázat víc než jednu fotku.</p>
   <div class="pr-grid" id="prGrid"></div>
 </section>
 
 <section id="o-mne" class="wrap who">
   <div>
-    <span class="section-index">03 / O mně</span><h2>Proč fotím</h2>
+    <h2>Proč fotím</h2>
     <p>Doma mám staré foťáky po tátovi. Fotil jako koníček, stejně jako děda. I když už tu nejsou, pozorovat svět mě naučili právě oni, skrze staré fotografie, které po nich zůstaly. Aktivně fotím od roku 2017 a postupně jsem k tomu přidal video a grafický design.</p>
     <p>Miluju geometrii, křivky a vertikály v architektuře, ale stejně tak přírodu a barvy oblohy při východu nebo západu slunce. Vracím se ke starým fotkám Sudka a Drtikola nebo k solarizacím Man Raye. A často mě táhne téma samoty ve velkém světě.</p>
-    <p>Nejradši fotím lidi, kteří mají za sebou silný příběh, vlastní vizi a nebojí se experimentovat. Snažím se, aby v nich byly opravdové emoce a výrazný kontrast.</p>
+    <p>Nejradši fotím lidi, kteří mají za sebou silný příběh, vlastní vizi a nebojí se experimentovat. Prý mají moje fotky duši. Snažím se, aby v nich byly opravdové emoce a výrazný kontrast.</p>
     <p>Focení u mě nezačíná foťákem, ale rozhovorem. Nejdřív si popovídáme a pustíme hudbu, kterou máme rádi. Uvolněný člověk je ten nejlepší model.</p>
   </div>
-  <figure class="author-figure"><div class="portrait"><img id="avatar" alt="Jakub Zajíček" src="profil.jpg" width="1000" height="1000" loading="lazy" decoding="async"></div><figcaption>Jakub Zajíček <span>Fotografie / Video / Design</span></figcaption></figure>
+  <div class="portrait"><img id="avatar" alt="Jakub Zajíček" src="profil.jpg" width="1000" height="1000" loading="lazy" decoding="async"></div>
 </section>
 
 <section id="praxe" class="wrap exp">
-  <span class="section-index">04 / Praxe</span><h2>Mé zkušenosti</h2>
+  <h2>Mé zkušenosti</h2>
   <div class="jobs">
     <article class="job"><span class="when">Zaměstnání</span><h3>Venira</h3><p class="role">Videomaker a grafik · září 2025 – současnost</p></article>
     <article class="job"><span class="when">Zakázky</span><h3>Moravskoslezský kraj</h3><p class="role">Reportážní fotografie</p></article>
@@ -104,7 +102,7 @@
 
 
 <section id="recenze" class="wrap reviews">
-  <span class="section-index">05 / Ohlasy</span><h2>Řekli o mně</h2>
+  <h2>Řekli o mně</h2>
   <div class="rev-grid" id="revGrid" hidden></div>
   <div class="rev-cta">
     <p id="revLead">Fotil jsem vás? Budu rád za pár slov.</p>
@@ -132,7 +130,7 @@
 
 <section id="kontakt" class="wrap contact">
   <div>
-    <h2>Potkejme se.</h2>
+    <h2>Máte nápad na společný projekt? <span class="nowrap">Napište mi.</span></h2>
     <p class="lead">Rád se potkám s lidmi, kteří tvoří. Ozvěte se s nápadem na focení, video nebo grafiku, klidně i s neurčitou představou, nebo jen pozdravte.</p>
     <dl class="c-rows">
       <div><dt>Telefon</dt><dd><a href="tel:+420605105622">+420 605 105 622</a></dd></div>
@@ -144,7 +142,7 @@
 </section>
 </main>
 
-<footer class="foot"><div class="wrap"><a class="brand" href="#uvod"><span>Jakub</span> <b>Zajíček</b></a><span>© 2026 Jakub Zajíček · <a href="#uvod">Nahoru ↑</a></span></div></footer>
+<footer class="foot"><div class="wrap"><a class="brand" href="#uvod"><span>Jakub</span> <b>Zajíček</b></a><span>© 2026 Jakub Zajíček</span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Náhled fotografie">
   <div class="lb-top">
