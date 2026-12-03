@@ -10,7 +10,7 @@ except Exception:
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "fotky", ROOT / "_site"
-SITE_FILES = ["index.html", "style.css", "app.js", "profil.jpg", "og.jpg", "hero.jpg", "hero-m.jpg", "fonts/Zodiak-Variable.woff2", "fonts/Satoshi-Variable.woff2"]
+SITE_FILES = ["index.html", "style.css", "app.js", "profil.jpg", "og.jpg", "hero.jpg", "hero-m.jpg", "fonts/Zodiak-Variable.woff2", "fonts/Satoshi-Variable.woff2", "logo/apple-touch-icon.png"]
 KNOWN = {  # pořadí tady = pořadí kategorií na webu
     "portrety": ("Portréty a lidé", "Fotografie"),
     "produkt": ("Produkty a značky", "Fotografie"),
@@ -260,13 +260,14 @@ def page_head(title, desc, image, url, css):
 <meta property="og:type" content="article">
 <meta property="og:url" content="{url}">
 {f'<meta property="og:image" content="{image}">' if image else ''}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='16' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 113 1040 1040'%3E%3Cpath fill='%23111' fill-rule='evenodd' d='M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z'/%3E%3Cpath fill='%23111' d='M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
 
 <link rel="stylesheet" href="/{css}">
 </head>
 <body class="proj-page">
 <header class="site-head solid">
-  <a class="brand" href="/" aria-label="Jakub Zajíček – hlavní stránka">Jakub Zajíček</a>
+  <a class="brand" href="/" aria-label="Jakub Zajíček – hlavní stránka"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Jakub Zajíček</span></a>
   <nav class="nav" aria-label="Hlavní navigace">
     <a href="/#portfolio">Portfolio</a>
     <a href="/#projekty">Projekty</a>
@@ -410,7 +411,7 @@ def build_projects(img_dir, css):
   </div>
 </main>
 <footer class="foot">
-  <div class="foot-top"><span>Fotografie / Video / Design</span><nav aria-label="Patička"><a href="/#portfolio">Portfolio</a><a href="/#projekty">Projekty</a><a href="/#o-mne">O mně</a><a href="/#kontakt">Kontakt</a></nav><span>© 2026</span></div>
+  <div class="foot-top"><span class="foot-id"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Fotografie / Video / Design</span></span><nav aria-label="Patička"><a href="/#portfolio">Portfolio</a><a href="/#projekty">Projekty</a><a href="/#o-mne">O mně</a><a href="/#kontakt">Kontakt</a></nav><span>© 2026</span></div>
   <div class="foot-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <a class="giant" href="/" aria-label="Hlavní stránka">Jakub Zajíček</a>
 </footer>
