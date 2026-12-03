@@ -342,3 +342,11 @@ button{font:inherit;color:inherit}
 /* patička: kapitálky přesně na spodním okraji */
 .foot .giant{font-size:13.6vw;letter-spacing:-.045em;line-height:1.5;bottom:-.365em;padding:0;transform:none}
 @media (max-width:700px){.gname{font-size:16vw}.foot .giant{font-size:13.9vw}}
+
+/* ---------- Logo (znak „j“ v rámečku) ---------- */
+.mark{display:block;height:28px;width:auto;flex:none;overflow:visible}
+.brand{display:inline-flex;align-items:center;gap:10px;padding-bottom:6px}
+.brand .mark{height:30px;margin-bottom:-6px}
+.foot-id{display:inline-flex;align-items:flex-start;gap:12px}
+.foot-id .mark{height:34px;color:#FFFFFF}
+@media (max-width:700px){.foot-id span{display:none}}
