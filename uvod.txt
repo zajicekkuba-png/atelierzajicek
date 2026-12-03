@@ -5,9 +5,9 @@
 # Řádek „Pás:“ určuje fotku v tmavém pásu „Světlo jako struktura“ mezi portfoliem a projekty.
 
 Nela | 25
-Kovář | 35
-Studie nohy
-Za plotem | 40
-Tichá chvíle | 30
+2_Lukáš
+1_Kruh a prostor
+Portal
+architektura osoba
 
 Pás: Pod obloukem
