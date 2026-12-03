@@ -353,7 +353,7 @@ button{font:inherit;color:inherit}
 /* Mobil: v hlavičce jen znak vlevo (bez jména), menu zůstává uprostřed */
 @media (max-width:700px){
   .site-head{position:fixed;grid-template-columns:1fr}
-  .brand{position:absolute;left:var(--pad);top:50%;transform:translateY(-58%);display:inline-flex;padding:0}
+  .brand{position:absolute;left:var(--pad);top:50%;transform:translateY(-39.5%);display:inline-flex;padding:0}
   .brand span{display:none}
   .brand .mark,.proj-page .brand .mark{height:26px;margin:0}
   .nav{gap:22px}
