@@ -9,10 +9,10 @@
 #
 # Řádek „Pás:“ určuje fotku v tmavém pásu „Světlo jako struktura“.
 
+Portal | pc 100 | mobil 100
 Nela | pc 25
 2_Lukáš | pc 20
 1_Kruh a prostor
-Portal | pc 100 | mobil 100
 architektura osoba | mobil 80
 
 Pás: Pod obloukem
