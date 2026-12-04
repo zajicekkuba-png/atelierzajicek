@@ -468,13 +468,21 @@ def build_hero_slides():
         if not f:
             print(f"Úvod: fotku „{spec}“ jsem nenašel, přeskakuji.")
             continue
-        xpos, side = 50, False
+        # volby: „pc 30“ = posun výřezu na počítači nahoru/dolů (0 = horní okraj, 100 = dolní),
+        #        „mobil 70“ = posun výřezu na mobilu doleva/doprava (0 = levý okraj, 100 = pravý),
+        #        samotné číslo = totéž co „pc“
+        xpos, mpos, side = 50, 50, False
         for o in opts:
+            o2 = o.replace(":", " ").split()
             if o.isdigit():
                 xpos = max(0, min(100, int(o)))
+            elif len(o2) == 2 and o2[1].isdigit() and o2[0] in ("pc", "počítač", "pocitac", "desktop"):
+                xpos = max(0, min(100, int(o2[1])))
+            elif len(o2) == 2 and o2[1].isdigit() and o2[0] in ("mobil", "mobile", "telefon"):
+                mpos = max(0, min(100, int(o2[1])))
             elif o in ("vpravo", "celá", "cela", "bokem"):
                 side = True  # celá fotka vpravo, vlevo navazuje barva jejího pozadí
-        items.append((f, xpos, side))
+        items.append((f, xpos, mpos, side))
     out = OUT / "hero"
     out.mkdir(parents=True, exist_ok=True)
     if band:
@@ -489,7 +497,7 @@ def build_hero_slides():
     if not items:
         return False
     slides, dots = [], []
-    for i, (f, xpos, side) in enumerate(items[:8]):
+    for i, (f, xpos, mpos, side) in enumerate(items[:8]):
         with Image.open(f) as im0:
             im = ImageOps.exif_transpose(im0).convert("RGB")
         w, h = im.size
@@ -505,12 +513,12 @@ def build_hero_slides():
                 x0 = max(0, int(cols[0] / sm.width * w - pad)); x1 = min(w, int((cols[-1] + 1) / sm.width * w + pad))
                 big = im.crop((x0, 0, x1, h))
         big.thumbnail((2400, 2400), Image.LANCZOS)
-        key = hashlib.sha1(f"{f.relative_to(ROOT)}{xpos}".encode()).hexdigest()[:8]
+        key = hashlib.sha1(f"{f.relative_to(ROOT)}{xpos}-{mpos}".encode()).hexdigest()[:8]
         big.save(out / f"{key}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
-        # výřez na mobil 4:5
-        cw = min(w, int(h * 4 / 5)); ch = min(h, int(w * 5 / 4))
-        left = (w - cw) // 2; top = int((h - ch) * xpos / 100)
-        im.crop((left, top, left + cw, top + ch)).resize((1080, 1350), Image.LANCZOS).save(out / f"{key}-m.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+        # výřez na mobil na výšku 1:2 (celá obrazovka telefonu); vodorovně podle „mobil“, svisle podle „pc“
+        cw = min(w, int(h / 2)); ch = min(h, int(w * 2))
+        left = int((w - cw) * mpos / 100); top = int((h - ch) * xpos / 100)
+        im.crop((left, top, left + cw, top + ch)).resize((900, 1800), Image.LANCZOS).save(out / f"{key}-m.jpg", "JPEG", quality=82, optimize=True, progressive=True)
         # jas v místě textu (dole vlevo) -> barva textu
         g = im.convert("L")
         light = ImageStat.Stat(g.crop((0, int(h * 0.5), int(w * 0.5), h))).mean[0] / 255 > 0.55
@@ -526,7 +534,7 @@ def build_hero_slides():
         pos_attr = "" if side else f' style="object-position:50% {xpos}%"'
         slides.append(
             f'<figure class="hp-slide{" is-active" if first else ""}{" is-side" if side else ""}" data-tone="{tone}"{extra}>'
-            f'<picture><source media="(max-width: 700px)" srcset="hero/{key}-m.jpg" width="1080" height="1350">'
+            f'<picture><source media="(max-width: 700px)" srcset="hero/{key}-m.jpg" width="900" height="1800">'
             f'<img src="hero/{key}.jpg" width="{big.width}" height="{big.height}" alt="{esc(title)}"{pos_attr}'
             f'{load_attr} decoding="async"></picture></figure>')
         dots.append(f'<button type="button" class="hp-dot{" is-active" if first else ""}" aria-label="Fotka {i + 1}: {esc(title)}"><span></span></button>')
