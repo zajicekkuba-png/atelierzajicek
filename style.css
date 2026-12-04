@@ -359,3 +359,7 @@ button{font:inherit;color:inherit}
   .nav{gap:22px}
 }
 @media (max-width:380px){.nav{gap:15px}.nav a{font-size:12px}}
+/* Telefon na šířku: jméno nesmí zabrat celou nízkou obrazovku */
+.gname{font-size:min(15vw,30svh)}
+@media (max-width:700px){.gname{font-size:16vw}}
+@media (max-height:500px) and (orientation:landscape){.hero-photo{min-height:0}}

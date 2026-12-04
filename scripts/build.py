@@ -10,7 +10,7 @@ except Exception:
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "fotky", ROOT / "_site"
-SITE_FILES = ["index.html", "style.css", "app.js", "profil.jpg", "og.jpg", "hero.jpg", "hero-m.jpg", "fonts/Zodiak-Variable.woff2", "fonts/Satoshi-Variable.woff2", "logo/apple-touch-icon.png"]
+SITE_FILES = ["index.html", "style.css", "app.js", "profil.jpg", "og.jpg", "hero.jpg", "hero-m.jpg", "fonts/Zodiak-Variable.woff2", "fonts/Satoshi-Variable.woff2", "logo/apple-touch-icon.png", "logo/icon-192.png"]
 KNOWN = {  # pořadí tady = pořadí kategorií na webu
     "portrety": ("Portréty a lidé", "Fotografie"),
     "produkt": ("Produkty a značky", "Fotografie"),
@@ -260,7 +260,8 @@ def page_head(title, desc, image, url, css):
 <meta property="og:type" content="article">
 <meta property="og:url" content="{url}">
 {f'<meta property="og:image" content="{image}">' if image else ''}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 113 1040 1040'%3E%3Cpath fill='%23111' fill-rule='evenodd' d='M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z'/%3E%3Cpath fill='%23111' d='M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150.0 -123.0 1300 1300'%3E%3Crect x='-150.0' y='-123.0' width='1300' height='1300' fill='%23fff'/%3E%3Cpath fill='%23111' fill-rule='evenodd' d='M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z'/%3E%3Cpath fill='%23111' d='M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="/logo/icon-192.png">
 <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
 
 <link rel="stylesheet" href="/{css}">
@@ -467,13 +468,21 @@ def build_hero_slides():
         if not f:
             print(f"Úvod: fotku „{spec}“ jsem nenašel, přeskakuji.")
             continue
-        xpos, side = 50, False
+        # volby: „pc 30“ = posun výřezu na počítači nahoru/dolů (0 = horní okraj, 100 = dolní),
+        #        „mobil 70“ = posun výřezu na mobilu doleva/doprava (0 = levý okraj, 100 = pravý),
+        #        samotné číslo = totéž co „pc“
+        xpos, mpos, side = 50, 50, False
         for o in opts:
+            o2 = o.replace(":", " ").split()
             if o.isdigit():
                 xpos = max(0, min(100, int(o)))
+            elif len(o2) == 2 and o2[1].isdigit() and o2[0] in ("pc", "počítač", "pocitac", "desktop"):
+                xpos = max(0, min(100, int(o2[1])))
+            elif len(o2) == 2 and o2[1].isdigit() and o2[0] in ("mobil", "mobile", "telefon"):
+                mpos = max(0, min(100, int(o2[1])))
             elif o in ("vpravo", "celá", "cela", "bokem"):
                 side = True  # celá fotka vpravo, vlevo navazuje barva jejího pozadí
-        items.append((f, xpos, side))
+        items.append((f, xpos, mpos, side))
     out = OUT / "hero"
     out.mkdir(parents=True, exist_ok=True)
     if band:
@@ -488,7 +497,7 @@ def build_hero_slides():
     if not items:
         return False
     slides, dots = [], []
-    for i, (f, xpos, side) in enumerate(items[:8]):
+    for i, (f, xpos, mpos, side) in enumerate(items[:8]):
         with Image.open(f) as im0:
             im = ImageOps.exif_transpose(im0).convert("RGB")
         w, h = im.size
@@ -504,12 +513,12 @@ def build_hero_slides():
                 x0 = max(0, int(cols[0] / sm.width * w - pad)); x1 = min(w, int((cols[-1] + 1) / sm.width * w + pad))
                 big = im.crop((x0, 0, x1, h))
         big.thumbnail((2400, 2400), Image.LANCZOS)
-        key = hashlib.sha1(f"{f.relative_to(ROOT)}{xpos}".encode()).hexdigest()[:8]
+        key = hashlib.sha1(f"{f.relative_to(ROOT)}{xpos}-{mpos}".encode()).hexdigest()[:8]
         big.save(out / f"{key}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
-        # výřez na mobil 4:5
-        cw = min(w, int(h * 4 / 5)); ch = min(h, int(w * 5 / 4))
-        left = (w - cw) // 2; top = int((h - ch) * xpos / 100)
-        im.crop((left, top, left + cw, top + ch)).resize((1080, 1350), Image.LANCZOS).save(out / f"{key}-m.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+        # výřez na mobil na výšku 1:2 (celá obrazovka telefonu); vodorovně podle „mobil“, svisle podle „pc“
+        cw = min(w, int(h / 2)); ch = min(h, int(w * 2))
+        left = int((w - cw) * mpos / 100); top = int((h - ch) * xpos / 100)
+        im.crop((left, top, left + cw, top + ch)).resize((900, 1800), Image.LANCZOS).save(out / f"{key}-m.jpg", "JPEG", quality=82, optimize=True, progressive=True)
         # jas v místě textu (dole vlevo) -> barva textu
         g = im.convert("L")
         light = ImageStat.Stat(g.crop((0, int(h * 0.5), int(w * 0.5), h))).mean[0] / 255 > 0.55
@@ -525,7 +534,7 @@ def build_hero_slides():
         pos_attr = "" if side else f' style="object-position:50% {xpos}%"'
         slides.append(
             f'<figure class="hp-slide{" is-active" if first else ""}{" is-side" if side else ""}" data-tone="{tone}"{extra}>'
-            f'<picture><source media="(max-width: 700px)" srcset="hero/{key}-m.jpg" width="1080" height="1350">'
+            f'<picture><source media="(max-width: 700px)" srcset="hero/{key}-m.jpg" width="900" height="1800">'
             f'<img src="hero/{key}.jpg" width="{big.width}" height="{big.height}" alt="{esc(title)}"{pos_attr}'
             f'{load_attr} decoding="async"></picture></figure>')
         dots.append(f'<button type="button" class="hp-dot{" is-active" if first else ""}" aria-label="Fotka {i + 1}: {esc(title)}"><span></span></button>')
