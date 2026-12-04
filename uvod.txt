@@ -1,13 +1,18 @@
-# Fotky v úvodní prezentaci na hlavní stránce (střídají se po 5 sekundách).
-# Jedna fotka na řádek: název z nazvy.txt nebo cesta k souboru. Fotky se v úvodu zobrazí černobíle.
-# Číslo za svislou čarou posune výřez nahoru/dolů (0 = horní okraj, 50 = střed, 100 = dolní okraj).
-#   Kovář | 30
-# Řádek „Pás:“ určuje fotku v tmavém pásu „Světlo jako struktura“ mezi portfoliem a projekty.
+# Fotky v úvodní prezentaci na hlavní stránce (střídají se po 5 sekundách, zobrazí se černobíle).
+# Jedna fotka na řádek: název z nazvy.txt nebo název souboru.
+#
+# POSUN VÝŘEZU (za svislou čarou, čísla 0–100):
+#   pc 30     = na počítači posune výřez nahoru/dolů   (0 = horní okraj fotky, 50 = střed, 100 = dolní okraj)
+#   mobil 70  = na mobilu posune výřez doleva/doprava  (0 = levý okraj fotky, 50 = střed, 100 = pravý okraj)
+# Obojí můžeš kombinovat:   Nela | pc 25 | mobil 60
+# Když nic nenapíšeš, výřez je uprostřed.
+#
+# Řádek „Pás:“ určuje fotku v tmavém pásu „Světlo jako struktura“.
 
-Nela | 25
-2_Lukáš
+Nela | pc 25
+2_Lukáš | pc 20
 1_Kruh a prostor
-Portal
-architektura osoba
+Portal | pc 100 | mobil 100
+architektura osoba | mobil 80
 
 Pás: Pod obloukem
