@@ -22,7 +22,7 @@
 1795030878774.jpg = Betonová křivka|2025|
 1795030878956.jpg = Vlna|2025|
 1795033402755.jpg = Pod obloukem|2025|
-Portal = Bílá stěna|2024|
+Poutník = Poutník|2024|
 dsc05884.jpg = Komín|2024|
 dsf0444.jpg = Věž kostela|2026|
 dsf5075.jpg = Ostnatý drát|2025|
