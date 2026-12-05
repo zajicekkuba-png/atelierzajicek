@@ -7,7 +7,7 @@
 # Obojí můžeš kombinovat:   Nela | pc 25 | mobil 60
 # Když nic nenapíšeš, výřez je uprostřed.
 #
-# Řádek „Pás:“ určuje fotku v tmavém pásu „Světlo jako struktura“.
+# Řádek „Pás:“ určuje fotku v tmavém pásu „Světlo jako vypravěč“.
 
 Portal | pc 100 | mobil 100
 Nela | pc 25
