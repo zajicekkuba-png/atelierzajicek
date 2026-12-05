@@ -365,3 +365,4 @@ button{font:inherit;color:inherit}
 @media (max-height:500px) and (orientation:landscape){.hero-photo{min-height:0}}
 /* motto v sekci O mně */
 .txt .kw{font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.02em;line-height:1.2;max-width:none}
+.txt p:first-child{margin-top:0}
