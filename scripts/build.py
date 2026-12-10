@@ -10,7 +10,7 @@ except Exception:
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "fotky", ROOT / "_site"
-SITE_FILES = ["index.html", "style.css", "app.js", "profil.jpg", "og.jpg", "hero.jpg", "hero-m.jpg", "fonts/Zodiak-Variable.woff2", "fonts/Satoshi-Variable.woff2", "logo/apple-touch-icon.png", "logo/icon-192.png"]
+SITE_FILES = ["index.html", "404.html", "style.css", "app.js", "profil.jpg", "og.jpg", "hero.jpg", "hero-m.jpg", "fonts/Zodiak-Variable.woff2", "fonts/Satoshi-Variable.woff2", "logo/apple-touch-icon.png", "logo/icon-192.png"]
 KNOWN = {  # pořadí tady = pořadí kategorií na webu
     "portrety": ("Portréty a lidé", "Fotografie"),
     "produkt": ("Produkty a značky", "Fotografie"),
