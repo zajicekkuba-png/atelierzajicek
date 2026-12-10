@@ -2,6 +2,18 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+<script>/* Barva stránky podle denní doby s plynulým přechodem (hodina na každý přechod).
+   Ráno teplý papír, přes den bílá, v noci skoro černá. Náhled: ?doba=rano | den | noc */
+(function(){var R={bg:[242,239,232],foot:[22,22,22],line:[217,212,202],panel:[233,229,220]},D={bg:[255,255,255],foot:[22,22,22],line:[218,218,218],panel:[244,244,242]},N={bg:[19,19,19],foot:[10,10,10],line:[44,44,44],panel:[29,29,29]},
+K=[[0,N],[5.5,N],[6.5,R],[9.5,R],[10.5,D],[18.5,D],[19.5,N],[24,N]],e=document.documentElement,q=(location.search.match(/[?&]doba=(rano|den|noc)/)||[])[1];
+function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
+function c(v){return "rgb("+v.join(",")+")"}
+function set(){var d=new Date(),h=d.getHours()+d.getMinutes()/60,p,i,a,b,t;
+ if(q)p=q=="rano"?R:q=="den"?D:N;else{for(i=0;i<K.length-1;i++)if(h>=K[i][0]&&h<K[i+1][0])break;a=K[i];b=K[i+1];t=(h-a[0])/(b[0]-a[0]);p={};for(var k in D)p[k]=mix(a[1][k],b[1][k],t)}
+ var L=(.2126*p.bg[0]+.7152*p.bg[1]+.0722*p.bg[2])/255,dark=L<.45,s=e.style;
+ s.setProperty("--bg",c(p.bg));s.setProperty("--foot",c(p.foot));s.setProperty("--line",c(p.line));s.setProperty("--panel",c(p.panel));
+ s.setProperty("--ink",dark?"#E9E7E2":"#141414");s.setProperty("--muted",dark?"#8C8A86":(L<.97?"#6E6A62":"#6B6B6B"));s.colorScheme=dark?"dark":"light"}
+set();setInterval(set,60000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jakub Zajíček – fotograf, videomaker a grafik | Ostrava</title>
 <meta name="description" content="Portfolio fotografa, videomakera a grafika Jakuba Zajíčka z Ostravy. Portréty, architektura, reportáž, video a vizuální identity.">
