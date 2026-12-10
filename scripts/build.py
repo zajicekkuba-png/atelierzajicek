@@ -252,17 +252,28 @@ def page_head(title, desc, image, url, css):
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<script>/* Barva stránky podle denní doby s plynulým přechodem (hodina na každý přechod).
-   Ráno teplý papír, přes den bílá, v noci skoro černá. Náhled: ?doba=rano | den | noc */
-(function(){{var R={{bg:[242,239,232],foot:[22,22,22],line:[217,212,202],panel:[233,229,220]}},D={{bg:[255,255,255],foot:[22,22,22],line:[218,218,218],panel:[244,244,242]}},N={{bg:[19,19,19],foot:[10,10,10],line:[44,44,44],panel:[29,29,29]}},
-K=[[0,N],[5.5,N],[6.5,R],[9.5,R],[10.5,D],[18.5,D],[19.5,N],[24,N]],e=document.documentElement,q=(location.search.match(/[?&]doba=(rano|den|noc)/)||[])[1];
+<script>/* Barva stránky podle skutečného slunce v Ostravě s plynulým přechodem.
+   Kolem východu slunce noc přejde do ranního papíru, 3 h po východu do bílé, kolem západu do noci. Náhled: ?doba=rano | den | noc */
+(function(){{var R={{bg:[242,239,232],foot:[22,22,22],line:[217,212,202],panel:[233,229,220]}},D={{bg:[255,255,255],foot:[22,22,22],line:[218,218,218],panel:[244,244,242]}},N={{bg:[19,19,19],foot:[19,19,19],line:[44,44,44],panel:[29,29,29]}},
+e=document.documentElement,q=(location.search.match(/[?&]doba=(rano|den|noc)/)||[])[1],LAT=49.82,LON=18.26,rad=Math.PI/180;
+function sun(d){{/* východ a západ slunce (UTC hodiny) podle NOAA */
+ var n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2000,0,1,12))/864e5)+1,J=n-LON/360,M=(357.5291+.98560028*J)%360,
+ C=1.9148*Math.sin(M*rad)+.02*Math.sin(2*M*rad)+.0003*Math.sin(3*M*rad),L=(M+C+282.9372)%360,T=2451545+J+.0053*Math.sin(M*rad)-.0069*Math.sin(2*L*rad),
+ s=Math.sin(L*rad)*Math.sin(23.44*rad),c=Math.cos(Math.asin(s)),w=Math.acos((Math.sin(-.833*rad)-Math.sin(LAT*rad)*s)/(Math.cos(LAT*rad)*c))/rad;
+ var noon=((T%1)*24+12)%24;return [noon-w/15,noon+w/15]}}
 function mix(a,b,t){{return a.map(function(v,i){{return Math.round(v+(b[i]-v)*t)}})}}
 function c(v){{return "rgb("+v.join(",")+")"}}
-function set(){{var d=new Date(),h=d.getHours()+d.getMinutes()/60,p,i,a,b,t;
- if(q)p=q=="rano"?R:q=="den"?D:N;else{{for(i=0;i<K.length-1;i++)if(h>=K[i][0]&&h<K[i+1][0])break;a=K[i];b=K[i+1];t=(h-a[0])/(b[0]-a[0]);p={{}};for(var k in D)p[k]=mix(a[1][k],b[1][k],t)}}
- var L=(.2126*p.bg[0]+.7152*p.bg[1]+.0722*p.bg[2])/255,dark=L<.45,s=e.style;
+function set(){{var d=new Date(),p,i,a,b,t;
+ if(q)p=q=="rano"?R:q=="den"?D:N;else{{
+  var z=sun(d),off=-d.getTimezoneOffset()/60,up=z[0]+off,dn=z[1]+off,h=d.getHours()+d.getMinutes()/60,
+  K=[[0,N],[up-.5,N],[up+.5,R],[up+2.5,R],[up+3.5,D],[dn-.5,D],[dn+.5,N],[24,N]];
+  for(i=0;i<K.length-1;i++)if(h>=K[i][0]&&h<K[i+1][0])break;if(i>=K.length-1)i=K.length-2;
+  a=K[i];b=K[i+1];t=Math.min(1,Math.max(0,(h-a[0])/(b[0]-a[0])));p={{}};for(var k in D)p[k]=mix(a[1][k],b[1][k],t)}}
+ var L=(.2126*p.bg[0]+.7152*p.bg[1]+.0722*p.bg[2])/255,dark=L<.45,s=e.style,m=document.querySelector('meta[name="theme-color"]');
  s.setProperty("--bg",c(p.bg));s.setProperty("--foot",c(p.foot));s.setProperty("--line",c(p.line));s.setProperty("--panel",c(p.panel));
- s.setProperty("--ink",dark?"#E9E7E2":"#141414");s.setProperty("--muted",dark?"#8C8A86":(L<.97?"#6E6A62":"#6B6B6B"));s.colorScheme=dark?"dark":"light"}}
+ s.setProperty("--footline",dark?c(p.line):"transparent");
+ s.setProperty("--ink",dark?"#E9E7E2":"#141414");s.setProperty("--muted",dark?"#8C8A86":(L<.97?"#6E6A62":"#6B6B6B"));s.colorScheme=dark?"dark":"light";
+ if(!m){{m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}}m.content=c(p.bg)}}
 set();setInterval(set,60000)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)} – Jakub Zajíček</title>
