@@ -27,7 +27,9 @@ function set(){var d=new Date(),p,i,a,b,t;
  /* ikona v záložce: přes den bílý čtverec s černým logem, v noci obráceně */
  var f=document.querySelector('link[rel="icon"][href^="data:image/svg"]');if(f){if(!f.dataset.day){f.dataset.day=f.getAttribute("href");document.querySelectorAll('link[rel="icon"][type="image/png"]').forEach(function(x){x.remove()})}
   var w=dark?f.dataset.day.replace("%23fff","%23131313").replace(/%23111/g,"%23E9E7E2"):f.dataset.day;if(f.getAttribute("href")!==w)f.setAttribute("href",w)}}
-set();document.addEventListener("DOMContentLoaded",set);setInterval(set,60000)})();</script>
+set();document.addEventListener("DOMContentLoaded",set);setInterval(set,60000)
+/* jméno v patičce pomalu vyroste, když dojedeš na konec stránky (jen jednou) */
+document.addEventListener("DOMContentLoaded",function(){var f=document.querySelector(".foot");if(!f||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;e.classList.add("rise");new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){f.classList.add("in");o.disconnect()}})},{threshold:.9}).observe(f)});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jakub Zajíček – fotograf, videomaker a grafik | Ostrava</title>
 <meta name="description" content="Portfolio fotografa, videomakera a grafika Jakuba Zajíčka z Ostravy. Portréty, architektura, reportáž, video a vizuální identity.">

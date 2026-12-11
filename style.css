@@ -368,3 +368,7 @@ button{font:inherit;color:inherit}
 .txt p:first-child{margin-top:0}
 
 /* Barva stránky podle denní doby nastavuje skript v <head> (proměnné --bg, --ink, --muted, --line, --panel, --foot). */
+
+/* Jméno v patičce vyroste zpod hrany (třídu rise přidává skript v <head>; bez JS je jméno vidět rovnou) */
+html.rise .foot .giant{translate:0 80%;transition:translate 2.6s cubic-bezier(.22,.7,.15,1) .2s}
+html.rise .foot.in .giant{translate:0 0}
