@@ -2,35 +2,107 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+<script>/* Barva stránky podle skutečného slunce v Ostravě s plynulým přechodem.
+   Kolem východu slunce noc přejde do ranního papíru, 3 h po východu do bílé, kolem západu do noci. Náhled: ?doba=rano | den | noc */
+(function(){var R={bg:[242,239,232],foot:[22,22,22],line:[217,212,202],panel:[233,229,220]},D={bg:[255,255,255],foot:[22,22,22],line:[218,218,218],panel:[244,244,242]},N={bg:[19,19,19],foot:[19,19,19],line:[44,44,44],panel:[29,29,29]},
+e=document.documentElement,q=(location.search.match(/[?&]doba=(rano|den|noc)/)||[])[1],LAT=49.82,LON=18.26,rad=Math.PI/180;
+function sun(d){/* východ a západ slunce (UTC hodiny) podle NOAA */
+ var n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2000,0,1,12))/864e5)+1,J=n-LON/360,M=(357.5291+.98560028*J)%360,
+ C=1.9148*Math.sin(M*rad)+.02*Math.sin(2*M*rad)+.0003*Math.sin(3*M*rad),L=(M+C+282.9372)%360,T=2451545+J+.0053*Math.sin(M*rad)-.0069*Math.sin(2*L*rad),
+ s=Math.sin(L*rad)*Math.sin(23.44*rad),c=Math.cos(Math.asin(s)),w=Math.acos((Math.sin(-.833*rad)-Math.sin(LAT*rad)*s)/(Math.cos(LAT*rad)*c))/rad;
+ var noon=((T%1)*24+12)%24;return [noon-w/15,noon+w/15]}
+function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t)})}
+function c(v){return "rgb("+v.join(",")+")"}
+function set(){var d=new Date(),p,i,a,b,t;
+ if(q)p=q=="rano"?R:q=="den"?D:N;else{
+  var z=sun(d),off=-d.getTimezoneOffset()/60,up=z[0]+off,dn=z[1]+off,h=d.getHours()+d.getMinutes()/60,
+  K=[[0,N],[up-.5,N],[up+.5,R],[up+2.5,R],[up+3.5,D],[dn-.5,D],[dn+.5,N],[24,N]];
+  for(i=0;i<K.length-1;i++)if(h>=K[i][0]&&h<K[i+1][0])break;if(i>=K.length-1)i=K.length-2;
+  a=K[i];b=K[i+1];t=Math.min(1,Math.max(0,(h-a[0])/(b[0]-a[0])));p={};for(var k in D)p[k]=mix(a[1][k],b[1][k],t)}
+ var L=(.2126*p.bg[0]+.7152*p.bg[1]+.0722*p.bg[2])/255,dark=L<.45,s=e.style,m=document.querySelector('meta[name="theme-color"]');
+ s.setProperty("--bg",c(p.bg));s.setProperty("--foot",c(p.foot));s.setProperty("--line",c(p.line));s.setProperty("--panel",c(p.panel));
+ s.setProperty("--footline",dark?c(p.line):"transparent");
+ s.setProperty("--ink",dark?"#E9E7E2":"#141414");s.setProperty("--muted",dark?"#8C8A86":(L<.97?"#6E6A62":"#6B6B6B"));s.colorScheme=dark?"dark":"light";
+ if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}m.content=c(p.bg);
+ /* ikona v záložce: přes den bílý čtverec s černým logem, v noci obráceně */
+ var f=document.querySelector('link[rel="icon"][href^="data:image/svg"]');if(f){if(!f.dataset.day){f.dataset.day=f.getAttribute("href");document.querySelectorAll('link[rel="icon"][type="image/png"]').forEach(function(x){x.remove()})}
+  var w=dark?f.dataset.day.replace("%23fff","%23131313").replace(/%23111/g,"%23E9E7E2"):f.dataset.day;if(f.getAttribute("href")!==w)f.setAttribute("href",w)}}
+set();document.addEventListener("DOMContentLoaded",set);setInterval(set,60000)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Stránka nenalezena – Jakub Zajíček</title>
 <link rel="icon" type="image/png" sizes="192x192" href="/logo/icon-192.png">
 <style>
 @font-face{font-family:"Satoshi";src:url("/fonts/Satoshi-Variable.woff2") format("woff2");font-weight:300 900;font-display:swap}
-:root{--ink:#111;--pad:clamp(16px,3vw,40px);--fig:min(9vh,70px)}
+:root{--bg:#fff;--ink:#111;--muted:#888;--pad:clamp(16px,3vw,40px)}
 *{box-sizing:border-box;margin:0}
-body{font-family:"Satoshi",system-ui,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+html,body{height:100%}
+body{font-family:"Satoshi",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;transition:background-color 3s,color 3s}
 a{color:inherit}
-.e{position:relative;height:100vh;height:100svh;overflow:hidden}
-.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);font-size:13px}
+.e{position:relative;height:100vh;height:100svh;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);font-size:13px}
 .top a{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 .mark{width:22px;height:auto}
-.floor{position:absolute;left:0;right:0;top:calc(52% + var(--fig) * .758);border-top:1px solid var(--ink)}
-.fig{position:absolute;left:66%;top:52%;height:var(--fig);width:auto;overflow:visible}
-.txt{position:absolute;left:var(--pad);bottom:28px;font-size:13px;line-height:1.5}
+.txt{position:absolute;z-index:2;left:var(--pad);bottom:28px;font-size:13px;line-height:1.5}
 .txt b{display:block;font-weight:500;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;margin-bottom:10px}
-.num{position:absolute;right:var(--pad);bottom:28px;font-size:13px;color:#888}
-@media (max-width:700px){.fig{left:60%}}
+.hint{display:block;margin-top:6px;color:var(--muted)}
+.num{position:absolute;z-index:2;right:var(--pad);bottom:28px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.msg{position:absolute;z-index:2;left:0;right:0;top:24%;text-align:center;font-size:13px;line-height:1.6;color:var(--muted);pointer-events:none}
+.msg b{display:block;color:var(--ink);font-weight:500;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.02em;margin-bottom:4px}
 </style>
 </head>
 <body>
-<main class="e">
+<main class="e" id="hra">
+  <canvas id="c" aria-hidden="true"></canvas>
   <div class="top"><a href="/"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Jakub Zajíček</span></a><span>Ostrava, CZ</span></div>
-  <div class="floor"></div>
-  <svg class="fig" viewBox="460 260 274 880" aria-hidden="true"><circle cx="658.655" cy="336.087" r="75.13" fill="currentColor"/><path fill="currentColor" d="M613.496 499.138 L703.814 499.138 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg>
-  <div class="txt"><b>Tady nic není.</b>Jen prázdný prostor. <a href="/">Zpátky na web →</a></div>
-  <span class="num">404</span>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="txt"><b>Tady nic není.</b>Jen prázdný prostor. <a href="/">Zpátky na web →</a><span class="hint" id="hint">Nebo si zahraj: mezerník nebo ťukni.</span></div>
+  <span class="num" id="num">404</span>
 </main>
+<script>
+/* Skrytá hra: postavička „j“ skáče přes betonové bloky. Každý přeskočený blok je jeden snímek, celý film má 36. */
+(function(){
+var cv=document.getElementById("c"),x=cv.getContext("2d"),root=document.getElementById("hra"),msg=document.getElementById("msg"),num=document.getElementById("num"),hint=document.getElementById("hint");
+var HEAD=new Path2D(),BODY=new Path2D("M613.496 499.138 L703.814 499.138 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z");
+HEAD.arc(658.655,336.087,75.13,0,Math.PI*2);
+var W,H,dpr,floorY,s,figH,homeX,px,state="idle",y=0,vy=0,obs=[],shot=0,speed,nextGap,last=0,t0=0,best=0,tilt=0;
+try{best=+localStorage.getItem("j404")||0}catch(e){}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||(n=="--bg"?"#fff":"#111")}
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=root.clientWidth;H=root.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+ figH=Math.max(56,Math.min(H*.11,90));s=figH/880;floorY=H*.52+figH*.758;homeX=W*(W<700?.6:.66);if(state=="idle")px=homeX;draw()}
+/* postavička: bod 926.7 ve viewBoxu (konec těla) sedí na podlaze */
+function fig(cx,lift,ink){x.save();x.translate(cx,floorY-lift);x.rotate(tilt);x.scale(s,s);x.translate(-658.655,-926.748);x.fillStyle=ink;x.fill(HEAD);x.fill(BODY);x.restore()}
+function draw(){var ink=col("--ink"),bg=col("--bg");x.clearRect(0,0,W,H);
+ x.fillStyle=ink;x.fillRect(0,Math.round(floorY),W,1);
+ /* ocásek musí jít „pod podlahu“, takže čára se pod tělem nepřerušuje – stejně jako na původní 404 */
+ obs.forEach(function(o){x.fillStyle=ink;x.fillRect(o.x,floorY-o.h,o.w,o.h+1);if(o.arch){x.fillStyle=bg;x.beginPath();x.arc(o.x+o.w/2,floorY,o.w*.32,Math.PI,0);x.fill()}});
+ fig(px,y,ink)}
+function start(){state="run";obs=[];shot=0;y=0;vy=0;speed=Math.max(300,W*.34);nextGap=.9;msg.textContent="";hint.textContent="Skok: mezerník nebo ťuknutí.";num.textContent="Snímek 0 / 36";t0=performance.now()}
+function jump(){if(state!="run"){if(state=="idle"||performance.now()-t0>400)start();return}if(y<=0.5){var peak=figH*1.15,T=.62;vy=4*peak/T}}
+function over(win){state=win?"win":"over";t0=performance.now();if(shot>best){best=shot;try{localStorage.setItem("j404",best)}catch(e){}}
+ msg.innerHTML=win?"<b>Celý film nafocený.</b>36 snímků bez jediné chyby. Mezerník nebo ťuknutí = nový film.":"<b>Konec filmu na snímku "+shot+".</b>Nejlepší: "+best+" / 36. Mezerník nebo ťuknutí = znovu."}
+function step(now){var dt=Math.min(.05,(now-(last||now))/1000);last=now;
+ if(state=="run"){var peak=figH*1.15,T=.62,g=8*peak/(T*T);
+  if(px>W*.22)px=Math.max(W*.22,px-dt*W*1.2);
+  vy-=g*dt;y=Math.max(0,y+vy*dt);if(y==0)vy=0;tilt=y>0?-.12:Math.sin(now/90)*.02;
+  speed+=dt*6;nextGap-=dt;
+  if(nextGap<=0){var bh=figH*.67,h=bh*(.3+Math.random()*.42),w=10+Math.random()*24,big=Math.random()<.18;
+   if(big){w=figH*.55;h=bh*.62}
+   obs.push({x:W+10,w:w,h:h,arch:big,passed:false});
+   if(!big&&Math.random()<.22)obs.push({x:W+10+w+4,w:8+Math.random()*10,h:h*(.6+Math.random()*.4),passed:false,twin:true});
+   nextGap=Math.max(.55,(.95+Math.random()*.9)-shot*.012)}
+  var fx0=px-75*s,fx1=px+75*s,fy1=floorY-y,fy0=fy1-(926.748-261)*s;
+  for(var i=0;i<obs.length;i++){var o=obs[i];o.x-=speed*dt;
+   if(o.x<fx1-4&&o.x+o.w>fx0+4&&fy1>floorY-o.h+3){over(false);break}
+   if(!o.passed&&!o.twin&&o.x+o.w<fx0){o.passed=true;shot++;num.textContent="Snímek "+shot+" / 36";if(shot>=36){over(true);break}}}
+  obs=obs.filter(function(o){return o.x+o.w>-20})}
+ else if(state=="idle"){tilt=0}
+ draw();requestAnimationFrame(step)}
+document.addEventListener("keydown",function(e){if(e.code=="Space"||e.key==" "||e.key=="ArrowUp"){e.preventDefault();jump()}});
+root.addEventListener("pointerdown",function(e){if(e.target.closest("a"))return;e.preventDefault();jump()});
+window.addEventListener("resize",size);size();requestAnimationFrame(step);
+})();
+</script>
 </body>
 </html>
