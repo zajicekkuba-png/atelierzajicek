@@ -273,8 +273,11 @@ function set(){{var d=new Date(),p,i,a,b,t;
  s.setProperty("--bg",c(p.bg));s.setProperty("--foot",c(p.foot));s.setProperty("--line",c(p.line));s.setProperty("--panel",c(p.panel));
  s.setProperty("--footline",dark?c(p.line):"transparent");
  s.setProperty("--ink",dark?"#E9E7E2":"#141414");s.setProperty("--muted",dark?"#8C8A86":(L<.97?"#6E6A62":"#6B6B6B"));s.colorScheme=dark?"dark":"light";
- if(!m){{m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}}m.content=c(p.bg)}}
-set();setInterval(set,60000)}})();</script>
+ if(!m){{m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}}m.content=c(p.bg);
+ /* ikona v záložce: přes den bílý čtverec s černým logem, v noci obráceně */
+ var f=document.querySelector('link[rel="icon"][href^="data:image/svg"]');if(f){{if(!f.dataset.day){{f.dataset.day=f.getAttribute("href");document.querySelectorAll('link[rel="icon"][type="image/png"]').forEach(function(x){{x.remove()}})}}
+  var w=dark?f.dataset.day.replace("%23fff","%23131313").replace(/%23111/g,"%23E9E7E2"):f.dataset.day;if(f.getAttribute("href")!==w)f.setAttribute("href",w)}}}}
+set();document.addEventListener("DOMContentLoaded",set);setInterval(set,60000)}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)} – Jakub Zajíček</title>
 <meta name="description" content="{esc(desc)}">
