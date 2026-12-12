@@ -48,9 +48,21 @@
   function items() {
     var seen = {}, src = filtered().filter(function (p) { if (!p.proj) return true; if (seen[p.proj]) return false; seen[p.proj] = 1; return true; });
     if (state.filter !== "vse") return src;
+    /* „Všechny práce“: střídají se kategorie po 3 fotkách (portréty, architektura, …), videa až na konci */
+    var MIX = 3, groups = {}, ids = [], tail = [];
+    src.forEach(function (p) {
+      if (p.cat === "video" || p.vid) { tail.push(p); return; }
+      if (!groups[p.cat]) { groups[p.cat] = []; ids.push(p.cat); }
+      groups[p.cat].push(p);
+    });
     var order = {}; DATA.categories.forEach(function (c, k) { order[c.id] = k; });
-    var rank = function (p) { return order.hasOwnProperty(p.cat) ? order[p.cat] : 999; };
-    return src.map(function (p, k) { return [p, k]; }).sort(function (a, b) { return (rank(a[0]) - rank(b[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
+    ids.sort(function (a, b) { return (order.hasOwnProperty(a) ? order[a] : 999) - (order.hasOwnProperty(b) ? order[b] : 999); });
+    var out = [], left = true;
+    for (var r = 0; left; r++) {
+      left = false;
+      ids.forEach(function (id) { var part = groups[id].slice(r * MIX, r * MIX + MIX); if (part.length) { out = out.concat(part); left = true; } });
+    }
+    return out.concat(tail);
   }
   var PLAY = '<span class="play" aria-hidden="true"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></i></span>';
   function media(p, sizes) {
