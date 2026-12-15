@@ -34,10 +34,13 @@
 
   /* ---------- gallery ---------- */
   function counts() { var c = {}; DATA.photos.forEach(function (p) { c[p.cat] = (c[p.cat] || 0) + 1; }); return c; }
-  function filtered() { return state.filter === "vse" ? DATA.photos : DATA.photos.filter(function (p) { return p.cat === state.filter; }); }
+  /* Galerie nemíchá obory: místo „Všechny práce“ se otevře první kategorie (Portréty) a filtry přepínají mezi obory. */
+  function firstCat() { var c = counts(), f = DATA.categories.filter(function (x) { return c[x.id]; })[0]; return f ? f.id : "vse"; }
+  function filtered() { if (state.filter === "vse") state.filter = firstCat(); return state.filter === "vse" ? DATA.photos : DATA.photos.filter(function (p) { return p.cat === state.filter; }); }
   function renderFilters() {
     var c = counts(), f = $("filters");
-    var defs = [{ id: "vse", label: "Všechny práce", n: DATA.photos.length }].concat(
+    if (state.filter === "vse") state.filter = firstCat();
+    var defs = [].concat(
       DATA.categories.filter(function (x) { return c[x.id]; }).map(function (x) { return { id: x.id, label: x.label, n: c[x.id] }; }));
     f.hidden = !DATA.photos.length || state.view === "list";
     if ($("viewtog")) $("viewtog").hidden = !DATA.photos.length;
@@ -270,7 +273,7 @@
   function renderMenu() {
     if (!$("ddMenu")) return;
     var c = counts();
-    $("ddMenu").innerHTML = '<a href="#portfolio" data-go="vse">Všechny práce</a>' + DATA.categories.filter(function (x) { return c[x.id]; }).map(function (x) {
+    $("ddMenu").innerHTML = DATA.categories.filter(function (x) { return c[x.id]; }).map(function (x) {
       return '<a href="#' + x.id + '" data-go="' + x.id + '">' + esc(x.label) + "</a>";
     }).join("") + ((DATA.projects || []).length ? '<a href="#projekty" class="dd-proj">Projekty</a>' : "");
   }
