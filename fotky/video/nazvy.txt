@@ -1,0 +1,10 @@
+# Názvy fotek v této kategorii. Jeden řádek = jedna fotka:
+# soubor.jpg = Název | rok | kontext   (rok a kontext jsou nepovinné)
+# Kontext = pro koho nebo proč fotka vznikla, zobrazí se pod názvem místo kategorie. Návod: fotky/JAK-PSAT-POPISKY.txt
+# Řádky začínající # se na webu nezobrazí.
+#
+# UPRAV: kontext a chybějící roky jsem předvyplnil podle toho, co vím (projekty, klienti, místa, data z fotek).
+# Přepiš, co nesedí. Když kontext změníš, uprav i anglický překlad v preklad-fotky-en.txt.
+
+Morphies animace krabičky.mp4 = Morphies animace krabičky | 2025 | animace obalu
+Kaféza video pro AR.mp4 = Kaféza video pro AR | 2025 | video pro AR aplikaci
