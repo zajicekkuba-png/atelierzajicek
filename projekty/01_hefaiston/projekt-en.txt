@@ -1,0 +1,17 @@
+# ANGLICKÁ VERZE PROJEKTU (zobrazí se na atelierzajicek.cz/en/projekty/…)
+# Stejný formát jako projekt.txt. Pořadí, obal a fotky se berou z českého projekt.txt.
+# Když změníš český text, uprav i tento. Řádky začínající # se nezobrazí.
+
+Title: Hefaiston Helfštýn
+Subtitle: Logo redesign and promotional materials for the largest gathering of blacksmiths, held at Helfštýn Castle
+Client: Comenius Museum in Přerov
+Field: Visual identity
+Role: Logo, visual style, print and online advertising
+---
+Hefaiston is the largest gathering of blacksmiths, held at Helfštýn Castle in the Czech Republic. For the 2023 edition I designed a complete visual identity, from the logo and colours to posters, online banners, business cards and diplomas.
+
+## Solution
+The identity is built on the contrast of bold red and black: red recalls a glowing forge and hot steel, black recalls coal. The logo modernises the festival's original mark, combining the motif of a face with lines that evoke red-hot iron, and a large typographic numeral gives all materials a consistent, recognisable rhythm.
+
+## Result
+A new logo and a set of materials that work on posters, in online advertising and in print to promote the festival.
