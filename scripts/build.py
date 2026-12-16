@@ -10,7 +10,8 @@ except Exception:
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "fotky", ROOT / "_site"
-SITE_FILES = ["index.html", "404.html", "style.css", "app.js", "profil.jpg", "og.jpg", "hero.jpg", "hero-m.jpg", "fonts/Zodiak-Variable.woff2", "fonts/Satoshi-Variable.woff2", "logo/apple-touch-icon.png", "logo/icon-192.png"]
+ASSETS = {}
+SITE_FILES = ["index.html", "404.html", "style.css", "app.js", "menu.js", "profil.jpg", "og.jpg", "hero.jpg", "hero-m.jpg", "fonts/Zodiak-Variable.woff2", "fonts/Satoshi-Variable.woff2", "logo/apple-touch-icon.png", "logo/icon-192.png"]
 KNOWN = {  # pořadí tady = pořadí kategorií na webu
     "portrety": ("Portréty a lidé", "Fotografie"),
     "produkt": ("Produkty a značky", "Fotografie"),
@@ -290,6 +291,9 @@ def body_html(text):
 def page_head(title, desc, image, url, css, lang="cs", alt_url=""):
     en = lang == "en"
     pre = "/en" if en else ""
+    other = alt_url.replace(SITE_URL, '') or '/'
+    lang_sw = (f'<a class="lang" href="{other}" hreflang="cs" lang="cs">CZ</a> / <b class="lang-on">EN</b>' if en
+               else f'<b class="lang-on">CZ</b> / <a class="lang" href="{other}" hreflang="en" lang="en">EN</a>')
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -340,14 +344,19 @@ document.addEventListener("DOMContentLoaded",function(){{var f=document.querySel
 <body class="proj-page">
 <header class="site-head solid">
   <a class="brand" href="{pre}/" aria-label="{"Jakub Zajíček – home" if en else "Jakub Zajíček – hlavní stránka"}"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Jakub Zajíček</span></a>
-  <nav class="nav" aria-label="{"Main navigation" if en else "Hlavní navigace"}">
-    <a href="{pre}/#portfolio">Portfolio</a>
-    <a href="{pre}/#projekty">{"Projects" if en else "Projekty"}</a>
-    <a href="{pre}/#o-mne">{"About" if en else "O mně"}</a>
-    <a href="{pre}/#kontakt">{"Contact" if en else "Kontakt"}</a>
-  </nav>
-  <span class="head-r"><span class="city">Ostrava · </span><a class="lang" href="{alt_url.replace(SITE_URL, '') or '/'}" hreflang="{"cs" if en else "en"}">{"CZ" if en else "EN"}</a></span>
+  <span class="clock"><span class="city">Ostrava, CZ</span> <time id="clock"></time></span>
+  <span class="head-r lang-sw">{lang_sw}</span>
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu"><i aria-hidden="true"></i><span>Menu</span></button>
 </header>
+<nav class="side-nav" aria-label="{"Main navigation" if en else "Hlavní navigace"}">
+  <span class="sn l"><a href="{pre}/#portfolio">Portfolio</a><a href="{pre}/#projekty">{"Projects" if en else "Projekty"}</a></span>
+  <span class="sn r"><a href="{pre}/#o-mne">{"About" if en else "O mně"}</a><a href="{pre}/#kontakt">{"Contact" if en else "Kontakt"}</a></span>
+</nav>
+<div class="mmenu" id="mmenu">
+  <nav aria-label="Menu"><a href="{pre}/#portfolio">Portfolio<sup>01</sup></a><a href="{pre}/#projekty">{"Projects" if en else "Projekty"}<sup>02</sup></a><a href="{pre}/#o-mne">{"About" if en else "O mně"}<sup>03</sup></a><a href="{pre}/#kontakt">{"Contact" if en else "Kontakt"}<sup>04</sup></a></nav>
+  <div class="mm-foot"><span class="lang-sw">{lang_sw}</span><a class="mail" href="mailto:zajicekkuba@seznam.cz">zajicekkuba@seznam.cz</a></div>
+</div>
+<script src="/{ASSETS.get("menu.js", "menu.js")}" defer></script>
 """
 
 def video_size(path):
@@ -669,7 +678,7 @@ def hero_tone():
 def bust_cache():
     """style.css a app.js dostanou v názvu otisk obsahu, aby prohlížeče vždy načetly novou verzi."""
     names = {}
-    for f in ("style.css", "app.js"):
+    for f in ("style.css", "app.js", "menu.js"):
         src = OUT / f
         if src.exists():
             h = hashlib.sha1(src.read_bytes()).hexdigest()[:8]
@@ -824,7 +833,9 @@ def main():
         p.pop("name")
     if not build_hero_slides():
         hero_tone()
+    global ASSETS
     assets = bust_cache()
+    ASSETS = assets
     projects, pfail = build_projects(img_dir, assets.get("style.css", "style.css"))
     failed += pfail
     link_projects(photos)
