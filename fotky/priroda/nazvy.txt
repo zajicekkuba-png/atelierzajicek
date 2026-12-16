@@ -1,17 +1,24 @@
 # Názvy fotek v této kategorii. Jeden řádek = jedna fotka:
-# soubor.jpg = Název | rok | popis   (rok a popis jsou nepovinné, např. „Kovář | 2024 | Reportáž“)
-# Názvy jsou jen návrhy podle toho, co je na fotce – klidně je přepiš.
+# soubor.jpg = Název | rok | kontext   (rok a kontext jsou nepovinné)
+# Kontext = pro koho nebo proč fotka vznikla, zobrazí se pod názvem místo kategorie. Návod: fotky/JAK-PSAT-POPISKY.txt
 # Řádky začínající # se na webu nezobrazí.
+#
+# UPRAV: kontext a chybějící roky jsem předvyplnil podle toho, co vím (projekty, klienti, místa, data z fotek).
+# Přepiš, co nesedí. Když kontext změníš, uprav i anglický překlad v preklad-fotky-en.txt.
 
-1746000242566.jpg = Medúza
+1_Medúza.jpg = Medúza | 2023 | Oceanogràfic, Valencie
+2_Hra s bokehem.jpg = Hra s bokehem |  | volná série
+Holub.jpg = Holub | 2024 | volná série
+Kobylka.jpg = Kobylka |  | makro
+Plameňák.jpg = Plameňák | 2023 | Valencie
+Volavka v oblouku.jpg = Volavka v oblouku | 2023 | Valencie
+
+# Starší řádky k fotkám, které teď ve složce nejsou (můžeš smazat):
 1746000242791.jpg = Slunečnice
-1746000242807.jpg = Kobylka
 1795030335686.jpg = Osamělý strom
 1795030338595.jpg = Listí proti světlu
-20240508151709_img_8229.jpg = Holub
 dsf7628.jpg = Bouřlivé moře
 dsf7873.jpg = Pinie
 dsf8021.jpg = Listy
 img_6461_1.jpg = Volavka
-img_6693_1.jpg = Plameňák
 img_6726_1.jpg = Jeřáb panenský
