@@ -1,0 +1,16 @@
+# ANGLICKÁ VERZE PROJEKTU (zobrazí se na atelierzajicek.cz/en/projekty/…)
+# Stejný formát jako projekt.txt. Pořadí, obal a fotky se berou z českého projekt.txt.
+# Když změníš český text, uprav i tento. Řádky začínající # se nezobrazí.
+
+Title: Kaféza
+Subtitle: Brand identity for a fictional café
+Field: Visual identity
+Role: Symbol, logo, packaging and brand manual
+---
+Kaféza is my graduation project, a visual identity for a café. I based the work on conversations with owners of local cafés.
+
+## Solution
+The core is a symbol derived from the letter K, with soft organic shapes that recall flowing coffee. It is paired with a bold logotype and a simple black and white palette, so the brand works on cups, carriers and menus alike.
+
+## Result
+A brand manual and a set of applications: cups with a carrier, a menu and other materials for running the café.
