@@ -1,12 +1,31 @@
 # Názvy fotek v této kategorii. Jeden řádek = jedna fotka:
-# soubor.jpg = Název | rok | popis   (rok a popis jsou nepovinné, např. „Kovář | 2024 | Reportáž“)
-# Názvy jsou jen návrhy podle toho, co je na fotce – klidně je přepiš.
+# soubor.jpg = Název | rok | kontext   (rok a kontext jsou nepovinné)
+# Kontext = pro koho nebo proč fotka vznikla, zobrazí se pod názvem místo kategorie. Návod: fotky/JAK-PSAT-POPISKY.txt
 # Řádky začínající # se na webu nezobrazí.
+#
+# UPRAV: kontext a chybějící roky jsem předvyplnil podle toho, co vím (projekty, klienti, místa, data z fotek).
+# Přepiš, co nesedí. Když kontext změníš, uprav i anglický překlad v preklad-fotky-en.txt.
 
+1_Poutník.jpg = Poutník | 2024 | volná série
+2_1795030878956.jpg = Vlna | 2025 | volná série
+3_Prostor jako příběh.jpg = Prostor jako příběh |  | volná série
+4_Strukturovaný detail.jpg = Strukturovaný detail | 2024 | volná série
+1746000242433.jpg = Rezavé soukolí | 2023 | industriální detail
+1746000242468.jpg = Věž Nové radnice | 2023 | Ostrava
+1746000242990.jpg = Úzké okno | 2025 | volná série
+1795030337354.jpg = Křivky fasády | 2023 | volná série
+1795030339066.jpg = Ocelová konstrukce | 2024 | volná série
+1795033402755.jpg = Pod obloukem | 2025 | Ostrava-Poruba
+Schody.jpg = Schody | 2026 | volná série
+dsc05884.jpg = Komín | 2024 | Ostrava
+img-4514.jpg = Trojúhelník světla | 2023 | Valencie
+img-4619.jpg = Lamely v oblouku | 2023 | Valencie
+img-4942.jpg = Arkády | 2023 | Valencie
+img-6270-pano-2.jpg = Kupole ve Valencii | 2023 | Valencie
+
+# Starší řádky k fotkám, které teď ve složce nejsou (můžeš smazat):
 1746000242424.jpg = Lamely|2023|
-1746000242433.jpg = Rezavé soukolí|2023|
 1746000242441.jpg = Ozubené kolo|2023|
-1746000242468.jpg = Věž Nové radnice|2023|
 1746000242475.jpg = Most u Karolíny|2024|
 1746000242480.jpg = Světlo v hale|2023|
 1746000242502.jpg = Věž ve stínu|2024|
@@ -16,14 +35,7 @@
 1746000242836.jpg = Mezi nosníky|2025|
 1746000242881.jpg = Instalace v hale|2024|
 1746000242918.jpg = Obraz mezi řetězy
-1746000242990.jpg = Úzké okno|2025|
-1795030337354.jpg = Křivky fasády|2023|
-1795030339066.jpg = Ocelová konstrukce|2024|
 1795030878774.jpg = Betonová křivka|2025|
-1795030878956.jpg = Vlna|2025|
-1795033402755.jpg = Pod obloukem|2025|
-Poutník = Poutník|2024|
-dsc05884.jpg = Komín|2024|
 dsf0444.jpg = Věž kostela|2026|
 dsf5075.jpg = Ostnatý drát|2025|
 dsf5086.jpg = 1. nástupiště|2026|
@@ -32,11 +44,7 @@ dsf7918.jpg = Aréna v noci|2026|
 dsf8445.jpg = Do výšky|2024|
 img-1252.jpg = Cihlová fasáda|2023|
 img-20231020-071841-180.jpg = Svět ve skleněné kouli|2023|
-img-4514.jpg = Trojúhelník světla|2023|
-img-4619.jpg = Lamely v oblouku|2023|
-img-4942.jpg = Arkády|2023|
 img-6248.jpg = Kašna ve Valencii|2023|
-img-6270-pano-2.jpg = Kupole ve Valencii|2023|
 img-9275.jpg = Mariánský sloup|2025|
 img-9798.jpg = Kupole věže|2025|
 porubsky-oblouk-1.jpg = Porubský oblouk|2025|
