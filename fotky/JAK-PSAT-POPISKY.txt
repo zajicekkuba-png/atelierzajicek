@@ -1,0 +1,67 @@
+JAK PSÁT POPISKY K FOTKÁM
+=========================
+
+Popisky se píšou do souboru nazvy.txt v každé složce s kategorií
+(fotky/portrety/nazvy.txt, fotky/architektura/nazvy.txt …).
+Tento soubor je jen návod, web ho nečte.
+
+
+FORMÁT JEDNOHO ŘÁDKU
+--------------------
+
+  soubor.jpg = Název | rok | pro koho / kontext
+
+  - Název   = jak se fotka jmenuje (zobrazí se tučně)
+  - rok     = kdy vznikla (2024, nebo i 2023–2024)
+  - kontext = pro koho nebo proč vznikla. Zobrazí se pod názvem
+              místo kategorie, např. „pro TOAST ateliér, 2025“.
+
+Rok i kontext jsou nepovinné. Pořadí za názvem je jedno,
+rok se pozná podle čísla.
+
+
+CO PSÁT DO KONTEXTU
+-------------------
+
+Krátce, malým písmenem, bez tečky na konci. Vyber jeden typ:
+
+  Zakázka pro klienta:      pro TOAST ateliér
+                            pro artherapy.cz
+                            pro Moravskoslezský kraj
+  Firemní / komerční:       firemní portrét
+                            produktová fotografie pro Morphies
+  Volná tvorba:             volný projekt
+                            ze série Solarizace
+  Spolupráce:               ve spolupráci s Danou Novou (modelka)
+  Škola / soutěž:           Model Young Package 2025
+                            absolventská práce
+  Místo (u architektury):   Ostrava-Poruba
+                            Valencie
+
+Když se hodí, můžeš spojit dva údaje čárkou:
+  pro TOAST ateliér, Ostrava
+
+
+PŘÍKLADY
+--------
+
+  _DSF0938.jpg = Oplování plechu | 2025 | pro TOAST ateliér
+  1_Kruh a prostor = Kruh a prostor | 2026 | pro artherapy.cz
+  Nikol.jpg = Nikol | 2024 | volný projekt
+  Aurelio.jpg = Aurelio | 2025 | firemní portrét
+  1_Poutník.jpg = Poutník | 2024 | Ostrava-Poruba
+  Kupole.jpg = Kupole ve Valencii | 2023 | Erasmus+ Valencie
+
+Na webu se pak pod fotkou ukáže:
+  Oplování plechu
+  pro TOAST ateliér, 2025
+
+
+TIPY
+----
+
+- Jméno klienta piš jen tehdy, když s tím klient souhlasí.
+- U lidí na fotce neuváděj příjmení bez jejich souhlasu.
+- Řádek začínající # se na webu neukáže, hodí se na poznámky.
+- Když fotku přejmenuješ přímo na její název (např. Poutník.jpg),
+  řádek v nazvy.txt se najde i podle názvu.
