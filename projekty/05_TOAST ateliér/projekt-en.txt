@@ -1,0 +1,17 @@
+# ANGLICKÁ VERZE PROJEKTU (zobrazí se na atelierzajicek.cz/en/projekty/…)
+# Stejný formát jako projekt.txt. Pořadí, obal a fotky se berou z českého projekt.txt.
+# Když změníš český text, uprav i tento. Řádky začínající # se nezobrazí.
+
+Title: TOAST studio
+Subtitle: Reportage from the studio of Lukáš Staš and Miloš Toman
+Field: Reportage photography
+Client: TOAST studio
+Role: Photography and post-production
+---
+TOAST is the studio of Lukáš Staš and Miloš Toman. I photographed them at work and with their finished pieces. The aim was to capture how their work is made, not just how it looks on the wall.
+
+## Two different approaches
+Lukáš paints large abstract canvases, often directly on the floor, pouring and spraying paint. Miloš experiments with etching and burning metal, so fire is part of the work in the studio too. I tried to capture the energy and rhythm of both, and the details that get lost in the finished piece.
+
+## Finished work
+The second part of the shoot belonged to the works themselves: the texture of paint and metal that only comes alive with light, and the paintings outside in daylight.

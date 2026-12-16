@@ -1,4 +1,4 @@
-l# PROJEKT: TOAST ateliér
+# PROJEKT: TOAST ateliér
 # Pořadí fotek: číslo na začátku názvu (1_, 2_, 3_ …). První fotka je titulní.
 # Popisky pod fotkami jsou v souboru nazvy.txt.
 # Řádky začínající # se na webu nezobrazí. Text pod čárou --- klidně přepiš.
