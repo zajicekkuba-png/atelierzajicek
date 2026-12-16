@@ -1,16 +1,21 @@
 # Názvy fotek v této kategorii. Jeden řádek = jedna fotka:
-# soubor.jpg = Název | rok | popis   (rok a popis jsou nepovinné, např. „Kovář | 2024 | Reportáž“)
-# Názvy jsou jen návrhy podle toho, co je na fotce – klidně je přepiš.
+# soubor.jpg = Název | rok | kontext   (rok a kontext jsou nepovinné)
+# Kontext = pro koho nebo proč fotka vznikla, zobrazí se pod názvem místo kategorie. Návod: fotky/JAK-PSAT-POPISKY.txt
 # Řádky začínající # se na webu nezobrazí.
+#
+# UPRAV: kontext a chybějící roky jsem předvyplnil podle toho, co vím (projekty, klienti, místa, data z fotek).
+# Přepiš, co nesedí. Když kontext změníš, uprav i anglický překlad v preklad-fotky-en.txt.
 
-1746000242725.jpg = Svatozář
-1784443394641.jpg = Ucho|socha: David Moješčík
+1_1795033403120.jpg = Detail sloupku |  | experiment se solarizací
+2_dsf0368.jpg = Změna majetku |  | volný projekt
+3_1784443394641.jpg = Ucho |  | socha: David Moješčík
+1795030337036.jpg = Barevný ateliér | 2026 | pro TOAST ateliér
+Svatozář.jpg = Svatozář |  | experiment se solarizací
+dsf1027.jpg = Plamen a barva | 2026 | pro TOAST ateliér
+img_8352-enhanced-nr_1794982580362.jpg = Studie nohy |  | experiment se solarizací
+img_8745.jpg = Na schodech |  | volný projekt
+
+# Starší řádky k fotkám, které teď ve složce nejsou (můžeš smazat):
 1795030336711.jpg = Textura
 1795030336782.jpg = Detail zdi
-1795030337036.jpg = Barevný ateliér
-1795033403120.jpg = Detail sloupku
-dsf0368.jpg = Změna majetku
-dsf1027.jpg = Plamen a barva
 dsf7006_1.jpg = Socha v prostoru|socha: David Moješčík
-img_8352-enhanced-nr_1794982580362.jpg = Studie nohy
-img_8745.jpg = Na schodech
