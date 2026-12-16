@@ -1,13 +1,31 @@
 # Názvy fotek v této kategorii. Jeden řádek = jedna fotka:
-# soubor.jpg = Název | rok | popis   (rok a popis jsou nepovinné, např. „Kovář | rok Reportáž“)
-# Názvy jsou jen návrhy podle toho, co je na fotce – klidně je přepiš.
+# soubor.jpg = Název | rok | kontext   (rok a kontext jsou nepovinné)
+# Kontext = pro koho nebo proč fotka vznikla, zobrazí se pod názvem místo kategorie. Návod: fotky/JAK-PSAT-POPISKY.txt
 # Řádky začínající # se na webu nezobrazí.
+#
+# UPRAV: kontext a chybějící roky jsem předvyplnil podle toho, co vím (projekty, klienti, místa, data z fotek).
+# Přepiš, co nesedí. Když kontext změníš, uprav i anglický překlad v preklad-fotky-en.txt.
 
+1_Kruh a prostor.jpg = Kruh a prostor | 2026 | pro artherapy.cz
+2_Lukáš.jpg = Lukáš |  | ateliérový portrét
+3_Nikol.jpg = Nikol | 2023 | volný projekt
+4_Ivča.jpg = Ivča | 2026 | pro artherapy.cz
+6_Eva.jpg = Eva |  | portrét v plenéru
+7_MEET ME in the MEADOW.jpg = MEET ME in the MEADOW |  | reportáž z tvorby
+Aurelio.jpg = Aurelio |  | portrét v ulici
+Danča.jpg = Danča |  | ateliérový portrét
+Deed.jpg = Deed |  | koncertní fotografie
+Kovář.jpg = Kovář | 2024 | Hefaiston, hrad Helfštýn
+Nebesa.jpg = Nebesa |  | portrét v plenéru
+Nela.jpg = Nela |  | ateliérový portrét
+Oplování plechu.jpg = Oplování plechu | 2026 | pro TOAST ateliér
+Portrét v ateliéru kresby.jpg = Portrét v ateliéru kresby | 2025 | AVE ART Ostrava
+Vězněm linií.jpg = Vězněm linií | 2024 | volný projekt
+
+# Starší řádky k fotkám, které teď ve složce nejsou (můžeš smazat):
 1665413471317.jpg = Kouř a světlo | 2025 |
 1746000242606.jpg = Portrét v ulici | 2025 |
-1746000242625.jpg = Kovář | 2024 |
 1746000242900.jpg = Pohled skrz kolo | 2024 |
-1746000243072.jpg = Portrét v ateliéru kresby | 2025 |
 1746000243079.jpg = V ateliéru kresby | 2025 |
 6IMG7263.jpg = Westernový styl | 2026 |
 6IMG7413 (3).jpg = Neonový pohled | 2026 |
@@ -23,4 +41,3 @@ _DSF0682 (1).jpg = Sprej | 2026 |
 _DSF0907 (1).jpg = Na pódiu | 2026 |
 _DSF0938.jpg = Oheň a barva | 2026 |
 _DSF0941.jpg = Plamen | 2026 |
-1_Kruh a prostor = Kruh a prostor | 2026 |
