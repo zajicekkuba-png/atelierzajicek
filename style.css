@@ -486,3 +486,16 @@ html.rise .foot.in .giant{translate:0 0}
 .ix-pv{position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
 .ix-pv.show{opacity:1}
 .ix-pv img{display:block;width:100%;height:auto}
+/* ---------- Index: na mobilu náhled projektu přímo v řádku ---------- */
+.ix-th{display:none}
+@media (max-width:700px){
+  .ix-r{grid-template-columns:38vw minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"th t y" "th f f";gap:4px 14px;align-items:start;padding:14px 0}
+  .ix-r::before{display:none}
+  .ix-th{display:block;grid-area:th;aspect-ratio:4 / 3;overflow:hidden;background:var(--panel)}
+  .ix-th img{display:block;width:100%;height:100%;object-fit:cover}
+  .ix-n,.ix-a{display:none}
+  .ix-t{grid-area:t;font-size:17px;line-height:1.2}
+  .ix-y{grid-area:y}
+  .ix-f{display:block;grid-area:f;font-size:12px}
+  .ix-r:hover,.ix-r:focus-visible{color:var(--ink)}
+}

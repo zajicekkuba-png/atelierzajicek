@@ -73,3 +73,30 @@ Detail ==> Detail
 Detail malby ==> Painting detail
 Lukáš Staš s hotovým obrazem ==> Lukáš Staš with a finished painting
 Stáhnout manuál identity ==> Download the identity manual
+
+# Kontext pod názvem fotky (třetí část řádku v nazvy.txt)
+pro artherapy.cz ==> for artherapy.cz
+ateliérový portrét ==> studio portrait
+volný projekt ==> personal project
+portrét v plenéru ==> outdoor portrait
+reportáž z tvorby ==> behind-the-scenes reportage
+portrét v ulici ==> street portrait
+koncertní fotografie ==> concert photography
+Hefaiston, hrad Helfštýn ==> Hefaiston, Helfštýn Castle
+pro TOAST ateliér ==> for TOAST studio
+AVE ART Ostrava ==> AVE ART Ostrava
+volná série ==> personal series
+industriální detail ==> industrial detail
+Ostrava-Poruba ==> Ostrava-Poruba
+Valencie ==> Valencia
+Oceanogràfic, Valencie ==> Oceanogràfic, Valencia
+makro ==> macro
+experiment se solarizací ==> solarisation experiment
+plakát ==> poster
+vizuální identita kavárny ==> café visual identity
+vizuální identita festivalu ==> festival visual identity
+infografika ==> infographic
+logo ==> logo
+obal na sušenky ==> biscuit packaging
+animace obalu ==> packaging animation
+video pro AR aplikaci ==> video for an AR app

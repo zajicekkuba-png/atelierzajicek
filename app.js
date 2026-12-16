@@ -212,7 +212,7 @@
     try { history.pushState({ feed: 1 }, ""); } catch (e) {}
     var t = $("fd" + start);
     requestAnimationFrame(function () { $("feed").scrollTop = t ? t.offsetTop - $("feed").querySelector(".feed-top").offsetHeight - 8 : 0; });
-    $("feedClose").focus({ preventScroll: true });
+    $("feedClose").focus({ preventScroll: true, focusVisible: false });
   }
   function closeFeed(fromPop) {
     if (!feedOpen) return; feedOpen = false;
@@ -432,7 +432,7 @@
     if ($("navProj")) $("navProj").hidden = !list.length;
     $("prGrid").className = "ix"; $("prGrid")._list = list;
     $("prGrid").innerHTML = list.map(function (p, i) {
-      return '<a class="ix-r" href="projekty/' + encodeURIComponent(p.id) + '/"><span class="ix-n">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="ix-t">' + esc(p.title) + '</span>' +
+      return '<a class="ix-r" href="projekty/' + encodeURIComponent(p.id) + '/"><span class="ix-th"><img src="' + esc(p.thumb) + '" width="' + p.tw + '" height="' + p.th + '" alt="" loading="lazy" decoding="async"></span><span class="ix-n">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="ix-t">' + esc(p.title) + '</span>' +
         '<span class="ix-f">' + esc(p.field || "") + '</span><span class="ix-y">' + esc(p.year || "") + '</span><span class="ix-a" aria-hidden="true">↗</span></a>';
     }).join("");
   }
