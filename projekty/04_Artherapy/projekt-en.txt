@@ -1,0 +1,17 @@
+# ANGLICKÁ VERZE PROJEKTU (zobrazí se na atelierzajicek.cz/en/projekty/…)
+# Stejný formát jako projekt.txt. Pořadí, obal a fotky se berou z českého projekt.txt.
+# Když změníš český text, uprav i tento. Řádky začínající # se nezobrazí.
+
+Title: Ivana · artherapy.cz
+Subtitle: Portraits for the website of therapist Ivana
+Field: Portrait photography
+Client: artherapy.cz
+Role: Concept, studio shoot and post-production
+---
+Ivana works as a therapist and needed portraits for her website artherapy.cz. The photos had to feel natural and authentic, so that her personality comes through and new clients can see who they will be talking to.
+
+## Many sides of one personality
+The shoot took place in the studio in several styles: calm portraits in a blazer for the website, a more relaxed western look with a hat and denim jacket, and finally creative portraits with coloured and shaped light, where we could experiment more.
+
+## Result
+A set of portraits for artherapy.cz. One of them, Kruh a prostor, is also my favourite photograph of all.
