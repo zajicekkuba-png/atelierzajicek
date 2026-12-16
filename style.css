@@ -416,7 +416,7 @@ html.rise .foot.in .giant{translate:0 0}
 .feed-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(6px + env(safe-area-inset-top,0px)) var(--pad) 6px;background:var(--bg);font-size:12px;color:var(--muted)}
 .feed-list{padding:8px var(--pad) calc(40px + env(safe-area-inset-bottom,0px))}
 .fd{margin:0 0 34px}
-.fd img,.fd .j{display:block;width:100%;height:auto}
+.fd img,.fd .j{display:block;width:100%;height:auto;background:var(--panel)}
 .fd .j{aspect-ratio:16 / 9}
 .fd figcaption{display:flex;flex-wrap:wrap;gap:2px 10px;padding-top:8px;font-size:12px}
 .fd figcaption b{font-weight:600}.fd figcaption span{color:var(--muted)}
@@ -438,3 +438,51 @@ html.rise .foot.in .giant{translate:0 0}
   :root{--pad:24px}
   .site-head:has(.clock) .brand{display:none}
 }
+
+/* ---------- Mobil: tlačítko Menu a menu přes celou obrazovku ---------- */
+.menu-btn{display:none}
+.mmenu{display:none}
+@media (max-width:700px){
+  .side-nav{display:none}
+  .site-head:has(.clock){grid-template-columns:1fr auto auto;gap:18px}
+  .menu-btn{all:unset;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;font-weight:600;padding:10px 0;position:relative;z-index:2}
+  .menu-btn i{width:16px;height:7px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transition:transform .3s,height .3s}
+  .mm-open .menu-btn i{height:0;border-bottom:0;transform:rotate(45deg)}
+  .mmenu{display:flex;flex-direction:column;justify-content:space-between;position:fixed;inset:0;z-index:29;background:#141414;color:#E9E7E2;padding:calc(var(--head-h) + 40px + env(safe-area-inset-top,0px)) var(--pad) calc(24px + env(safe-area-inset-bottom,0px));clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
+  .mmenu.open{clip-path:inset(0 0 0 0);visibility:visible}
+  .mmenu nav{display:flex;flex-direction:column}
+  .mmenu nav a{font-size:clamp(46px,15vw,72px);font-weight:600;letter-spacing:-.05em;line-height:1;text-decoration:none;padding:6px 0;color:#5E5C58;transform:translateY(24px);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .5s,color .2s}
+  .mmenu nav a sup{font-size:12px;font-weight:500;letter-spacing:0;vertical-align:top;margin-left:6px;color:#8C8A86}
+  .mmenu nav a.on,.mmenu nav a:active{color:#E9E7E2}
+  .mmenu.open nav a{transform:none;opacity:1}
+  .mmenu.open nav a:nth-child(2){transition-delay:.05s}.mmenu.open nav a:nth-child(3){transition-delay:.1s}.mmenu.open nav a:nth-child(4){transition-delay:.15s}
+  .mmenu nav:not(:has(.on)) a{color:#E9E7E2}
+  .mm-foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:#8C8A86}
+  .mm-foot .mail{color:#E9E7E2;text-decoration:none}
+  .mm-open .site-head{background:transparent!important;border-bottom-color:transparent!important;color:#E9E7E2!important}
+  .site-head .head-r.lang-sw{display:block}
+}
+/* ---------- Boční menu: aktuální sekce ---------- */
+.side-nav a.on{opacity:1;font-weight:600}
+.side-nav a.on::before{content:"";display:inline-block;width:5px;height:5px;background:currentColor;margin-bottom:6px}
+
+/* ---------- Zvětšení fotky z mřížky ---------- */
+.flyer{position:fixed;z-index:55;overflow:hidden;pointer-events:none;transition:left .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1)}
+.flyer img{display:block;width:100%;height:100%;object-fit:cover}
+.lb{transition:opacity .4s}
+.lb.lb-fade{opacity:0}
+.lb.lb-in{animation:lbIn .45s both}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- Prohlížeč: popisek u kurzoru ---------- */
+.lb-stage.cur-on,.lb-stage.cur-on img{cursor:none}
+.lb-cur{position:fixed;left:0;top:0;z-index:56;pointer-events:none;margin:-16px 0 0 -40px;padding:7px 13px;border-radius:30px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .15s}
+.lb-cur.show{opacity:1}
+
+/* ---------- Video v mřížce ---------- */
+.j.playing .play{opacity:0;transition:opacity .3s}
+
+/* ---------- Index: náhled fotky u kurzoru ---------- */
+.ix-pv{position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
+.ix-pv.show{opacity:1}
+.ix-pv img{display:block;width:100%;height:auto}

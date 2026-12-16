@@ -84,7 +84,7 @@
   function media(p, sizes) {
     if (p.vid) {
       var inner = p.thumb ? '<img src="' + p.thumb + '" alt="' + esc(titleOf(p)) + '" loading="lazy" decoding="async">'
-        : p.vid.type === "file" ? '<video src="' + p.vid.src + '#t=0.1" muted playsinline preload="metadata" aria-hidden="true"></video>' : '<span class="vid-ph" aria-hidden="true"></span>';
+        : p.vid.type === "file" ? '<video src="' + p.vid.src + '#t=0.1" muted loop playsinline preload="metadata" aria-hidden="true" data-hov></video>' : '<span class="vid-ph" aria-hidden="true"></span>';
       return inner + PLAY;
     }
     return '<img src="' + p.thumb + '" srcset="' + p.thumb + " " + p.tw + "w, " + p.full + " " + p.w + 'w" sizes="' + sizes + '" alt="' + esc(titleOf(p)) + '" loading="lazy" decoding="async">';
@@ -148,6 +148,19 @@
     return '<figure class="gt"><button type="button" class="j" data-open="' + i + '" aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '">' +
       media(p, "(max-width:700px) 33vw, 16vw") + "</button></figure>";
   }
+  /* Video se rozjede bez zvuku po najetí myší, na mobilu když je dlaždice uprostřed obrazovky. */
+  var HOVER = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var vio = !HOVER && "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (x) { var v = x.target; if (x.isIntersecting) { v.play().catch(function () {}); v.closest(".j").classList.add("playing"); } else { v.pause(); v.closest(".j").classList.remove("playing"); } });
+  }, { rootMargin: "-30% 0px -30% 0px" }) : null;
+  function wireVideos(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("video[data-hov]"), function (v) {
+      var b = v.closest(".j"); if (!b || b._wired) return; b._wired = true;
+      if (vio) { vio.observe(v); return; }
+      b.addEventListener("mouseenter", function () { v.play().then(function () { b.classList.add("playing"); }).catch(function () {}); });
+      b.addEventListener("mouseleave", function () { v.pause(); b.classList.remove("playing"); try { v.currentTime = 0.1; } catch (e) {} });
+    });
+  }
   function renderGrid() {
     var g = $("grid"), m = $("more");
     if (!DATA.photos.length) { g.className = ""; g.innerHTML = '<div class="empty">' + L("Galerie se právě připravuje. Ukázky práce rád pošlu e-mailem.", "The gallery is being prepared. I am happy to send samples by e-mail.") + '</div>'; m.innerHTML = ""; return; }
@@ -160,7 +173,7 @@
       return;
     }
     var list = items(), vis = list.slice(0, state.shown);
-    g.className = "grid6"; g.innerHTML = vis.map(gridTile).join("");
+    g.className = "grid6"; g.innerHTML = vis.map(gridTile).join(""); wireVideos(g);
     m.innerHTML = vis.length < list.length ? '<button type="button" class="link-btn" id="moreBtn">' + L("Načíst další práce ↓", "Load more work ↓") + '</button>' : "";
     var mb = $("moreBtn"); if (mb) mb.onclick = function () { state.shown += PAGE; renderGrid(); nbsp($("grid")); };
   }
@@ -172,7 +185,7 @@
     if (cr) { state.filter = cr.dataset.cat; state.view = "grid"; state.shown = PAGE; syncView(); renderFilters(); renderGrid(); $("portfolio").scrollIntoView(); return; }
     var o = e.target.closest("[data-open]"); if (!o) return;
     var l = items(), k = +o.dataset.open;
-    if (MQ.matches && !l[k].vid) openFeed(l, k); else openFrom(l, k);
+    if (MQ.matches && !l[k].vid) openFeed(l, k); else { openFrom(l, k); zoomIn(o, l[k]); }
   });
   if (MQ.addEventListener) MQ.addEventListener("change", function () { if (state.view === "grid") renderGrid(); });
 
@@ -193,7 +206,7 @@
         : '<img src="' + p.thumb + '" srcset="' + p.thumb + " " + p.tw + "w, " + p.full + " " + p.w + 'w" sizes="100vw" width="' + p.tw + '" height="' + p.th + '" alt="' + esc(titleOf(p)) + '" ' + (Math.abs(k - start) > 2 ? 'loading="lazy" ' : "") + 'decoding="async">';
       return '<figure class="fd" id="fd' + k + '">' + m + "<figcaption><b>" + esc(titleOf(p)) + "</b>" + (meta ? "<span>" + esc(meta) + "</span>" : "") + link + "</figcaption></figure>";
     }).join("");
-    $("feedList")._all = all;
+    $("feedList")._all = all; wireVideos($("feedList"));
     state.lastFocus = document.activeElement;
     $("feed").classList.add("open"); document.body.style.overflow = "hidden"; feedOpen = true;
     try { history.pushState({ feed: 1 }, ""); } catch (e) {}
@@ -244,10 +257,54 @@
     if (l[i + 1] && l[i + 1].thumb) { var n = new Image(); n.src = l[i + 1].thumb; }
   }
   function stepLb(d) { var n = state.lbList.length; if (n < 2) return; state.lbIndex = (state.lbIndex + d + n) % n; showLb(); }
-  function closeLb() { $("lbVid").innerHTML = ""; $("lb").classList.remove("open"); document.body.style.overflow = ""; if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus(); }
+  function closeLb() {
+    var p = state.lbList[state.lbIndex], img = $("lbImg");
+    var tile = !p || p.vid || NOMOTION() || MQ.matches ? null : $("grid").querySelector('[data-open="' + items().indexOf(p) + '"]');
+    var r1 = tile && tile.getBoundingClientRect(), r0 = img.getBoundingClientRect();
+    var done = function () { $("lbVid").innerHTML = ""; $("lb").classList.remove("open", "lb-fade"); document.body.style.overflow = ""; if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus({ preventScroll: true }); };
+    if (!tile || !r0.width || r1.bottom < 0 || r1.top > innerHeight) { done(); return; }
+    var c = flyer(img.currentSrc || img.src, r0);
+    $("lb").classList.add("lb-fade"); img.style.visibility = "hidden";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { place(c, r1); }); });
+    setTimeout(function () { c.remove(); img.style.visibility = ""; done(); }, 460);
+  }
+  /* Fotka plynule vyroste z dlaždice v mřížce do plné velikosti (a při zavření se vrátí). */
+  function NOMOTION() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function flyer(src, r) { var d = document.createElement("div"); d.className = "flyer"; d.innerHTML = '<img src="' + src + '" alt="">'; place(d, r); document.body.appendChild(d); return d; }
+  function place(d, r) { d.style.left = r.left + "px"; d.style.top = r.top + "px"; d.style.width = r.width + "px"; d.style.height = r.height + "px"; }
+  function zoomIn(tile, p) {
+    if (!tile || !p || p.vid || NOMOTION()) return;
+    var img = $("lbImg"), r0 = tile.getBoundingClientRect(), c = flyer(p.thumb, r0);
+    img.style.visibility = "hidden"; $("lb").classList.add("lb-in");
+    var ran = false, go = function () {
+      if (ran) return; ran = true;
+      var r1 = img.getBoundingClientRect(); if (!r1.width) { r1 = { left: innerWidth / 2 - 200, top: innerHeight / 2 - 250, width: 400, height: 500 }; }
+      requestAnimationFrame(function () { place(c, r1); });
+      setTimeout(function () { img.style.visibility = ""; c.remove(); $("lb").classList.remove("lb-in"); }, 470);
+    };
+    if (img.complete && img.naturalWidth) requestAnimationFrame(go); else { img.addEventListener("load", function f() { img.removeEventListener("load", f); go(); }); setTimeout(go, 600); }
+  }
   $("lbStrip").addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (!b) return; state.lbIndex = +b.dataset.i; showLb(); });
   $("lbClose").onclick = closeLb; $("lbPrev").onclick = function () { stepLb(-1); }; $("lbNext").onclick = function () { stepLb(1); };
   $("lb").addEventListener("click", function (e) { if (e.target.id === "lbStage") closeLb(); });
+  /* Na počítači místo šipky popisek u kurzoru: levá půlka fotky = předchozí, pravá = další, mimo fotku = zavřít. */
+  (function () {
+    if (!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    var st = $("lbStage"), img = $("lbImg"), lab = document.createElement("span"); lab.className = "lb-cur"; lab.setAttribute("aria-hidden", "true"); $("lb").appendChild(lab);
+    function zone(e) {
+      var p = state.lbList[state.lbIndex]; if (!p || p.vid || e.target.closest(".lb-btn")) return "";
+      var r = img.getBoundingClientRect(), inImg = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inImg || state.lbList.length < 2) return inImg && state.lbList.length < 2 ? "close" : (e.target === st ? "close" : "");
+      return e.clientX < r.left + r.width / 2 ? "prev" : "next";
+    }
+    st.addEventListener("mousemove", function (e) {
+      var z = zone(e); st.classList.toggle("cur-on", !!z);
+      lab.textContent = z === "prev" ? L("← Předchozí", "← Previous") : z === "next" ? L("Další →", "Next →") : z === "close" ? L("Zavřít", "Close") : "";
+      lab.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)"; lab.classList.toggle("show", !!z);
+    });
+    st.addEventListener("mouseleave", function () { lab.classList.remove("show"); st.classList.remove("cur-on"); });
+    img.addEventListener("click", function (e) { var z = zone(e); if (z === "prev") stepLb(-1); else if (z === "next") stepLb(1); else if (z === "close") closeLb(); });
+  })();
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && feedOpen && !$("lb").classList.contains("open")) closeFeed(false); });
   document.addEventListener("keydown", function (e) {
     if (!$("lb").classList.contains("open")) return;
@@ -367,26 +424,33 @@
   window.addEventListener("scroll", function () { if (!skipTick) { skipTick = true; requestAnimationFrame(skipCheck); } }, { passive: true });
   window.addEventListener("resize", skipCheck);
 
-  /* ---------- hodiny v hlavičce: čas v Ostravě ---------- */
-  (function () {
-    var c = $("clock"); if (!c) return;
-    var f; try { f = new Intl.DateTimeFormat("cs-CZ", { timeZone: "Europe/Prague", hour: "2-digit", minute: "2-digit" }); } catch (e) { f = null; }
-    function tick() { var d = new Date(); c.textContent = f ? f.format(d) : (d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0")); c.setAttribute("datetime", d.toISOString()); }
-    tick(); setInterval(tick, 15000);
-  })();
-
   /* ---------- projekty: index pod galerií, odkazy na podstránky /projekty/<nazev>/ ---------- */
   function renderProjects() {
     var list = (DATA && DATA.projects) || [], sec = $("projekty");
     if (!sec) return;
     sec.hidden = !list.length;
     if ($("navProj")) $("navProj").hidden = !list.length;
-    $("prGrid").className = "ix";
+    $("prGrid").className = "ix"; $("prGrid")._list = list;
     $("prGrid").innerHTML = list.map(function (p, i) {
       return '<a class="ix-r" href="projekty/' + encodeURIComponent(p.id) + '/"><span class="ix-n">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="ix-t">' + esc(p.title) + '</span>' +
         '<span class="ix-f">' + esc(p.field || "") + '</span><span class="ix-y">' + esc(p.year || "") + '</span><span class="ix-a" aria-hidden="true">↗</span></a>';
     }).join("");
   }
+
+  /* Index: na počítači se u kurzoru ukáže titulní fotka projektu. */
+  (function () {
+    var g = $("prGrid"); if (!g || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    var pv = document.createElement("div"); pv.className = "ix-pv"; pv.setAttribute("aria-hidden", "true"); pv.innerHTML = "<img alt=\"\">"; document.body.appendChild(pv);
+    var im = pv.querySelector("img"), cur = -1;
+    g.addEventListener("mousemove", function (e) {
+      var r = e.target.closest(".ix-r"); if (!r) return;
+      var i = Array.prototype.indexOf.call(g.children, r), p = (g._list || [])[i]; if (!p) return;
+      if (i !== cur) { cur = i; im.src = p.thumb; }
+      var w = 300, h = w * (p.th / p.tw), x = Math.min(innerWidth - w - 24, e.clientX + 28), y = Math.max(12, Math.min(innerHeight - h - 12, e.clientY - h / 2));
+      pv.style.width = w + "px"; pv.style.transform = "translate(" + x + "px," + y + "px)"; pv.classList.add("show");
+    });
+    g.addEventListener("mouseleave", function () { pv.classList.remove("show"); cur = -1; });
+  })();
 
   var hashDone = false;
   function renderAll() {
