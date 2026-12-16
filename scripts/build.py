@@ -193,13 +193,53 @@ def process(path, cat, proj, proj_title, img_dir, names=None):
     own_title, year, desc = name_meta(find_name(names, path))
     title = own_title or proj_title or ("" if CAMERA.match(clean) else nice(clean))
     return {"o": order, "y": year, "d": desc, "full": f"img/{full.name}", "thumb": f"img/{thumb.name}", "w": w, "h": h, "tw": tw, "th": th,
-            "cat": cat, "title": title, "proj": proj, "t": added_time(path), "name": stem.lower()}
+            "cat": cat, "title": title, "proj": proj, "t": added_time(path), "name": stem.lower(), "src": str(path)}
+
+
+# ---------- Fotky z galerie, které jsou i v projektu: najdeme je podle podobnosti obrázku (stejná fotka, jiný soubor) ----------
+def ahash(path):
+    with Image.open(path) as im:
+        im = ImageOps.exif_transpose(im).convert("L").resize((16, 16))
+        px = list(im.tobytes())
+    m = sum(px) / len(px)
+    return [v > m for v in px]
+
+def link_projects(photos):
+    if not PROJ_SRC.exists():
+        return
+    known = []
+    for folder in PROJ_SRC.iterdir():
+        if not folder.is_dir() or folder.name.startswith((".", "_")):
+            continue
+        meta, _ = read_project(folder)
+        pid = slug(split_order(folder.name)[1])
+        t_en = read_project(folder, "projekt-en.txt")[0].get("title", "") if (folder / "projekt-en.txt").exists() else ""
+        for f in folder.iterdir():
+            if f.is_file() and f.suffix.lower() in EXT:
+                try:
+                    known.append((ahash(f), pid, meta.get("title") or nice(split_order(folder.name)[1]), t_en))
+                except Exception:
+                    pass
+    for p in photos:
+        src = p.get("src")
+        if not src or p.get("vid"):
+            continue
+        try:
+            h = ahash(Path(src))
+        except Exception:
+            continue
+        best = min(known, key=lambda k: sum(a != b for a, b in zip(h, k[0])), default=None)
+        if best and sum(a != b for a, b in zip(h, best[0])) <= 12:
+            p["pj"] = {"id": best[1], "t": best[2]}
+            if best[3]:
+                p["pj"]["t_en"] = best[3]
 
 # ---------- Projekty: složka projekty/<nazev>/ s projekt.txt a fotkami -> podstránka /projekty/<nazev>/ ----------
 PROJ_SRC = ROOT / "projekty"
 SITE_URL = "https://atelierzajicek.cz"
 FIELDS = {"pořadí": "order", "poradi": "order", "nazev": "title", "název": "title", "podtitul": "sub", "rok": "year", "klient": "client",
-          "obor": "field", "role": "role", "obal": "cover", "popis": "desc"}
+          "obor": "field", "role": "role", "obal": "cover", "popis": "desc",
+          "title": "title", "subtitle": "sub", "year": "year", "client": "client", "field": "field", "description": "desc"}
 
 def esc(s):
     return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
@@ -210,8 +250,8 @@ def nb(s):
     s = esc(s)
     return ONE.sub(lambda m: m.group(1) + m.group(2) + "&nbsp;", ONE.sub(lambda m: m.group(1) + m.group(2) + "&nbsp;", s))
 
-def read_project(folder):
-    f = folder / "projekt.txt"
+def read_project(folder, fname="projekt.txt"):
+    f = folder / fname
     meta, body = {}, []
     if f.exists():
         lines = f.read_text("utf-8-sig").splitlines()
@@ -247,9 +287,11 @@ def body_html(text):
             out.append("<p>" + "<br>".join(nb(l.strip()) for l in lines) + "</p>")
     return "\n".join(out)
 
-def page_head(title, desc, image, url, css):
+def page_head(title, desc, image, url, css, lang="cs", alt_url=""):
+    en = lang == "en"
+    pre = "/en" if en else ""
     return f"""<!doctype html>
-<html lang="cs">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <script>/* Barva stránky podle skutečného slunce v Ostravě s plynulým přechodem.
@@ -287,6 +329,7 @@ document.addEventListener("DOMContentLoaded",function(){{var f=document.querySel
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{url}">
+<link rel="alternate" hreflang="{"cs" if en else "en"}" href="{alt_url}">
 {f'<meta property="og:image" content="{image}">' if image else ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-150.0 -123.0 1300 1300'%3E%3Crect x='-150.0' y='-123.0' width='1300' height='1300' fill='%23fff'/%3E%3Cpath fill='%23111' fill-rule='evenodd' d='M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z'/%3E%3Cpath fill='%23111' d='M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="192x192" href="/logo/icon-192.png">
@@ -296,14 +339,14 @@ document.addEventListener("DOMContentLoaded",function(){{var f=document.querySel
 </head>
 <body class="proj-page">
 <header class="site-head solid">
-  <a class="brand" href="/" aria-label="Jakub Zajíček – hlavní stránka"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Jakub Zajíček</span></a>
-  <nav class="nav" aria-label="Hlavní navigace">
-    <a href="/#portfolio">Portfolio</a>
-    <a href="/#projekty">Projekty</a>
-    <a href="/#o-mne">O mně</a>
-    <a href="/#kontakt">Kontakt</a>
+  <a class="brand" href="{pre}/" aria-label="{"Jakub Zajíček – home" if en else "Jakub Zajíček – hlavní stránka"}"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Jakub Zajíček</span></a>
+  <nav class="nav" aria-label="{"Main navigation" if en else "Hlavní navigace"}">
+    <a href="{pre}/#portfolio">Portfolio</a>
+    <a href="{pre}/#projekty">{"Projects" if en else "Projekty"}</a>
+    <a href="{pre}/#o-mne">{"About" if en else "O mně"}</a>
+    <a href="{pre}/#kontakt">{"Contact" if en else "Kontakt"}</a>
   </nav>
-  <span class="head-r">Ostrava, CZ</span>
+  <span class="head-r"><span class="city">Ostrava · </span><a class="lang" href="{alt_url.replace(SITE_URL, '') or '/'}" hreflang="{"cs" if en else "en"}">{"CZ" if en else "EN"}</a></span>
 </header>
 """
 
@@ -370,7 +413,9 @@ def build_projects(img_dir, css):
         if meta.get("cover"):
             want = norm(meta["cover"])
             cover = next((p for p in imgs if norm(p["file"]) == want), cover)
-        projects.append({"id": pid, "meta": meta, "text": text, "imgs": imgs, "cover": cover, "files": files, "fold": split_order(folder.name)[0]})
+        en_meta, en_text = read_project(folder, "projekt-en.txt") if (folder / "projekt-en.txt").exists() else ({}, "")
+        en_meta.pop("title", None) if not (folder / "projekt-en.txt").exists() else None
+        projects.append({"id": pid, "meta": meta, "text": text, "imgs": imgs, "cover": cover, "files": files, "fold": split_order(folder.name)[0], "en": (en_meta, en_text)})
 
     # Pořadí: řádek „Pořadí: 1“ v projekt.txt (dá se upravit i z mobilu), jinak číslo na začátku názvu složky.
     def _order(pr):
@@ -415,44 +460,65 @@ def build_projects(img_dir, css):
             style = f' style="max-width:{total * 620:.0f}px"' if total < 1.4 else ""
             figs.append(f'<div class="pj-row"{style}>{"".join(cells)}</div>')
         dl = "".join(f'<a class="pj-file" href="/{x["href"]}" download><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9M5 8l4 4 4-4M3 15.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>{nb(x["label"])}</b><small>PDF · {x["size"]}</small></span></a>' for x in pr["files"])
-        html = page_head(m["title"], desc, f"{SITE_URL}/{cover['full']}", f"{SITE_URL}/projekty/{pr['id']}/", css)
-        html += f"""
-<main class="pj-page">
-  <div class="wrap">
-    <a class="pj-back" href="/#projekty">← Všechny projekty</a>
-    <header class="pj-head">
-      <span class="lbl">Projekt{(' · ' + esc(str(m.get('year')))) if m.get('year') else ''}</span>
-      <h1>{nb(m['title'])}</h1>
-      {f'<p class="pj-sub">{nb(sub)}</p>' if sub else '<span></span>'}
-    </header>
-    {('<dl class="pj-meta">' + ''.join(f'<div><dt>{k}</dt><dd>{nb(v)}</dd></div>' for k, v in rows) + '</dl>') if rows else ''}
-  </div>
-  <figure class="pj-cover"><img src="/{cover['full']}" width="{cover['w']}" height="{cover['h']}" alt="{esc(m['title'])}" fetchpriority="high"></figure>
-  {f'<div class="wrap pj-text">{body_html(pr["text"])}</div>' if pr["text"] else ''}
-  {f'<div class="wrap pj-files">{dl}</div>' if dl else ''}
-  {f'<div class="wrap pj-grid">{"".join(figs)}</div>' if figs else ''}
-  <div class="wrap pj-end">
-    <div class="pj-cta">
-      <h2>Máte podobný projekt? Napište mi.</h2>
-      <a class="mail" href="mailto:zajicekkuba@seznam.cz">zajicekkuba@seznam.cz</a>
-    </div>
-    {f'<a class="pj-next" href="/projekty/{nxt["id"]}/"><span>Další projekt →</span><b>{nb(nxt["meta"]["title"])}</b></a>' if nxt else ''}
-  </div>
-</main>
-<footer class="foot">
-  <div class="foot-top"><span class="foot-id"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Fotografie / Video / Design</span></span><nav aria-label="Patička"><a href="/#portfolio">Portfolio</a><a href="/#projekty">Projekty</a><a href="/#o-mne">O mně</a><a href="/#kontakt">Kontakt</a></nav><span>© 2026</span></div>
-  <div class="foot-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <a class="giant" href="/" aria-label="Hlavní stránka">Jakub Zajíček</a>
-</footer>
-</body>
-</html>
-"""
-        d = OUT / "projekty" / pr["id"]
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(html, "utf-8")
+        mcs = m
+        for lang in ("cs", "en"):
+            en = lang == "en"
+            pre, alt = ("/en", "") if en else ("", "/en")
+            T = {"back": "← All projects" if en else "← Všechny projekty", "proj": "Project" if en else "Projekt",
+                 "cta": "Have a similar project? Get in touch." if en else "Máte podobný projekt? Napište mi.",
+                 "next": "Next project →" if en else "Další projekt →", "home": "Home" if en else "Hlavní stránka"}
+            m = dict(mcs, **pr["en"][0]) if en else mcs
+            text = (pr["en"][1] or pr["text"]) if en else pr["text"]
+            nxt_title = (dict(nxt["meta"], **nxt["en"][0])["title"] if en else nxt["meta"]["title"]) if nxt else ""
+            sub = m.get("sub", "")
+            desc = m.get("desc") or sub or (f"Project {m['title']} – Jakub Zajíček, photographer, videomaker and designer." if en else f"Projekt {m['title']} – Jakub Zajíček, fotograf, videomaker a grafik.")
+            rows = [(k, m[v]) for k, v in ((("Client" if en else "Klient"), "client"), (("Field" if en else "Obor"), "field"), ("Role", "role"), (("Year" if en else "Rok"), "year")) if m.get(v)]
+            html = page_head(m["title"], desc, f"{SITE_URL}/{cover['full']}", f"{SITE_URL}{pre}/projekty/{pr['id']}/", css, lang, f"{SITE_URL}{alt}/projekty/{pr['id']}/")
+            html += f"""
+    <main class="pj-page">
+      <div class="wrap">
+        <a class="pj-back" href="{pre}/#projekty">{T["back"]}</a>
+        <header class="pj-head">
+          <span class="lbl">{T["proj"]}{(' · ' + esc(str(m.get('year')))) if m.get('year') else ''}</span>
+          <h1>{nb(m['title'])}</h1>
+          {f'<p class="pj-sub">{nb(sub)}</p>' if sub else '<span></span>'}
+        </header>
+        {('<dl class="pj-meta">' + ''.join(f'<div><dt>{k}</dt><dd>{nb(v)}</dd></div>' for k, v in rows) + '</dl>') if rows else ''}
+      </div>
+      <figure class="pj-cover"><img src="/{cover['full']}" width="{cover['w']}" height="{cover['h']}" alt="{esc(m['title'])}" fetchpriority="high"></figure>
+      {f'<div class="wrap pj-text">{body_html(text)}</div>' if text else ''}
+      {f'<div class="wrap pj-files">{dl}</div>' if dl else ''}
+      {f'<div class="wrap pj-grid">{"".join(figs)}</div>' if figs else ''}
+      <div class="wrap pj-end">
+        <div class="pj-cta">
+          <h2>{T["cta"]}</h2>
+          <a class="mail" href="mailto:zajicekkuba@seznam.cz">zajicekkuba@seznam.cz</a>
+        </div>
+        {f'<a class="pj-next" href="{pre}/projekty/{nxt["id"]}/"><span>{T["next"]}</span><b>{nb(nxt_title)}</b></a>' if nxt else ''}
+      </div>
+    </main>
+    <footer class="foot">
+      <div class="foot-top"><span class="foot-id"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>{"Photography / Video / Design" if en else "Fotografie / Video / Design"}</span></span><nav aria-label="{"Footer" if en else "Patička"}"><a href="{pre}/#portfolio">Portfolio</a><a href="{pre}/#projekty">{"Projects" if en else "Projekty"}</a><a href="{pre}/#o-mne">{"About" if en else "O mně"}</a><a href="{pre}/#kontakt">{"Contact" if en else "Kontakt"}</a><a class="lang" href="{alt}/projekty/{pr['id']}/">{"Česky" if en else "English"}</a></nav><span>© 2026</span></div>
+      <div class="foot-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a class="giant" href="{pre}/" aria-label="{T["home"]}">Jakub Zajíček</a>
+    </footer>
+    </body>
+    </html>
+    """
+            if en:  # popisky fotek a souborů přeložíme podle preklad-fotky-en.txt, nepřeložené na anglické stránce nezobrazujeme
+                html = html.replace(f'alt="{esc(mcs["title"])}"', f'alt="{esc(m["title"])}"')
+                for cz, tx in photo_tr().items():
+                    html = (html.replace(f"<figcaption>{nb(cz)}</figcaption>", f"<figcaption data-en>{nb(tx)}</figcaption>")
+                                .replace(f'alt="{esc(cz)}"', f'alt="{esc(tx)}"').replace(f"<b>{nb(cz)}</b>", f"<b>{nb(tx)}</b>"))
+                html = re.sub(r"<figcaption>.*?</figcaption>", "", html).replace("<figcaption data-en>", "<figcaption>")
+            d = OUT / pre.strip("/") / "projekty" / pr["id"] if pre else OUT / "projekty" / pr["id"]
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(html, "utf-8")
+        m = mcs
 
     cards = [{"id": pr["id"], "title": pr["meta"]["title"], "sub": pr["meta"].get("sub", ""),
               "field": pr["meta"].get("field", ""), "year": pr["meta"].get("year", ""),
+              "title_en": pr["en"][0].get("title", ""), "field_en": pr["en"][0].get("field", ""),
               "thumb": pr["cover"]["thumb"], "tw": pr["cover"]["tw"], "th": pr["cover"]["th"]} for pr in projects]
     return cards, failed
 
@@ -618,6 +684,88 @@ def bust_cache():
         idx.write_text(s, "utf-8")
     return names
 
+# ---------- Anglická verze úvodní stránky: /en/ vznikne z hotové české stránky podle souboru preklad-en.txt ----------
+_PTR = None
+def photo_tr():
+    """Slovník česky ==> anglicky z preklad-fotky-en.txt (názvy fotek, popisky, recenze)."""
+    global _PTR
+    if _PTR is None:
+        _PTR, f = {}, ROOT / "preklad-fotky-en.txt"
+        if f.exists():
+            for line in f.read_text("utf-8-sig").splitlines():
+                if line.strip().startswith("#") or "==>" not in line:
+                    continue
+                cz, en = (x.strip() for x in line.split("==>", 1))
+                if cz:
+                    _PTR[cz] = en
+    return _PTR
+
+def add_english(photos, reviews):
+    """preklad-fotky-en.txt: anglické názvy a popisky fotek a recenze (řádek „česky ==> anglicky“).
+    Co v souboru chybí, zůstane v angličtině česky a build to vypíše."""
+    f = ROOT / "preklad-fotky-en.txt"
+    tr = {}
+    if f.exists():
+        for line in f.read_text("utf-8-sig").splitlines():
+            if line.strip().startswith("#") or "==>" not in line:
+                continue
+            cz, en = (x.strip() for x in line.split("==>", 1))
+            if cz:
+                tr[cz] = en
+    missing = []
+    def t(x):
+        x = (x or "").strip()
+        if not x:
+            return ""
+        if x in tr:
+            return tr[x]
+        if not re.search(r"[áčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]", x) and len(x.split()) <= 2:
+            return x  # jména a anglické názvy (Lukáš je výjimka níže)
+        missing.append(x)
+        return x
+    for p in photos:
+        p["title_en"] = t(p.get("title"))
+        p["d_en"] = t(p.get("d"))
+    for r in reviews:
+        r["text_en"] = t(r.get("text"))
+    if missing:
+        print("Chybí anglický překlad (doplň do preklad-fotky-en.txt):")
+        for m in sorted(set(missing)):
+            print("  " + m[:80])
+
+def build_en_home():
+    src, tr = OUT / "index.html", ROOT / "preklad-en.txt"
+    if not src.exists() or not tr.exists():
+        return
+    html = src.read_text("utf-8").replace("\u00a0", " ").replace("&nbsp;", " ")
+    pairs = []
+    for line in tr.read_text("utf-8-sig").splitlines():
+        if line.strip().startswith("#") or "==>" not in line:
+            continue
+        cz, en = (x.strip() for x in line.split("==>", 1))
+        if cz:
+            pairs.append((cz, en))
+    for cz, en in sorted(pairs, key=lambda x: -len(x[0])):
+        html = html.replace(cz, en)
+    ft = ROOT / "preklad-fotky-en.txt"
+    if ft.exists():
+        for line in ft.read_text("utf-8-sig").splitlines():
+            if line.strip().startswith("#") or "==>" not in line:
+                continue
+            cz, en = (x.strip() for x in line.split("==>", 1))
+            if cz and len(cz) < 80:
+                html = html.replace(f'alt="{cz}"', f'alt="{en}"').replace(f': {cz}"', f': {en}"')
+    html = html.replace('<html lang="cs">', '<html lang="en">').replace('content="cs_CZ"', 'content="en_US"')
+    html = html.replace('<link rel="canonical" href="https://atelierzajicek.cz/">', '<link rel="canonical" href="https://atelierzajicek.cz/en/">')
+    html = html.replace('<meta property="og:url" content="https://atelierzajicek.cz/">', '<meta property="og:url" content="https://atelierzajicek.cz/en/">')
+    html = html.replace('<b class="lang-on">CZ</b> / <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>', '<a class="lang" href="/" hreflang="cs" lang="cs">CZ</a> / <b class="lang-on">EN</b>')
+    html = html.replace('<a class="lang" href="/en/" hreflang="en" lang="en">EN</a>', '<a class="lang" href="/" hreflang="cs" lang="cs">CZ</a>')
+    html = html.replace('<a class="lang" href="/en/" hreflang="en" lang="en">English</a>', '<a class="lang" href="/" hreflang="cs" lang="cs">Česky</a>')
+    # relativní cesty (obrázky, styl, skript) musí v /en/ vést do kořene webu
+    html = re.sub(r'(\s(?:src|href|srcset|poster)=")(?!https?:|/|#|mailto:|tel:|data:|javascript:)([^"]+)"', r'\1/\2"', html)
+    (OUT / "en").mkdir(parents=True, exist_ok=True)
+    (OUT / "en" / "index.html").write_text(html, "utf-8")
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -628,6 +776,16 @@ def main():
             (OUT / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / f, OUT / f)
     categories, photos, failed = [], [], []
+    # skryte.txt: fotky, které na webu nechceme ukazovat, ale nechceme je mazat (jeden soubor na řádek, např. portrety/Eva.jpg)
+    hidden = set()
+    if (ROOT / "skryte.txt").exists():
+        for ln in (ROOT / "skryte.txt").read_text(encoding="utf-8").splitlines():
+            ln = ln.split("#")[0].strip().strip("/")
+            if ln:
+                hidden.add(unicodedata.normalize("NFC", ln.removeprefix("fotky/")).lower())
+    def is_hidden(f):
+        rel = unicodedata.normalize("NFC", f"{f.parent.name}/{f.name}").lower()
+        return rel in hidden or unicodedata.normalize("NFC", f.name).lower() in hidden
     if SRC.exists():
         order = list(KNOWN)
         rank = lambda p: (order.index(slug(p.name)) if slug(p.name) in order else len(order), p.name)
@@ -639,6 +797,8 @@ def main():
             cat_names = load_names(cat_dir)
             photos.extend(load_videos(cat_dir, cid))
             for item in sorted(cat_dir.iterdir()):
+                if item.is_file() and is_hidden(item):
+                    continue
                 try:
                     if item.is_file() and item.suffix.lower() in VIDEO_EXT:
                         photos.append(video_file(item, cid, OUT / "video", cat_names))
@@ -667,8 +827,14 @@ def main():
     assets = bust_cache()
     projects, pfail = build_projects(img_dir, assets.get("style.css", "style.css"))
     failed += pfail
-    (OUT / "gallery.json").write_text(json.dumps({"categories": categories, "photos": photos, "projects": projects, "reviews": load_reviews()}, ensure_ascii=False), "utf-8")
+    link_projects(photos)
+    for p in photos:
+        p.pop("src", None)
+    reviews = load_reviews()
+    add_english(photos, reviews)
+    (OUT / "gallery.json").write_text(json.dumps({"categories": categories, "photos": photos, "projects": projects, "reviews": reviews}, ensure_ascii=False), "utf-8")
     (OUT / ".nojekyll").write_text("")
+    build_en_home()
     print(f"Hotovo: {len(photos)} fotek v {len(categories)} kategoriích, {len(projects)} projektů.")
     for f in failed:
         print("Nepodařilo se zpracovat:", f)
