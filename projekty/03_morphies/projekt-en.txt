@@ -1,0 +1,19 @@
+# ANGLICKÁ VERZE PROJEKTU (zobrazí se na atelierzajicek.cz/en/projekty/…)
+# Stejný formát jako projekt.txt. Pořadí, obal a fotky se berou z českého projekt.txt.
+# Když změníš český text, uprav i tento. Řádky začínající # se nezobrazí.
+
+Title: Morphies
+Subtitle: A cookie box for the Model Young Package competition
+Field: Packaging design
+Role: Concept, structural design and visuals
+---
+Morphies is a cookie box designed for the Model Young Package packaging competition. The starting question was: what if a cookie box were not just packaging, but also a toy or a decoration?
+
+## Concept
+Modern cookie packaging tends to be overly simple, with little room for aesthetics. The shape of Morphies is inspired by an ancient column. The rhythmic waves of its walls refer to the column's structure and strength and give the box a timeless look.
+
+## Construction
+The box folds together without glue and carries extra load without deforming. Inside, an octagon holds the cookies in place and works as a shock absorber, with room for two stacks of cookies around it. A handle on top makes the box easy to carry.
+
+## A second life
+The boxes have an opening at the bottom, so they can be stacked. Several of them form a decorative column that can also store other things.
