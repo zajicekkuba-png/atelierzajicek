@@ -34,6 +34,8 @@ document.addEventListener("DOMContentLoaded",function(){var f=document.querySele
 <title>Jakub Zajíček – fotograf, videomaker a grafik | Ostrava</title>
 <meta name="description" content="Portfolio fotografa, videomakera a grafika Jakuba Zajíčka z Ostravy. Portréty, architektura, reportáž, video a vizuální identity.">
 <link rel="canonical" href="https://atelierzajicek.cz/">
+<link rel="alternate" hreflang="cs" href="https://atelierzajicek.cz/">
+<link rel="alternate" hreflang="en" href="https://atelierzajicek.cz/en/">
 <meta property="og:title" content="Jakub Zajíček – fotograf, videomaker a grafik">
 <meta property="og:description" content="Dívám se na svět po svém. Fotograf, videomaker a grafik z Ostravy.">
 <meta property="og:type" content="website">
@@ -56,14 +58,13 @@ document.addEventListener("DOMContentLoaded",function(){var f=document.querySele
 <body>
 <header class="site-head" id="head">
   <a class="brand" href="#uvod" aria-label="Jakub Zajíček – na začátek"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Jakub Zajíček</span></a>
-  <nav class="nav" aria-label="Hlavní navigace">
-    <a href="#portfolio">Portfolio</a>
-    <a class="nav-proj" href="#projekty" id="navProj" hidden>Projekty</a>
-    <a href="#o-mne">O mně</a>
-    <a href="#kontakt">Kontakt</a>
-  </nav>
-  <span class="head-r">Ostrava, CZ</span>
+  <span class="clock"><span class="city">Ostrava, CZ</span> <time id="clock"></time></span>
+  <span class="head-r lang-sw"><b class="lang-on">CZ</b> / <a class="lang" href="/en/" hreflang="en" lang="en">EN</a></span>
 </header>
+<nav class="side-nav" aria-label="Hlavní navigace">
+  <span class="sn l"><a href="#portfolio">Portfolio</a><a class="nav-proj" href="#projekty" id="navProj" hidden>Projekty</a></span>
+  <span class="sn r"><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a></span>
+</nav>
 
 <main>
 <section id="uvod" class="hero-photo" aria-label="Úvod">
@@ -101,16 +102,18 @@ document.addEventListener("DOMContentLoaded",function(){var f=document.querySele
   <div class="more" id="more"></div>
 </section>
 
+<section id="projekty" class="wrap projects" hidden>
+  <div class="sh"><span class="lbl">Projekty</span><h2>Spolupráce a příběhy</h2></div>
+  <div class="pjs" id="prGrid"></div>
+</section>
+
 <section class="band" aria-label="Světlo jako vypravěč, prostor jako příběh">
   <img class="band-img" src="hero.jpg" alt="" loading="lazy" decoding="async">
   <div class="band-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <span class="c tl">Světlo jako</span><span class="c tr">vypravěč</span><span class="c bl">Prostor jako</span><span class="c br">příběh</span>
 </section>
 
-<section id="projekty" class="wrap projects" hidden>
-  <div class="sh"><span class="lbl">Projekty</span><h2>Spolupráce a příběhy</h2></div>
-  <div class="pjs" id="prGrid"></div>
-</section>
+
 
 <section id="recenze" class="wrap reviews">
   <div class="sh"><span class="lbl">Recenze</span><h2>Řekli o mně</h2></div>
@@ -167,7 +170,7 @@ document.addEventListener("DOMContentLoaded",function(){var f=document.querySele
 </main>
 
 <footer class="foot">
-  <div class="foot-top"><span class="foot-id"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Fotografie / Video / Design</span></span><nav aria-label="Patička"><a href="#portfolio">Portfolio</a><a href="#projekty">Projekty</a><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a></nav><span>© 2026</span></div>
+  <div class="foot-top"><span class="foot-id"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Fotografie / Video / Design</span></span><nav aria-label="Patička"><a href="#portfolio">Portfolio</a><a href="#projekty">Projekty</a><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a><a class="lang" href="/en/" hreflang="en" lang="en">English</a></nav><span>© 2026</span></div>
   <div class="foot-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <a class="giant" href="#uvod" aria-label="Na začátek">JAKUB ZAJÍČEK</a>
 </footer>
@@ -182,8 +185,12 @@ document.addEventListener("DOMContentLoaded",function(){var f=document.querySele
     <div class="lb-vid" id="lbVid" hidden></div>
     <button type="button" class="lb-btn" id="lbNext" aria-label="Další fotka"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
   </div>
-  <div class="lb-cap"><b id="lbTitle"></b><span id="lbMeta"></span><span id="lbCount"></span></div>
+  <div class="lb-cap"><b id="lbTitle"></b><span id="lbMeta"></span><a id="lbProj" class="lb-proj" href="#" hidden></a><span id="lbCount"></span></div>
   <div class="lb-strip" id="lbStrip" role="group" aria-label="Další fotky"></div>
+</div>
+<div class="feed" id="feed" role="dialog" aria-modal="true" aria-label="Fotografie">
+  <div class="feed-top"><button type="button" class="lb-back" id="feedClose"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>ZPĚT</span></button><span id="feedCat"></span></div>
+  <div class="feed-list" id="feedList"></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

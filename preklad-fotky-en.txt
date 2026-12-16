@@ -1,0 +1,75 @@
+# Anglické názvy a popisky fotek a recenze pro anglickou verzi webu.
+# Jeden řádek: česky ==> anglicky  (česká část musí přesně odpovídat názvu z nazvy.txt, popisku nebo recenzi).
+# Když přidáš novou fotku nebo recenzi, přidej sem i její překlad. Build na GitHubu vypíše, co chybí.
+# Jména (Lukáš, Ivča…) zapiš beze změny: Lukáš ==> Lukáš
+
+Detail sloupku ==> Column detail
+Medúza ==> Jellyfish
+Poutník ==> Wanderer
+Kruh a prostor ==> Circle and space
+Plakát ==> Poster
+Vlna ==> Wave
+Změna majetku ==> Change of ownership
+Hra s bokehem ==> Playing with bokeh
+Kafeza – znak ==> Kafeza – emblem
+Vizuální identita ==> Visual identity
+Lukáš ==> Lukáš
+MEET ME in the MEADOW ==> MEET ME in the MEADOW
+Ivča ==> Ivča
+Danča ==> Danča
+Ucho ==> Ear
+socha: David Moješčík ==> sculpture: David Moješčík
+Prostor jako příběh ==> Space as a story
+Strukturovaný detail ==> Textured detail
+Kafeza – kelímky a nosič ==> Kafeza – cups and carrier
+Volavka v oblouku ==> Heron in the arch
+Schody ==> Stairs
+Vězněm linií ==> Prisoner of lines
+Holub ==> Pigeon
+Kobylka ==> Grasshopper
+Kovář ==> Blacksmith
+Nebesa ==> Heavens
+Oplování plechu ==> Hammering sheet metal
+Plameňák ==> Flamingo
+Morphies animace krabičky ==> Morphies box animation
+Kaféza video pro AR ==> Kaféza AR video
+Portrét v ateliéru kresby ==> Portrait in a drawing studio
+Svatozář ==> Halo
+Barevný ateliér ==> Colourful studio
+Křivky fasády ==> Facade curves
+Ocelová konstrukce ==> Steel structure
+Pod obloukem ==> Under the arch
+Plamen a barva ==> Flame and colour
+Studie nohy ==> Study of a leg
+Na schodech ==> On the stairs
+Včela medonosná ==> Honey bee
+Infografika ==> Infographic
+AVE ART – školní televize ==> AVE ART – school TV
+Hefaiston Helfštýn – logo ==> Hefaiston Helfštýn – logo
+Hefaiston Helfštýn – vizitky ==> Hefaiston Helfštýn – business cards
+Obal na sušenky ==> Biscuit packaging
+Rezavé soukolí ==> Rusty gears
+Věž Nové radnice ==> New Town Hall tower
+Úzké okno ==> Narrow window
+Komín ==> Chimney
+Trojúhelník světla ==> Triangle of light
+Lamely v oblouku ==> Slats in an arch
+Arkády ==> Arcades
+Kupole ve Valencii ==> Dome in Valencia
+
+# Recenze (celý text recenze na jeden řádek)
+S Kubou jsme fotili několikrát a vždy jsem byla maximálně spokojená. Oceňuji jeho umělecké cítění - ať už se jednalo o fantasy focení (šaty, paruka, netradiční lokace) nebo profesionální fotografie na můj web, které měly působit autenticky. Každá fotka měla jeho specifický podpis, byla něčím výjimečná, a přesně tímto se liší od ostatních fotografů. Kuba fotí s láskou a je to vidět. Díky!🖤 ==> Kuba and I have done several shoots together and I was always completely happy. I appreciate his artistic feel – whether it was a fantasy shoot (dress, wig, an unusual location) or professional photos for my website that needed to feel authentic. Every photo had his own signature, something special about it, and that is exactly what sets him apart from other photographers. Kuba shoots with love and it shows. Thank you!🖤
+S Kubou mě seznámil kamarád z mé umělecké školy AVEART v Ostravě a hned jsem věděl, že započneme spolupráci na všech kreativních úrovních. Máme za sebou již několik focení v ateliéru, grafické práce, foto edit na web a již brzy nás toho čeká mnohem víc. Výsledek dopadl vždy naprosto bezvadně dle našeho očekávání. Těším se na další super akce a děkuji moc! 🎨🌈 ==> A friend from my art school AVEART in Ostrava introduced me to Kuba and I knew straight away we would work together on every creative level. We have already done several studio shoots, graphic work and photo editing for the website, and there is much more coming soon. The result has always been absolutely flawless and exactly what we hoped for. Looking forward to more great projects and thank you so much! 🎨🌈
+Už dýl jsem chtěl nějaké profi fotky v ateliéru, tak jsem se ozval Kubovi a nemůžu si ho vynachválit. Hodně jsme pracovali se světlem a bylo vidět, že opravdu ví, co dělá. I upravené fotky jsem měl rychle u sebe, takže maximální spokojenost! Určitě to nebyla naše poslední spolupráce. Doporučuji! ==> I had wanted some professional studio photos for a while, so I got in touch with Kuba and I can't praise him enough. We worked a lot with light and it was clear he really knows what he is doing. I had the edited photos quickly too, so I'm completely satisfied! This definitely wasn't our last collaboration. Highly recommended!
+
+# Popisky fotek v projektech (projekty/*/nazvy.txt)
+Ateliér TOAST ==> TOAST studio
+Lukáš Staš před svými obrazy ==> Lukáš Staš in front of his paintings
+Miloš Toman při opalování ==> Miloš Toman scorching metal
+Miloš Toman – leptaný a opalovaný kov ==> Miloš Toman – etched and scorched metal
+Opalování povrchu ohněm ==> Scorching the surface with fire
+Obrazy v ateliéru ==> Paintings in the studio
+Detail ==> Detail
+Detail malby ==> Painting detail
+Lukáš Staš s hotovým obrazem ==> Lukáš Staš with a finished painting
+Stáhnout manuál identity ==> Download the identity manual

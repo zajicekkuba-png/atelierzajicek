@@ -63,6 +63,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 <script>
 /* Skrytá hra: postavička „j“ skáče přes betonové bloky. Každý přeskočený blok je jeden snímek, celý film má 36. */
 (function(){
+var EN=/^\/en(\/|$)/.test(location.pathname),T=function(c,e){return EN?e:c};
+if(EN){document.documentElement.lang="en";document.title="Page not found – Jakub Zajíček";document.querySelector(".txt").innerHTML='<b>Nothing here.</b>Just empty space. <a href="/en/">Back to the site →</a><span class="hint" id="hint">Or play: space bar or tap.</span>';document.querySelectorAll('.top a[href="/"]').forEach(function(a){a.href="/en/"})}
 var cv=document.getElementById("c"),x=cv.getContext("2d"),root=document.getElementById("hra"),msg=document.getElementById("msg"),num=document.getElementById("num"),hint=document.getElementById("hint");
 var HEAD=new Path2D(),BODY=new Path2D("M613.496 499.138 L703.814 499.138 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z");
 HEAD.arc(658.655,336.087,75.13,0,Math.PI*2);
@@ -78,10 +80,10 @@ function draw(){var ink=col("--ink"),bg=col("--bg");x.clearRect(0,0,W,H);
  /* ocásek musí jít „pod podlahu“, takže čára se pod tělem nepřerušuje – stejně jako na původní 404 */
  obs.forEach(function(o){x.fillStyle=ink;x.fillRect(o.x,floorY-o.h,o.w,o.h+1);if(o.arch){x.fillStyle=bg;x.beginPath();x.arc(o.x+o.w/2,floorY,o.w*.32,Math.PI,0);x.fill()}});
  fig(px,y,ink)}
-function start(){state="run";obs=[];shot=0;y=0;vy=0;speed=Math.max(300,W*.34);nextGap=.9;msg.textContent="";hint.textContent="Skok: mezerník nebo ťuknutí.";num.textContent="Snímek 0 / 36";t0=performance.now()}
+function start(){state="run";obs=[];shot=0;y=0;vy=0;speed=Math.max(300,W*.34);nextGap=.9;msg.textContent="";hint.textContent=T("Skok: mezerník nebo ťuknutí.","Jump: space bar or tap.");num.textContent=T("Snímek","Frame")+" 0 / 36";t0=performance.now()}
 function jump(){if(state!="run"){if(state=="idle"||performance.now()-t0>400)start();return}if(y<=0.5){var peak=figH*1.15,T=.62;vy=4*peak/T}}
 function over(win){state=win?"win":"over";t0=performance.now();if(shot>best){best=shot;try{localStorage.setItem("j404",best)}catch(e){}}
- msg.innerHTML=win?"<b>Celý film nafocený.</b>36 snímků bez jediné chyby. Mezerník nebo ťuknutí = nový film.":"<b>Konec filmu na snímku "+shot+".</b>Nejlepší: "+best+" / 36. Mezerník nebo ťuknutí = znovu."}
+ msg.innerHTML=win?T("<b>Celý film nafocený.</b>36 snímků bez jediné chyby. Mezerník nebo ťuknutí = nový film.","<b>Whole roll shot.</b>36 frames without a single mistake. Space bar or tap = new roll."):T("<b>Konec filmu na snímku ","<b>Roll over at frame ")+shot+T(".</b>Nejlepší: ",".</b>Best: ")+best+T(" / 36. Mezerník nebo ťuknutí = znovu."," / 36. Space bar or tap = again.")}
 function step(now){var dt=Math.min(.05,(now-(last||now))/1000);last=now;
  if(state=="run"){var peak=figH*1.15,T=.62,g=8*peak/(T*T);
   if(px>W*.22)px=Math.max(W*.22,px-dt*W*1.2);
@@ -95,7 +97,7 @@ function step(now){var dt=Math.min(.05,(now-(last||now))/1000);last=now;
   var fx0=px-75*s,fx1=px+75*s,fy1=floorY-y,fy0=fy1-(926.748-261)*s;
   for(var i=0;i<obs.length;i++){var o=obs[i];o.x-=speed*dt;
    if(o.x<fx1-4&&o.x+o.w>fx0+4&&fy1>floorY-o.h+3){over(false);break}
-   if(!o.passed&&!o.twin&&o.x+o.w<fx0){o.passed=true;shot++;num.textContent="Snímek "+shot+" / 36";if(shot>=36){over(true);break}}}
+   if(!o.passed&&!o.twin&&o.x+o.w<fx0){o.passed=true;shot++;num.textContent=T("Snímek ","Frame ")+shot+" / 36";if(shot>=36){over(true);break}}}
   obs=obs.filter(function(o){return o.x+o.w>-20})}
  else if(state=="idle"){tilt=0}
  draw();requestAnimationFrame(step)}

@@ -372,3 +372,69 @@ button{font:inherit;color:inherit}
 /* Jméno v patičce vyroste zpod hrany (třídu rise přidává skript v <head>; bez JS je jméno vidět rovnou) */
 html.rise .foot .giant{translate:0 80%;transition:translate 2.6s cubic-bezier(.22,.7,.15,1) .2s}
 html.rise .foot.in .giant{translate:0 0}
+
+/* Odkaz z náhledu fotky do projektu, ze kterého fotka pochází */
+.lb-proj{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.lb-proj[hidden]{display:none}
+
+/* Přepínač jazyka CZ / EN: na počítači vpravo v hlavičce, na mobilu jen zkratka vpravo */
+.head-r .lang{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (max-width:700px){.site-head .head-r{display:block;position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);opacity:1}.site-head .head-r .city{display:none}}
+
+/* ---------- Hlavička: čas v Ostravě a CZ / EN ---------- */
+.clock{justify-self:center;font-size:12px;opacity:.72;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock time{margin-left:.35em}
+.lang-sw{opacity:1}
+.lang-sw .lang,.lang-sw .lang-on{color:inherit}
+.lang-sw .lang{opacity:.6;text-decoration:none}
+.lang-sw .lang:hover{opacity:1}
+.lang-sw .lang-on{font-weight:600}
+@media (max-width:700px){
+  .site-head:has(.clock){grid-template-columns:1fr 1fr}
+  .site-head .clock{justify-self:start}
+  .site-head .head-r.lang-sw{display:block;position:static;transform:none;justify-self:end}
+}
+
+/* ---------- Boční menu: svisle po okrajích stránky ---------- */
+.side-nav .sn{position:fixed;top:50%;z-index:31;display:flex;gap:30px;writing-mode:vertical-rl;transform:translateY(-50%);font-size:12px;letter-spacing:.02em;color:#FFFFFF;mix-blend-mode:difference}
+.side-nav .sn.l{left:max(3px,calc(var(--pad) / 2 - 8px))}
+.side-nav .sn.r{right:max(3px,calc(var(--pad) / 2 - 8px))}
+.side-nav a{text-decoration:none;opacity:.85;padding:4px 0}
+.side-nav a:hover{opacity:1}
+.side-nav a[hidden]{display:none}
+@media (max-width:700px){.side-nav .sn{font-size:10.5px;gap:22px}}
+
+/* ---------- Galerie: mřížka 6 / 3 ---------- */
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.gt{margin:0;min-width:0}
+.gt .j{aspect-ratio:4 / 5}
+@media (max-width:700px){.grid6{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}}
+
+/* ---------- Mobil: fotky po kliknutí pod sebou ---------- */
+.feed{position:fixed;inset:0;z-index:45;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+.feed.open{display:block}
+.feed-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(6px + env(safe-area-inset-top,0px)) var(--pad) 6px;background:var(--bg);font-size:12px;color:var(--muted)}
+.feed-list{padding:8px var(--pad) calc(40px + env(safe-area-inset-bottom,0px))}
+.fd{margin:0 0 34px}
+.fd img,.fd .j{display:block;width:100%;height:auto}
+.fd .j{aspect-ratio:16 / 9}
+.fd figcaption{display:flex;flex-wrap:wrap;gap:2px 10px;padding-top:8px;font-size:12px}
+.fd figcaption b{font-weight:600}.fd figcaption span{color:var(--muted)}
+.fd .lb-proj{flex-basis:100%;color:var(--ink)}
+
+/* ---------- Index projektů pod galerií ---------- */
+.ix{display:block}
+.ix-r{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,.8fr) 80px 24px;gap:12px;align-items:baseline;padding:13px 10px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13px;isolation:isolate}
+.ix-r:last-child{border-bottom:1px solid var(--line)}
+.ix-r::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.ix-r:hover::before,.ix-r:focus-visible::before{transform:scaleX(1)}
+.ix-r:hover,.ix-r:focus-visible{color:var(--bg)}
+.ix-r:focus-visible{outline:none}
+.ix-n,.ix-f,.ix-y{color:inherit;opacity:.6;font-variant-numeric:tabular-nums}
+.ix-t{font-size:18px;font-weight:500;letter-spacing:-.01em}
+.ix-y,.ix-a{text-align:right}
+@media (max-width:700px){.ix-r{grid-template-columns:30px minmax(0,1fr) auto;padding:13px 4px}.ix-f,.ix-a{display:none}.ix-t{font-size:16px}}
+@media (max-width:700px){
+  :root{--pad:24px}
+  .site-head:has(.clock) .brand{display:none}
+}

@@ -1,9 +1,22 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var PAGE = 12;
+  var PAGE = 24;
   var DATA = { categories: [], photos: [], reviews: [] };
   var CAT = {};
+  /* Anglická verze (/en/): stejný skript, jen texty v angličtině a cesty k obrázkům od kořene webu. */
+  var EN = document.documentElement.lang === "en";
+  function L(cs, en) { return EN ? en : cs; }
+  var CAT_EN = { "portrety": "People", "architektura": "Architecture & space", "priroda": "Nature", "volna-tvorba": "Personal work", "design": "Design", "video": "Video" };
+  function abs(u) { return EN && u && !/^(\/|https?:|data:)/.test(u) ? "/" + u : u; }
+  function toEN(d) {
+    if (!EN) return d;
+    (d.categories || []).forEach(function (c) { if (CAT_EN[c.id]) c.label = CAT_EN[c.id]; });
+    (d.photos || []).forEach(function (p) { p.full = abs(p.full); p.thumb = abs(p.thumb); p.title = p.title_en || p.title; p.d = p.d_en || ""; if (p.vid && p.vid.src) p.vid.src = abs(p.vid.src); if (p.vid && p.vid.poster) p.vid.poster = abs(p.vid.poster); if (p.pj && p.pj.t_en) p.pj.t = p.pj.t_en; });
+    (d.reviews || []).forEach(function (r) { if (r.text_en) r.text = r.text_en; });
+    (d.projects || []).forEach(function (p) { p.thumb = abs(p.thumb); if (p.field_en) p.field = p.field_en; if (p.title_en) p.title = p.title_en; });
+    return d;
+  }
   var state = { view: "grid", filter: "vse", shown: PAGE, lbList: [], lbIndex: -1, lastFocus: null };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -21,7 +34,7 @@
     for (var k = mix.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)), t = mix[k]; mix[k] = mix[r]; mix[r] = t; }
     var pick = mix.slice(0, 14);
     var item = function (p, i, dup) {
-      return '<button type="button" class="film-item" data-film="' + i + '"' + (dup ? ' aria-hidden="true" tabindex="-1"' : ' aria-label="Otevřít: ' + esc(titleOf(p)) + '"') + '>' +
+      return '<button type="button" class="film-item" data-film="' + i + '"' + (dup ? ' aria-hidden="true" tabindex="-1"' : ' aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '"') + '>' +
         '<img src="' + p.thumb + '" alt="" width="' + p.tw + '" height="' + p.th + '"' + (i < 4 && !dup ? "" : ' loading="lazy"') + '>' +
         '<span>' + (p.title ? "<b>" + esc(p.title) + "</b> · " : "") + esc(catOf(p).label) + "</span></button>";
     };
@@ -84,7 +97,7 @@
     if (wide && mob) ratio = p.tw + " / " + p.th;
     else if (wide) { var R = 16 / 9; ratio = nat < R ? (nat < 1.4 ? p.tw + " / " + p.th : "16 / 9") : p.tw + " / " + p.th; if (nat < 1.4) fig = ' style="flex-basis:' + (nat / R * 100).toFixed(1) + '%"'; }
     var sizes = wide ? "(max-width:700px) 100vw, 1184px" : (mob ? "50vw" : "(max-width:1232px) 33vw, 390px");
-    return '<figure class="e-item"' + fig + '><button type="button" class="j" data-open="' + x.i + '" style="aspect-ratio:' + ratio + '" aria-label="Otevřít: ' + esc(titleOf(p)) + '">' +
+    return '<figure class="e-item"' + fig + '><button type="button" class="j" data-open="' + x.i + '" style="aspect-ratio:' + ratio + '" aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '">' +
       media(p, sizes) + "</button>" +
       "<figcaption><b>" + esc(titleOf(p)) + "</b>" + (function (t) { return t ? "<span>" + esc(t) + "</span>" : ""; })([p.d, p.y].filter(Boolean).join(", ")) + "</figcaption>" + "</figure>";
   }
@@ -112,7 +125,7 @@
   /* Redakční rozložení: fotky volně v 12sloupcové mřížce, každá s popiskem a číslem. */
   function workTile(p, i) {
     var c = catOf(p), meta = [p.d || c.label, p.y].filter(Boolean).join(", "), ratio = p.tw + " / " + p.th;
-    return '<figure class="w ' + (p.tw > p.th * 1.15 ? "h" : "v") + '"><button type="button" class="j" data-open="' + i + '" style="aspect-ratio:' + ratio + '" aria-label="Otevřít: ' + esc(titleOf(p)) + '">' +
+    return '<figure class="w ' + (p.tw > p.th * 1.15 ? "h" : "v") + '"><button type="button" class="j" data-open="' + i + '" style="aspect-ratio:' + ratio + '" aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '">' +
       media(p, "(max-width:700px) 100vw, 50vw") + '</button><figcaption><b>' + esc(titleOf(p)) + '</b><span>' + (i < 9 ? "0" : "") + (i + 1) + '</span>' +
       (meta ? '<small>' + esc(meta) + '</small>' : '') + '</figcaption></figure>';
   }
@@ -130,9 +143,14 @@
       return workTile(p, i).replace('<figure class="w', '<figure style="grid-column:' + start + ' / span ' + span + ';margin-top:' + mt + 'px" class="w');
     }).join("");
   }
+  /* Mřížka: 6 fotek vedle sebe na PC, 3 na mobilu, jednotný výřez na výšku 4:5. Celá fotka se ukáže po kliknutí. */
+  function gridTile(p, i) {
+    return '<figure class="gt"><button type="button" class="j" data-open="' + i + '" aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '">' +
+      media(p, "(max-width:700px) 33vw, 16vw") + "</button></figure>";
+  }
   function renderGrid() {
     var g = $("grid"), m = $("more");
-    if (!DATA.photos.length) { g.className = ""; g.innerHTML = '<div class="empty">Galerie se právě připravuje. Ukázky práce rád pošlu e-mailem.</div>'; m.innerHTML = ""; return; }
+    if (!DATA.photos.length) { g.className = ""; g.innerHTML = '<div class="empty">' + L("Galerie se právě připravuje. Ukázky práce rád pošlu e-mailem.", "The gallery is being prepared. I am happy to send samples by e-mail.") + '</div>'; m.innerHTML = ""; return; }
     if (state.view === "list") {
       var c = counts(); g.className = "catlist"; m.innerHTML = "";
       g.innerHTML = DATA.categories.filter(function (x) { return c[x.id]; }).map(function (x) {
@@ -142,8 +160,8 @@
       return;
     }
     var list = items(), vis = list.slice(0, state.shown);
-    g.className = "works"; g.innerHTML = worksHTML(vis);
-    m.innerHTML = vis.length < list.length ? '<button type="button" class="link-btn" id="moreBtn">Načíst další práce ↓</button>' : "";
+    g.className = "grid6"; g.innerHTML = vis.map(gridTile).join("");
+    m.innerHTML = vis.length < list.length ? '<button type="button" class="link-btn" id="moreBtn">' + L("Načíst další práce ↓", "Load more work ↓") + '</button>' : "";
     var mb = $("moreBtn"); if (mb) mb.onclick = function () { state.shown += PAGE; renderGrid(); nbsp($("grid")); };
   }
   function syncView() { if (!$("viewtog")) return; Array.prototype.forEach.call($("viewtog").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === state.view)); }); }
@@ -152,11 +170,47 @@
   $("grid").addEventListener("click", function (e) {
     var cr = e.target.closest("[data-cat]");
     if (cr) { state.filter = cr.dataset.cat; state.view = "grid"; state.shown = PAGE; syncView(); renderFilters(); renderGrid(); $("portfolio").scrollIntoView(); return; }
-    var o = e.target.closest("[data-open]"); if (o) openFrom(items(), +o.dataset.open);
+    var o = e.target.closest("[data-open]"); if (!o) return;
+    var l = items(), k = +o.dataset.open;
+    if (MQ.matches && !l[k].vid) openFeed(l, k); else openFrom(l, k);
   });
   if (MQ.addEventListener) MQ.addEventListener("change", function () { if (state.view === "grid") renderGrid(); });
 
   /* ---------- focus view ---------- */
+  /* ---------- mobil: po kliknutí fotky na šířku stránky pod sebou ---------- */
+  var feedOpen = false;
+  function openFeed(list, i) {
+    var all = [], start = 0;
+    list.forEach(function (p, k) {
+      var grp = p.proj ? DATA.photos.filter(function (x) { return x.proj === p.proj; }) : [p];
+      if (k === i) start = all.length;
+      all = all.concat(grp);
+    });
+    $("feedCat").textContent = catOf(list[i]).label;
+    $("feedList").innerHTML = all.map(function (p, k) {
+      var meta = [p.d, p.y].filter(Boolean).join(", "), link = p.pj && !p.proj ? '<a class="lb-proj" href="' + (EN ? "/en" : "") + "/projekty/" + p.pj.id + '/">' + esc(L("Z projektu ", "From the project ") + p.pj.t) + " →</a>" : "";
+      var m = p.vid ? '<button type="button" class="j" data-v="' + k + '" aria-label="' + esc(titleOf(p)) + '">' + media(p, "100vw") + "</button>"
+        : '<img src="' + p.thumb + '" srcset="' + p.thumb + " " + p.tw + "w, " + p.full + " " + p.w + 'w" sizes="100vw" width="' + p.tw + '" height="' + p.th + '" alt="' + esc(titleOf(p)) + '" ' + (Math.abs(k - start) > 2 ? 'loading="lazy" ' : "") + 'decoding="async">';
+      return '<figure class="fd" id="fd' + k + '">' + m + "<figcaption><b>" + esc(titleOf(p)) + "</b>" + (meta ? "<span>" + esc(meta) + "</span>" : "") + link + "</figcaption></figure>";
+    }).join("");
+    $("feedList")._all = all;
+    state.lastFocus = document.activeElement;
+    $("feed").classList.add("open"); document.body.style.overflow = "hidden"; feedOpen = true;
+    try { history.pushState({ feed: 1 }, ""); } catch (e) {}
+    var t = $("fd" + start);
+    requestAnimationFrame(function () { $("feed").scrollTop = t ? t.offsetTop - $("feed").querySelector(".feed-top").offsetHeight - 8 : 0; });
+    $("feedClose").focus({ preventScroll: true });
+  }
+  function closeFeed(fromPop) {
+    if (!feedOpen) return; feedOpen = false;
+    $("feed").classList.remove("open"); document.body.style.overflow = ""; $("feedList").innerHTML = "";
+    if (!fromPop && history.state && history.state.feed) history.back();
+    if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus({ preventScroll: true });
+  }
+  $("feedClose").onclick = function () { closeFeed(false); };
+  window.addEventListener("popstate", function () { closeFeed(true); });
+  $("feedList").addEventListener("click", function (e) { var b = e.target.closest("[data-v]"); if (b) openLb([$("feedList")._all[+b.dataset.v]], 0); });
+
   function openFrom(list, i) {
     var p = list[i];
     if (p && p.proj) { var proj = DATA.photos.filter(function (x) { return x.proj === p.proj; }); if (proj.length > 1) { openLb(proj, proj.indexOf(p)); return; } }
@@ -181,10 +235,11 @@
     } else { img.classList.add("loading"); img.onload = function () { img.classList.remove("loading"); }; img.src = p.thumb; img.alt = titleOf(p);
     var full = new Image(); full.onload = function () { if (state.lbList[state.lbIndex] === p) img.src = full.src; }; full.src = p.full; }
     $("lbTitle").textContent = titleOf(p); $("lbMeta").textContent = [p.d || c.label, p.y].filter(Boolean).join(", ");
+    var pl = $("lbProj"); if (pl) { if (p.pj && !p.proj) { pl.href = (EN ? "/en" : "") + "/projekty/" + p.pj.id + "/"; pl.textContent = L("Z projektu ", "From the project ") + p.pj.t + " →"; pl.hidden = false; } else pl.hidden = true; }
     var st = $("lbStrip"), cur = null;
     Array.prototype.forEach.call(st.children, function (b, k) { var on = k === i; b.setAttribute("aria-current", String(on)); if (on) cur = b; });
     if (cur) requestAnimationFrame(function () { st.scrollLeft = cur.offsetLeft - st.clientWidth / 2 + cur.clientWidth / 2; });
-    $("lbCount").textContent = l.length > 1 ? (p.proj && l.every(function (x) { return x.proj === p.proj; }) ? "Projekt, " : "") + (i + 1) + " / " + l.length : "";
+    $("lbCount").textContent = l.length > 1 ? (p.proj && l.every(function (x) { return x.proj === p.proj; }) ? L("Projekt, ", "Project, ") : "") + (i + 1) + " / " + l.length : "";
     $("lbPrev").style.visibility = $("lbNext").style.visibility = l.length > 1 ? "visible" : "hidden";
     if (l[i + 1] && l[i + 1].thumb) { var n = new Image(); n.src = l[i + 1].thumb; }
   }
@@ -193,6 +248,7 @@
   $("lbStrip").addEventListener("click", function (e) { var b = e.target.closest("[data-i]"); if (!b) return; state.lbIndex = +b.dataset.i; showLb(); });
   $("lbClose").onclick = closeLb; $("lbPrev").onclick = function () { stepLb(-1); }; $("lbNext").onclick = function () { stepLb(1); };
   $("lb").addEventListener("click", function (e) { if (e.target.id === "lbStage") closeLb(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && feedOpen && !$("lb").classList.contains("open")) closeFeed(false); });
   document.addEventListener("keydown", function (e) {
     if (!$("lb").classList.contains("open")) return;
     if (e.key === "Escape") closeLb(); else if (e.key === "ArrowLeft") stepLb(-1); else if (e.key === "ArrowRight") stepLb(1);
@@ -206,20 +262,20 @@
 
   /* ---------- contact ---------- */
   if ($("form")) {
-  function mailBody() { return "Dobrý den,\n\n" + $("fMsg").value.trim() + "\n\n" + $("fName").value.trim() + "\n" + $("fEmail").value.trim(); }
+  function mailBody() { return L("Dobrý den,\n\n", "Hello,\n\n") + $("fMsg").value.trim() + "\n\n" + $("fName").value.trim() + "\n" + $("fEmail").value.trim(); }
   $("fSend").onclick = function () {
     var err = $("fErr"), name = $("fName").value.trim(), mail = $("fEmail").value.trim(), msg = $("fMsg").value.trim(), bad = null;
-    if (!name) bad = ["Vyplňte prosím své jméno.", "fName"];
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) bad = ["Zkontrolujte prosím e-mailovou adresu.", "fEmail"];
-    else if (!msg) bad = ["Napište prosím pár slov o tom, co potřebujete.", "fMsg"];
+    if (!name) bad = [L("Vyplňte prosím své jméno.", "Please fill in your name."), "fName"];
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) bad = [L("Zkontrolujte prosím e-mailovou adresu.", "Please check your e-mail address."), "fEmail"];
+    else if (!msg) bad = [L("Napište prosím pár slov o tom, co potřebujete.", "Please write a few words about what you need."), "fMsg"];
     if (bad) { err.textContent = bad[0]; err.classList.add("show"); $(bad[1]).focus(); return; }
     err.classList.remove("show");
-    var topic = $("fSubj").value.trim(), subj = (topic || "Poptávka") + " – " + name;
+    var topic = $("fSubj").value.trim(), subj = (topic || L("Poptávka", "Enquiry")) + " – " + name;
     $("fMail").href = "mailto:zajicekkuba@seznam.cz?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(mailBody());
     $("form").classList.add("sent"); $("fMail").focus();
   };
   $("fBack").onclick = function () { $("form").classList.remove("sent"); $("fMsg").focus(); };
-  $("fCopy").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(mailBody()).then(function () { toast("Text zprávy je zkopírovaný."); }, function () { toast("Kopírování se nepovedlo, označte text ručně."); }); };
+  $("fCopy").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(mailBody()).then(function () { toast(L("Text zprávy je zkopírovaný.", "The message text has been copied.")); }, function () { toast(L("Kopírování se nepovedlo, označte text ručně.", "Copying failed, please select the text manually.")); }); };
 
   }
 
@@ -234,27 +290,27 @@
       x = { name: shortName(x.name), text: x.text };
       return '<figure class="rv"><blockquote>„' + esc(x.text) + '“</blockquote><figcaption>' + esc(x.name) + "</figcaption></figure>";
     }).join("");
-    $("revLead").textContent = r.length ? "Fotil jsem vás? Budu rád za pár slov." : "Zatím tu žádné recenze nejsou. Fotil jsem vás? Budete první.";
+    $("revLead").textContent = r.length ? L("Fotil jsem vás? Budu rád za pár slov.", "Have I photographed you? I would love a few words.") : L("Zatím tu žádné recenze nejsou. Fotil jsem vás? Budete první.", "No reviews yet. Have I photographed you? Be the first.");
   }
   $("rOpen").onclick = function () { var f = $("rForm"), open = f.hidden; f.hidden = !open; this.setAttribute("aria-expanded", String(open)); if (open) $("rName").focus(); };
   function clean(s) { return s.replace(/\|/g, "/").replace(/\s+/g, " ").trim(); }
   function revBody() {
     var n = shortName($("rName").value), t = $("rText").value.trim();
-    return "Dobrý den,\n\nposílám recenzi na web.\n\nJméno: " + n + "\nRecenze: " + t +
-      "\n\nSouhlasím se zveřejněním svého jména a recenze na webu atelierzajicek.cz.\n\n---\nŘádek pro recenze.txt:\n" + clean(n) + " | " + clean(t);
+    return L("Dobrý den,\n\nposílám recenzi na web.\n\nJméno: ", "Hello,\n\nhere is my review for the website.\n\nName: ") + n + L("\nRecenze: ", "\nReview: ") + t +
+      L("\n\nSouhlasím se zveřejněním svého jména a recenze na webu atelierzajicek.cz.", "\n\nI agree to my name and review being published on atelierzajicek.cz.") + L("\n\n---\nŘádek pro recenze.txt:\n", "\n\n---\nLine for recenze.txt:\n") + clean(n) + " | " + clean(t);
   }
   $("rSend").onclick = function () {
     var err = $("rErr"), bad = null;
-    if (!$("rName").value.trim()) bad = ["Vyplňte prosím své jméno.", "rName"];
-    else if ($("rText").value.trim().length < 10) bad = ["Napište prosím aspoň jednu větu.", "rText"];
-    else if (!$("rOk").checked) bad = ["Pro zveřejnění je potřeba souhlas.", "rOk"];
+    if (!$("rName").value.trim()) bad = [L("Vyplňte prosím své jméno.", "Please fill in your name."), "rName"];
+    else if ($("rText").value.trim().length < 10) bad = [L("Napište prosím aspoň jednu větu.", "Please write at least one sentence."), "rText"];
+    else if (!$("rOk").checked) bad = [L("Pro zveřejnění je potřeba souhlas.", "Consent is required for publishing."), "rOk"];
     if (bad) { err.textContent = bad[0]; err.classList.add("show"); $(bad[1]).focus(); return; }
     err.classList.remove("show");
     $("rMail").href = "mailto:zajicekkuba@seznam.cz?subject=" + encodeURIComponent("Recenze na web – " + $("rName").value.trim()) + "&body=" + encodeURIComponent(revBody());
     $("rForm").classList.add("sent"); $("rMail").focus();
   };
   $("rBack").onclick = function () { $("rForm").classList.remove("sent"); $("rText").focus(); };
-  $("rCopy").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(revBody()).then(function () { toast("Text recenze je zkopírovaný."); }, function () { toast("Kopírování se nepovedlo, označte text ručně."); }); };
+  $("rCopy").onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(revBody()).then(function () { toast(L("Text recenze je zkopírovaný.", "Review text copied.")); }, function () { toast(L("Kopírování se nepovedlo, označte text ručně.", "Copying failed, please select the text manually.")); }); };
 
   /* ---------- typografie: jednopísmenná slova (a, i, k, o, s, u, v, z) nezůstanou na konci řádku ---------- */
   var ONE = /(^|[\s\u00A0(„"'])([AaIiKkOoSsUuVvZz])[ \t\n\r]+(?=\S)/g;
@@ -311,17 +367,24 @@
   window.addEventListener("scroll", function () { if (!skipTick) { skipTick = true; requestAnimationFrame(skipCheck); } }, { passive: true });
   window.addEventListener("resize", skipCheck);
 
-  /* ---------- projekty: karty odkazující na podstránky /projekty/<nazev>/ ---------- */
+  /* ---------- hodiny v hlavičce: čas v Ostravě ---------- */
+  (function () {
+    var c = $("clock"); if (!c) return;
+    var f; try { f = new Intl.DateTimeFormat("cs-CZ", { timeZone: "Europe/Prague", hour: "2-digit", minute: "2-digit" }); } catch (e) { f = null; }
+    function tick() { var d = new Date(); c.textContent = f ? f.format(d) : (d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0")); c.setAttribute("datetime", d.toISOString()); }
+    tick(); setInterval(tick, 15000);
+  })();
+
+  /* ---------- projekty: index pod galerií, odkazy na podstránky /projekty/<nazev>/ ---------- */
   function renderProjects() {
     var list = (DATA && DATA.projects) || [], sec = $("projekty");
     if (!sec) return;
     sec.hidden = !list.length;
     if ($("navProj")) $("navProj").hidden = !list.length;
-        $("prGrid").innerHTML = list.map(function (p, i) {
-      var meta = [p.field, p.year].filter(Boolean).join(" · ");
-      return '<a class="pj" href="projekty/' + encodeURIComponent(p.id) + '/">' +
-        '<span class="ph"><img src="' + esc(p.thumb) + '" width="' + p.tw + '" height="' + p.th + '" loading="lazy" decoding="async" alt=""></span>' +
-        '<span class="pc"><b>' + esc(p.title) + '</b><span>' + (i < 9 ? "0" : "") + (i + 1) + '</span>' + (meta ? '<small>' + esc(meta) + '</small>' : '') + '</span></a>';
+    $("prGrid").className = "ix";
+    $("prGrid").innerHTML = list.map(function (p, i) {
+      return '<a class="ix-r" href="projekty/' + encodeURIComponent(p.id) + '/"><span class="ix-n">' + (i < 9 ? "0" : "") + (i + 1) + '</span><span class="ix-t">' + esc(p.title) + '</span>' +
+        '<span class="ix-f">' + esc(p.field || "") + '</span><span class="ix-y">' + esc(p.year || "") + '</span><span class="ix-a" aria-hidden="true">↗</span></a>';
     }).join("");
   }
 
@@ -331,8 +394,8 @@
     if (!hashDone && DATA.categories.length) { hashDone = true; fromHash(); }
   }
   renderAll();
-  fetch("gallery.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
-    DATA = d; CAT = {}; d.categories.forEach(function (c) { CAT[c.id] = c; }); renderAll();
+  fetch(EN ? "/gallery.json" : "gallery.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    DATA = toEN(d); CAT = {}; d.categories.forEach(function (c) { CAT[c.id] = c; }); renderAll();
   }).catch(function () { renderAll(); });
 })();
 
@@ -413,7 +476,7 @@
 })();
 
 /* Malý pozdrav pro zvědavce, kteří otevřou vývojářskou konzoli 🙂 */
-try { console.log("%cAhoj, zvědavče 👋%c\nTenhle web nafotil, navrhl a poskládal Jakub Zajíček.\nDívám se na svět po svém → atelierzajicek.cz", "font:600 16px serif;color:#36492E", "font:13px sans-serif;color:#555"); } catch (e) {}
+try { console.log(L("%cAhoj, zvědavče 👋%c\nTenhle web nafotil, navrhl a poskládal Jakub Zajíček.\nDívám se na svět po svém → atelierzajicek.cz", "%cHi there, curious one 👋%c\nThis site was photographed, designed and built by Jakub Zajíček.\nI see the world my own way → atelierzajicek.cz"), "font:600 16px serif;color:#36492E", "font:13px sans-serif;color:#555"); } catch (e) {}
 
 /* Hlavička: nad úvodem průhledná s bílým písmem, po odjetí z úvodu bílá. */
 (function () {

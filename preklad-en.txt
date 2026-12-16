@@ -1,0 +1,99 @@
+# ANGLICKÁ VERZE WEBU (atelierzajicek.cz/en/)
+# Každý řádek:  český text ==> anglický text
+# Web při sestavení nahradí český text na hlavní stránce anglickým.
+# Když změníš český text v index.html, uprav ho i tady, jinak zůstane na anglické verzi česky.
+# Řádky začínající # se nečtou.
+
+# --- Hlavička stránky a vyhledávače ---
+Jakub Zajíček – fotograf, videomaker a grafik | Ostrava ==> Jakub Zajíček – photographer, videomaker and designer | Ostrava, Czech Republic
+Jakub Zajíček – fotograf, videomaker a grafik ==> Jakub Zajíček – photographer, videomaker and designer
+Portfolio fotografa, videomakera a grafika Jakuba Zajíčka z Ostravy. Portréty, architektura, reportáž, video a vizuální identity. ==> Portfolio of Jakub Zajíček, a photographer, videomaker and graphic designer from Ostrava, Czech Republic. Portraits, architecture, reportage, video and visual identities.
+Dívám se na svět po svém. Fotograf, videomaker a grafik z Ostravy. ==> I see the world my own way. Photographer, videomaker and designer from Ostrava.
+"jobTitle":"Fotograf, videomaker a grafický designér" ==> "jobTitle":"Photographer, videomaker and graphic designer"
+
+# --- Navigace ---
+Hlavní navigace ==> Main navigation
+Jakub Zajíček – na začátek ==> Jakub Zajíček – back to top
+>Projekty< ==> >Projects<
+>O mně< ==> >About<
+>Kontakt< ==> >Contact<
+aria-label="Úvod" ==> aria-label="Intro"
+Dolů ↓ ==> Scroll ↓
+aria-label="Patička" ==> aria-label="Footer"
+aria-label="Na začátek" ==> aria-label="Back to top"
+
+# --- Úvod a O mně ---
+Dívám se na svět po svém. ==> I see the world my own way.
+Fotograf, který umí i grafiku a video. Nejvíc mě ale baví lidé a architektura. ==> A photographer who also does graphic design and video. What I enjoy most, though, is people and architecture.
+aria-label="Obory" ==> aria-label="Fields"
+<i>Fotografie</i> ==> <i>Photography</i>
+Fotografie / Video / Design ==> Photography / Video / Design
+Doma mám staré foťáky po tátovi a dědovi. Oba fotili pro radost a díky jejich fotkám jsem začal svět kolem sebe vnímat trochu jinak. Fotím od roku 2017 a pořád se posouvám, zkouším nové věci a hledám, co je opravdu moje. ==> At home I keep the old cameras that belonged to my father and grandfather. Both of them photographed for the joy of it, and their pictures taught me to see the world around me a little differently. I have been taking photos since 2017, and I keep moving forward, trying new things and looking for what is truly mine.
+Nejvíc mě dokáže zastavit architektura a geometrie: linie, opakující se tvary, ostré stíny. Rád ale fotím i přírodu a život v ulicích. Často se vracím ke klasikům, hlavně k Josefu Sudkovi, Františku Drtikolovi a Man Rayovi. ==> What stops me most is architecture and geometry: lines, repeating shapes, hard shadows. But I also love photographing nature and life in the streets. I often return to the classics, especially Josef Sudek, František Drtikol and Man Ray.
+Nejradši mám focení lidí, kteří mají co vyprávět. Každý má svůj příběh a já se ho snažím zachytit tak, aby na fotce byl opravdu on. ==> Most of all I like photographing people who have something to tell. Everyone has a story, and I try to capture it so that the person in the photo is truly them.
+
+# --- Portfolio ---
+<span class="lbl">Výběr</span> ==> <span class="lbl">Selected</span>
+Vybrané práce ==> Selected work
+Filtrovat podle oboru ==> Filter by field
+Náhled fotografie ==> Photo preview
+>ZPĚT< ==> >BACK<
+Předchozí fotka ==> Previous photo
+Další fotky ==> More photos
+Další fotka ==> Next photo
+Fotka 1: ==> Photo 1:
+Fotka 2: ==> Photo 2:
+Fotka 3: ==> Photo 3:
+Fotka 4: ==> Photo 4:
+Fotka 5: ==> Photo 5:
+Fotka 6: ==> Photo 6:
+
+# --- Motto v pásu ---
+Světlo jako vypravěč, prostor jako příběh ==> Light as the narrator, space as the story
+>Světlo jako< ==> >Light as the<
+>vypravěč< ==> >narrator<
+>Prostor jako< ==> >Space as the<
+>příběh< ==> >story<
+
+# --- Projekty a recenze ---
+<span class="lbl">Projekty</span><h2>Spolupráce a příběhy</h2> ==> <span class="lbl">Projects</span><h2>Collaborations and stories</h2>
+<span class="lbl">Recenze</span><h2>Řekli o mně</h2> ==> <span class="lbl">Reviews</span><h2>What people say</h2>
+Fotil jsem vás? Budu rád za pár slov. ==> Have I photographed you? I would love a few words.
+Napsat recenzi → ==> Write a review →
+>Jméno< ==> >Name<
+Stačí křestní jméno ==> First name is enough
+>Recenze< ==> >Review<
+Jak se vám se mnou spolupracovalo? ==> What was it like working with me?
+Souhlasím se zveřejněním svého jména a recenze na tomto webu. ==> I agree to my name and review being published on this website.
+Odeslat recenzi ==> Send review
+Recenze se na webu objeví po schválení. ==> Reviews appear on the website after approval.
+Děkuji! ==> Thank you!
+Otevřete e-mail a odešlete ho, případně text zkopírujte a pošlete na zajicekkuba@seznam.cz. Recenzi zveřejním po schválení. ==> Open the e-mail and send it, or copy the text and send it to zajicekkuba@seznam.cz. I will publish the review after approval.
+Otevřít e-mail ==> Open e-mail
+Zkopírovat text recenze ==> Copy review text
+Upravit recenzi ==> Edit review
+
+# --- Praxe ---
+<span class="lbl">Praxe</span><h2>Mé zkušenosti</h2> ==> <span class="lbl">Experience</span><h2>Where I have worked</h2>
+<span>Rok</span><span>Kde</span><span>Co jsem dělal</span><em>Typ</em> ==> <span>Year</span><span>Where</span><span>What I did</span><em>Type</em>
+2025 – dnes ==> 2025 – now
+Videomaker a grafik ==> Videomaker and graphic designer
+<em>Zaměstnání</em> ==> <em>Employment</em>
+Moravskoslezský kraj ==> Moravian-Silesian Region
+Reportážní fotografie ==> Reportage photography
+<em>Zakázka</em> ==> <em>Commission</em>
+1 měsíc ==> 1 month
+<em>Stáž</em> ==> <em>Internship</em>
+Kola pro Afriku ==> Kola pro Afriku (Bikes for Africa)
+Animace pro projekt ==> Animation for the project
+<em>Spolupráce</em> ==> <em>Collaboration</em>
+Fotografie · 2 týdny ==> Photography · 2 weeks
+<em>Zahraniční stáž</em> ==> <em>Internship abroad</em>
+
+# --- Kontakt ---
+Máte nápad na společný projekt? ==> Have an idea for a project together?
+Napište mi. ==> Get in touch.
+<span>Telefon</span> ==> <span>Phone</span>
+<span>Kde</span>Ostrava a okolí, za projekty i dál ==> <span>Where</span>Ostrava, Czech Republic, and further for the right project
+<span>Jinde</span> ==> <span>Elsewhere</span>
+Rád se potkám s lidmi, kteří tvoří. Ozvěte se s nápadem na focení, video nebo grafiku, klidně i s neurčitou představou, nebo jen pozdravte. ==> I like meeting people who create. Get in touch with an idea for a photo shoot, a video or graphic design, even if it is still vague, or just say hello.
