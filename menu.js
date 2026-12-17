@@ -6,12 +6,30 @@
   function L(cs, en) { return EN ? en : cs; }
   var $ = function (id) { return document.getElementById(id); };
 
+  function toast(msg) {
+    var t = $("toast");
+    if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
   /* ---------- hodiny ---------- */
   var clock = $("clock");
   if (clock) {
     var f; try { f = new Intl.DateTimeFormat("cs-CZ", { timeZone: "Europe/Prague", hour: "2-digit", minute: "2-digit" }); } catch (e) { f = null; }
     var tick = function () { var d = new Date(); clock.textContent = f ? f.format(d) : d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0"); clock.setAttribute("datetime", d.toISOString()); };
     tick(); setInterval(tick, 15000);
+  }
+
+  /* ---------- barva stránky: podle slunce / světlá / tmavá ---------- */
+  var tb = $("themeBtn");
+  if (tb && window.barva) {
+    var MODES = ["", "den", "noc"], NAMES = { "": L("podle slunce", "follows the sun"), den: L("světlá", "light"), noc: L("tmavá", "dark") };
+    var cur = function () { try { return localStorage.getItem("barva") || ""; } catch (e) { return ""; } };
+    var paint = function (m) { tb.dataset.mode = m || "auto"; var t = L("Barva stránky: ", "Page colour: ") + NAMES[m]; tb.title = t; tb.setAttribute("aria-label", t); };
+    paint(cur());
+    tb.addEventListener("click", function () {
+      var m = MODES[(MODES.indexOf(cur()) + 1) % MODES.length]; window.barva(m); paint(m);
+      toast(L("Barva stránky: ", "Page colour: ") + NAMES[m]);
+    });
   }
 
   /* ---------- mobil: menu přes celou obrazovku ---------- */
@@ -42,11 +60,6 @@
   }
 
   /* ---------- e-mail: kliknutí ho zároveň zkopíruje ---------- */
-  function toast(msg) {
-    var t = $("toast");
-    if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
-    t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
-  }
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a.mail[href^="mailto:"]'); if (!a || !navigator.clipboard) return;
     var mail = a.getAttribute("href").slice(7).split("?")[0];

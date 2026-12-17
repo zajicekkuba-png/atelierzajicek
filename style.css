@@ -499,3 +499,20 @@ html.rise .foot.in .giant{translate:0 0}
   .ix-f{display:block;grid-area:f;font-size:12px}
   .ix-r:hover,.ix-r:focus-visible{color:var(--ink)}
 }
+
+/* ---------- Hlavička: logo vždy vidět + přepínač barvy ---------- */
+.site-head:has(.theme-btn) .brand{opacity:1;pointer-events:auto}
+.site-head:has(.theme-btn){grid-template-columns:1fr auto}
+.lang-sw{display:inline-flex;align-items:center;gap:.3em}
+.theme-btn{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:30px;height:30px;margin-right:14px;border-radius:50%}
+.theme-btn i{display:block;width:13px;height:13px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box;transition:background .3s}
+.theme-btn[data-mode="auto"] i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.theme-btn[data-mode="noc"] i{background:currentColor}
+.theme-btn:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+html.barva-anim body,html.barva-anim .site-head,html.barva-anim footer{transition:background-color .6s,color .6s}
+@media (max-width:700px){
+  .site-head:has(.theme-btn){grid-template-columns:1fr auto auto;gap:16px}
+  .site-head:has(.theme-btn) .brand{display:inline-flex;position:static;transform:none;justify-self:start;margin:0}
+  .site-head .head-r.lang-sw{display:inline-flex}
+  .theme-btn{margin-right:8px}
+}
