@@ -14,8 +14,3 @@ Svatozář.jpg = Svatozář |  | experiment se solarizací
 dsf1027.jpg = Plamen a barva | 2026 | pro TOAST ateliér
 img_8352-enhanced-nr_1794982580362.jpg = Studie nohy |  | experiment se solarizací
 img_8745.jpg = Na schodech |  | volný projekt
-
-# Starší řádky k fotkám, které teď ve složce nejsou (můžeš smazat):
-1795030336711.jpg = Textura
-1795030336782.jpg = Detail zdi
-dsf7006_1.jpg = Socha v prostoru|socha: David Moješčík
