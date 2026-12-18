@@ -1,54 +1,63 @@
-# Ateliér Zajíček – návod
+# Ateliér Zajíček – návod k webu
 
-## 1. Jednorázové nastavení (asi 30 minut)
+Web **atelierzajicek.cz** se sestavuje sám. Když na GitHubu nahraješ nebo upravíš soubor, za 1–2 minuty je změna na webu. Průběh vidíš v záložce **Actions**: žlutá tečka znamená, že se web sestavuje, zelená fajfka, že je hotovo.
 
-### GitHub
-1. Založte si účet na **github.com** (zdarma).
-2. Vpravo nahoře **+ → New repository**. Název: `atelierzajicek`, zvolte **Public**, nic dalšího nezaškrtávejte. Klikněte **Create repository**.
-3. Na stránce prázdného repozitáře klikněte na odkaz **uploading an existing file**.
-4. Rozbalte ZIP a přetáhněte do okna **celý obsah složky** (soubory i složky `fotky`, `scripts`, `.github`).
-   - Složka `.github` je na Macu skrytá. Ve Finderu ji zobrazíte zkratkou **Cmd + Shift + .**
-   - Když se ji nepodaří nahrát: **Add file → Create new file**, jako název napište `.github/workflows/web.yml` a vložte obsah stejnojmenného souboru ze ZIPu.
-5. Dole klikněte **Commit changes**.
-6. **Settings → Pages → Build and deployment → Source:** vyberte **GitHub Actions**.
-7. Záložka **Actions**: web se sestavuje (žlutá tečka). Po 1–3 minutách se objeví zelená fajfka. Web běží na adrese `https://VASE-JMENO.github.io/atelierzajicek/`.
+Nahrávání: v příslušné složce **Add file → Upload files**, dole **Commit changes**. Úprava textu: otevři soubor, klikni na tužku, uprav ho a dej **Commit changes**. Mazání: otevři soubor, klikni na tři tečky vpravo nahoře, vyber **Delete file** a dej **Commit changes**.
 
-### Doména atelierzajicek.cz
-1. Na GitHubu **Settings → Pages → Custom domain**: napište `atelierzajicek.cz` a dejte **Save**.
-2. Na VEDOSu otevřete u domény **DNS záznamy**. Smažte stávající záznamy typu A, AAAA a CNAME pro doménu a `www` a přidejte:
+## Fotky v galerii – složka `fotky`
 
-| Typ | Název | Hodnota |
-|---|---|---|
-| A | (prázdné / @) | 185.199.108.153 |
-| A | (prázdné / @) | 185.199.109.153 |
-| A | (prázdné / @) | 185.199.110.153 |
-| A | (prázdné / @) | 185.199.111.153 |
-| CNAME | www | VASE-JMENO.github.io |
+Každá podsložka je jedna kategorie (filtr nad galerií):
+- `portrety` = Portréty a lidé
+- `architektura` = Architektura a prostor
+- `priroda` = Příroda
+- `volna-tvorba` = Volná tvorba
+- `design` = Design
+- `video` = Video
 
-3. Počkejte (obvykle do pár hodin, výjimečně až 24 h). Až GitHub v **Settings → Pages** napíše, že je DNS v pořádku, zaškrtněte **Enforce HTTPS**.
+Web si fotky zmenší sám. Nahrávej JPG, ideálně s delší stranou kolem 3000 px. Přes web jde nahrát soubor do 25 MB. Fotky z iPhonu (HEIC) web převede.
 
-## 2. Přidávání fotek
+- **Pořadí:** číslo na začátku názvu souboru (`1_Poutník.jpg`, `2_…`). Fotky bez čísla jdou za očíslované.
+- **Název, rok a kontext:** soubor `nazvy.txt` ve složce kategorie, jeden řádek na fotku: `soubor.jpg = Název | rok | kontext`. Jak psát kontext, najdeš v `fotky/JAK-PSAT-POPISKY.txt`.
+- **Skrýt fotku bez smazání:** v kořeni webu vytvoř `skryte.txt` a napiš do něj cestu k fotce, například `portrety/Eva.jpg`. Jedna fotka na řádek.
+- **Videa:** soubory MP4 patří do `fotky/video`. Videa z YouTube nebo Vimea zapiš do `fotky/video/videa.txt` ve tvaru `Název | odkaz`.
 
-1. Na GitHubu otevřete složku `fotky` a v ní kategorii, např. `portrety`.
-2. **Add file → Upload files**, přetáhněte fotky, dole **Commit changes**.
-3. Za 1–3 minuty jsou fotky na webu: zmenšené, zařazené a nejnovější první.
+## Úvodní prezentace – `uvod.txt`
 
-**Kategorie** = složka ve `fotky`: `produkt`, `portrety`, `reportaz`, `architektura`, `priroda`, `design`. Novou kategorii vytvoříte novou složkou.
+Jedna fotka na řádek, v pořadí, v jakém se střídají. Za svislou čarou jde posunout výřez: `pc 30` posune výřez na počítači nahoru nebo dolů, `mobil 70` posune výřez na mobilu doleva nebo doprava. Řádek `Pás:` určuje fotku v tmavém pásu. Návod je přímo v souboru.
 
-**Projekt z více fotek** = podsložka v kategorii, např. `fotky/produkt/topadroit-kampan/`.
-- Vytvoření: ve složce kategorie **Add file → Create new file**, napište `topadroit-kampan/nazev.txt` (lomítko vytvoří složku) a do souboru napište hezký název, třeba `Kampaň TOPADROIT 2026`. Pak do nové složky nahrajte fotky.
-- Návštěvník pak po kliknutí na fotku prolistuje celý projekt.
+## Projekty – složka `projekty`
 
-**Název fotky**: když se soubor jmenuje hezky (např. `Ostrava večer.jpg`), použije se jako název. Názvy z fotoaparátu (`IMG_1234`, `DSC_…`) se nezobrazí.
+Jeden projekt = jedna složka. Číslo na začátku názvu složky určuje pořadí (`01_hefaiston`, `02_kafeza`, …).
+- **Nový projekt:** zkopíruj `projekty/_vzor` a přejmenuj ho.
+- **Fotky v projektu:** pořadí určuje číslo na začátku názvu (`1_`, `2_` …). První fotka je titulní.
+- **Text projektu:** `projekt.txt` (název, podtitul, obor, klient, role, rok, pod čarou `---` samotný text).
+- **Popisky pod fotkami:** `nazvy.txt` (nepovinné).
+- **PDF:** web z něj udělá tlačítko ke stažení.
 
-**Smazání fotky**: otevřete ji na GitHubu → tři tečky vpravo nahoře → **Delete file** → **Commit changes**.
+## Angličtina (`/en/`)
 
-**Tipy**
-- Nahrávejte JPG o velikosti do pár MB (delší strana kolem 3000 px). Přes web jde nahrát soubor do 25 MB.
-- Fotky z iPhonu (HEIC) web převede sám.
-- Na mobilu jde nahrávat v prohlížeči na github.com.
+Anglická verze se sestaví sama z české.
+- **Texty stránky:** `preklad-en.txt`, ve tvaru `česky ==> anglicky`.
+- **Názvy a popisky fotek a recenze:** `preklad-fotky-en.txt`. Když přidáš fotku nebo recenzi, doplň sem její překlad. Co chybí, zůstane v angličtině česky a v záložce Actions se to vypíše.
+- **Projekty:** `projekt-en.txt` ve složce projektu.
 
-## 3. Úpravy textů
-Texty (O mně, praxe, kontakty, odkazy na sociální sítě) jsou v souboru `index.html`. Otevřete ho na GitHubu, klikněte na tužku, upravte a **Commit changes**. Odkazy na Instagram, Facebook a LinkedIn najdete hledáním `instagram.com`, `facebook.com`, `linkedin.com`.
+## Další soubory
 
-Portrétní fotka v sekci „Kdo jsem?“ je soubor `profil.jpg`. Nahrajte nový soubor se stejným názvem a starý se nahradí.
+| Soubor | K čemu je |
+|---|---|
+| `index.html` | texty hlavní stránky (O mně, praxe, kontakt) |
+| `recenze.txt` | recenze klientů, jeden řádek ve tvaru `Jméno \| text` |
+| `profil.jpg` | autoportrét v sekci O mně (nový soubor se stejným názvem starý nahradí) |
+| `og.jpg` | náhled webu při sdílení odkazu |
+| `hero.jpg`, `hero-m.jpg` | záloha úvodu, kdyby `uvod.txt` byl prázdný |
+| `404.html` | stránka „nic tu není“ se hrou |
+| `style.css`, `app.js`, `menu.js` | vzhled a funkce webu |
+| `scripts/build.py` | sestavení webu: zmenšení fotek, angličtina, projekty, sitemap |
+| `logo/` | ikony webu a zdrojové logo |
+| `.github/workflows/web.yml` | automatické sestavení po každé změně |
+
+## Barva stránky
+
+Barva se mění podle skutečného východu a západu slunce v Ostravě (ráno, den, noc). Návštěvník si může kolečkem v hlavičce zapnout světlou nebo tmavou barvu natrvalo.
+
+Náhled konkrétní doby: přidej k adrese `?doba=rano`, `?doba=den` nebo `?doba=noc`.
