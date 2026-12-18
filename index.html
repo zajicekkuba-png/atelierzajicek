@@ -29,7 +29,7 @@ function set(){var d=new Date(),p,i,a,b,t;
   var w=dark?f.dataset.day.replace("%23fff","%23131313").replace(/%23111/g,"%23E9E7E2"):f.dataset.day;if(f.getAttribute("href")!==w)f.setAttribute("href",w)}}
 set();document.addEventListener("DOMContentLoaded",set);setInterval(set,60000);
 /* ruční volba barvy: barva("den" | "noc" | "") – prázdné = podle slunce */
-window.barva=function(v){try{v?localStorage.setItem("barva",v):localStorage.removeItem("barva")}catch(x){}q=Q||v;e.classList.add("barva-anim");set();setTimeout(function(){e.classList.remove("barva-anim")},700)}
+window.barva=function(v){try{v?localStorage.setItem("barva",v):localStorage.removeItem("barva")}catch(x){}q=Q||v;e.classList.add("barva-anim");set();setTimeout(function(){e.classList.remove("barva-anim")},1600)}
 /* jméno v patičce pomalu vyroste, když dojedeš na konec stránky (jen jednou) */
 document.addEventListener("DOMContentLoaded",function(){var f=document.querySelector(".foot");if(!f||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;e.classList.add("rise");new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){f.classList.add("in");o.disconnect()}})},{threshold:.9}).observe(f)});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -61,13 +61,10 @@ document.addEventListener("DOMContentLoaded",function(){var f=document.querySele
 <body>
 <header class="site-head" id="head">
   <a class="brand" href="#uvod" aria-label="Jakub Zajíček – na začátek"><svg class="mark" viewBox="100 127 800 1013" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M100.365 127.478 L899.635 127.478 L899.635 926.748 L703.814 926.748 L703.814 499.138 L613.496 499.138 L613.496 926.748 L100.365 926.748 Z M658.655 260.956 C617.161 260.956 583.524 294.593 583.524 336.087 C583.524 377.581 617.161 411.219 658.655 411.219 C700.149 411.219 733.787 377.581 733.787 336.087 C733.787 294.593 700.149 260.956 658.655 260.956 Z"/><path fill="currentColor" d="M613.496 926.748 L703.814 926.748 L703.814 966.712 C703.814 1094.595 615.894 1168.128 472.026 1134.558 L490.409 1044.241 C570.336 1067.42 613.496 1032.252 613.496 966.712 Z"/></svg><span>Jakub Zajíček</span></a>
+  <nav class="nav" aria-label="Hlavní navigace"><a href="#portfolio">Portfolio</a><a class="nav-proj" href="#projekty" id="navProj" hidden>Projekty</a><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a></nav>
   <span class="head-r lang-sw"><button type="button" class="theme-btn" id="themeBtn" aria-label="Barva stránky"><i aria-hidden="true"></i></button> <b class="lang-on">CZ</b> / <a class="lang" href="/en/" hreflang="en" lang="en">EN</a></span>
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu"><i aria-hidden="true"></i><span>Menu</span></button>
 </header>
-<nav class="side-nav" aria-label="Hlavní navigace">
-  <span class="sn l"><a href="#portfolio">Portfolio</a><a class="nav-proj" href="#projekty" id="navProj" hidden>Projekty</a></span>
-  <span class="sn r"><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a></span>
-</nav>
 <div class="mmenu" id="mmenu">
   <nav aria-label="Menu"><a href="#portfolio">Portfolio<sup>01</sup></a><a href="#projekty">Projekty<sup>02</sup></a><a href="#o-mne">O mně<sup>03</sup></a><a href="#kontakt">Kontakt<sup>04</sup></a></nav>
   <div class="mm-foot"><span class="lang-sw"><b class="lang-on">CZ</b> / <a class="lang" href="/en/" hreflang="en" lang="en">EN</a></span><a class="mail" href="mailto:zajicekkuba@seznam.cz">zajicekkuba@seznam.cz</a></div>
