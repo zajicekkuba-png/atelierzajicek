@@ -549,3 +549,17 @@ html.barva-anim,html.barva-anim *,html.barva-anim *::before,html.barva-anim *::a
   .ix-y{grid-area:y}
   .ix-f{grid-area:f}
 }
+
+/* ---------- Mřížka: název a rok fotky při najetí myší ---------- */
+.gt .j{position:relative}
+.gt-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:8px;padding:28px 10px 9px;font-size:11.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none;text-align:left}
+.gt-cap b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gt-cap span{opacity:.8;flex:none}
+@media (hover:hover) and (pointer:fine){.gt .j:hover .gt-cap,.gt .j:focus-visible .gt-cap{opacity:1;transform:none}}
+@media (hover:none){.gt-cap{display:none}}
+/* ---------- Mřížka: dlaždice se postupně objeví ---------- */
+.grid6.reveal .gt{animation:gtIn .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--i),17) * 45ms)}
+@keyframes gtIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ---------- Plynulý přechod mezi stránkami ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
