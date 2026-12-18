@@ -12,13 +12,3 @@ Holub.jpg = Holub | 2024 | volná série
 Kobylka.jpg = Kobylka |  | makro
 Plameňák.jpg = Plameňák | 2023 | Valencie
 Volavka v oblouku.jpg = Volavka v oblouku | 2023 | Valencie
-
-# Starší řádky k fotkám, které teď ve složce nejsou (můžeš smazat):
-1746000242791.jpg = Slunečnice
-1795030335686.jpg = Osamělý strom
-1795030338595.jpg = Listí proti světlu
-dsf7628.jpg = Bouřlivé moře
-dsf7873.jpg = Pinie
-dsf8021.jpg = Listy
-img_6461_1.jpg = Volavka
-img_6726_1.jpg = Jeřáb panenský
