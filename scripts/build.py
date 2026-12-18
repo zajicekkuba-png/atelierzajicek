@@ -740,6 +740,24 @@ def add_english(photos, reviews):
         for m in sorted(set(missing)):
             print("  " + m[:80])
 
+def build_sitemap():
+    """sitemap.xml (české i anglické stránky s odkazy na jazykové verze) a robots.txt pro vyhledávače."""
+    import datetime
+    today = datetime.date.today().isoformat()
+    pages = [("/", "/en/")]
+    for d in sorted((OUT / "projekty").glob("*/index.html")):
+        pid = d.parent.name
+        pages.append((f"/projekty/{pid}/", f"/en/projekty/{pid}/" if (OUT / "en" / "projekty" / pid / "index.html").exists() else None))
+    rows = []
+    for cs, en in pages:
+        for loc in [cs] + ([en] if en else []):
+            alt = (f'<xhtml:link rel="alternate" hreflang="cs" href="{SITE_URL}{cs}"/>'
+                   + (f'<xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}{en}"/>' if en else ""))
+            rows.append(f"<url><loc>{SITE_URL}{loc}</loc><lastmod>{today}</lastmod>{alt}</url>")
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                                    + "\n".join(rows) + "\n</urlset>\n", "utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", "utf-8")
+
 def build_en_home():
     src, tr = OUT / "index.html", ROOT / "preklad-en.txt"
     if not src.exists() or not tr.exists():
@@ -844,6 +862,7 @@ def main():
     (OUT / "gallery.json").write_text(json.dumps({"categories": categories, "photos": photos, "projects": projects, "reviews": reviews}, ensure_ascii=False), "utf-8")
     (OUT / ".nojekyll").write_text("")
     build_en_home()
+    build_sitemap()
     print(f"Hotovo: {len(photos)} fotek v {len(categories)} kategoriích, {len(projects)} projektů.")
     for f in failed:
         print("Nepodařilo se zpracovat:", f)
