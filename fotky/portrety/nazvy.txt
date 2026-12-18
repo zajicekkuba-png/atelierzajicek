@@ -21,23 +21,3 @@ Nela.jpg = Nela |  | ateliérový portrét
 Oplování plechu.jpg = Oplování plechu | 2026 | pro TOAST ateliér
 Portrét v ateliéru kresby.jpg = Portrét v ateliéru kresby | 2025 | AVE ART Ostrava
 Vězněm linií.jpg = Vězněm linií | 2024 | volný projekt
-
-# Starší řádky k fotkám, které teď ve složce nejsou (můžeš smazat):
-1665413471317.jpg = Kouř a světlo | 2025 |
-1746000242606.jpg = Portrét v ulici | 2025 |
-1746000242900.jpg = Pohled skrz kolo | 2024 |
-1746000243079.jpg = V ateliéru kresby | 2025 |
-6IMG7263.jpg = Westernový styl | 2026 |
-6IMG7413 (3).jpg = Neonový pohled | 2026 |
-6IMG7415 (3).jpg = Neon | 2026 |
-IMG_0224 (2).jpg = Světlo a stín | 2026 |
-IMG_0301.jpg = V lese | 2024 |
-IMG_1135 (3).jpg = Malíř v ateliéru | 2025 |
-IMG_20230818_071149_279.jpg = Proti nebi | 2024 |
-IMG_2803 (2).jpg = Za plotem | 2024 |
-IMG_4851 (2).jpg = Tichá chvíle | 2023 |
-_DSF0676 (2).jpg = Mezi náhrobky | 2026 |
-_DSF0682 (1).jpg = Sprej | 2026 |
-_DSF0907 (1).jpg = Na pódiu | 2026 |
-_DSF0938.jpg = Oheň a barva | 2026 |
-_DSF0941.jpg = Plamen | 2026 |
