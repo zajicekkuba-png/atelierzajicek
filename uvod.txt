@@ -10,9 +10,8 @@
 # Řádek „Pás:“ určuje fotku v tmavém pásu „Světlo jako vypravěč“.
 
 Poutník | pc 100 | mobil 100
-Nela | pc 25
-2_Lukáš | pc 20
 1_Kruh a prostor
+2_Lukáš | pc 20
 Prostor jako příběh | mobil 80
 
 Pás: Pod obloukem
