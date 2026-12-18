@@ -143,9 +143,9 @@
       return workTile(p, i).replace('<figure class="w', '<figure style="grid-column:' + start + ' / span ' + span + ';margin-top:' + mt + 'px" class="w');
     }).join("");
   }
-  /* Mřížka: 6 fotek vedle sebe na PC, 3 na mobilu, jednotný výřez na výšku 4:5. Celá fotka se ukáže po kliknutí. */
+  /* Mřížka: 6 políček na PC, 4 na tabletu, 3 na mobilu. Fotka na výšku = 1 políčko (výřez 4:5), fotka na šířku = 2 políčka. Celá fotka se ukáže po kliknutí. */
   function gridTile(p, i) {
-    return '<figure class="gt" style="--i:' + i + '"><button type="button" class="j" data-open="' + i + '" aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '">' +
+    return '<figure class="gt' + ((p.w || p.tw) > (p.h || p.th) * 1.15 ? " h" : "") + '" style="--i:' + i + '"><button type="button" class="j" data-open="' + i + '" aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '">' +
       media(p, "(max-width:700px) 33vw, 16vw") + '<span class="gt-cap" aria-hidden="true"><b>' + esc(titleOf(p)) + "</b>" + (p.y ? "<span>" + esc(p.y) + "</span>" : "") + "</span></button></figure>";
   }
   /* Video se rozjede bez zvuku po najetí myší, na mobilu když je dlaždice uprostřed obrazovky. */
@@ -495,8 +495,16 @@
   var TIME = 5000, cur = 0, timer = null, started = 0, left = TIME,
       still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   sec.style.setProperty("--hp-time", TIME / 1000 + "s");
+  /* Fotka se stáhne až když je potřeba (úvod se tak načte rychleji). */
+  function wake(sl) {
+    if (!sl) return;
+    var so = sl.querySelector("source[data-srcset]"), im = sl.querySelector("img[data-src]");
+    if (so) { so.srcset = so.getAttribute("data-srcset"); so.removeAttribute("data-srcset"); }
+    if (im) { im.src = im.getAttribute("data-src"); im.removeAttribute("data-src"); }
+  }
   function show(i) {
     cur = (i + slides.length) % slides.length;
+    wake(slides[cur]);
     slides.forEach(function (s, k) { s.classList.toggle("is-active", k === cur); });
     dots.forEach(function (d, k) {
       d.classList.remove("is-active");
@@ -509,8 +517,8 @@
     sec.classList.toggle("tone-light", light);
     sec.classList.toggle("tone-dark", !light);
     sec.classList.toggle("side-active", slides[cur].classList.contains("is-side"));
-    var next = slides[(cur + 1) % slides.length].querySelector("img");
-    if (next && next.loading === "lazy") next.loading = "eager"; /* další fotku načíst dopředu */
+    var nx = slides[(cur + 1) % slides.length]; /* další fotku načíst dopředu, ale až po načtení stránky */
+    if (document.readyState === "complete") wake(nx); else window.addEventListener("load", function () { wake(nx); }, { once: true });
     schedule(TIME);
   }
   function schedule(ms) {
