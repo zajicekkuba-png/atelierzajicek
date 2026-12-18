@@ -589,9 +589,9 @@ def build_hero_slides():
     if band:
         with Image.open(band) as im0:
             bim = ImageOps.exif_transpose(im0).convert("RGB")
-        bim.thumbnail((2400, 2400), Image.LANCZOS)
+        bim.thumbnail((1800, 1800), Image.LANCZOS)
         bkey = hashlib.sha1(str(band.relative_to(ROOT)).encode()).hexdigest()[:8]
-        bim.save(out / f"pas-{bkey}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+        bim.save(out / f"pas-{bkey}.jpg", "JPEG", quality=80, optimize=True, progressive=True)
         s0 = idx.read_text("utf-8")
         s0 = s0.replace('<img class="band-img" src="hero.jpg"', f'<img class="band-img" src="hero/pas-{bkey}.jpg"', 1)
         idx.write_text(s0, "utf-8")
@@ -631,12 +631,14 @@ def build_hero_slides():
         tone = "light" if light else "dark"
         title = name_meta(find_name(load_names(f.parent), f))[0] or nice(split_order(f.stem)[1])
         first = i == 0
-        load_attr = ' fetchpriority="high"' if first else ' loading="lazy"'
+        # další snímky se stáhnou až těsně předtím, než přijdou na řadu (data-src), první hned
+        load_attr = ' fetchpriority="high"' if first else ''
         pos_attr = "" if side else f' style="object-position:50% {xpos}%"'
+        pre = "" if first else "data-"
         slides.append(
             f'<figure class="hp-slide{" is-active" if first else ""}{" is-side" if side else ""}" data-tone="{tone}"{extra}>'
-            f'<picture><source media="(max-width: 700px)" srcset="hero/{key}-m.jpg" width="900" height="1800">'
-            f'<img src="hero/{key}.jpg" width="{big.width}" height="{big.height}" alt="{esc(title)}"{pos_attr}'
+            f'<picture><source media="(max-width: 700px)" {pre}srcset="hero/{key}-m.jpg" width="900" height="1800">'
+            f'<img {pre}src="hero/{key}.jpg" width="{big.width}" height="{big.height}" alt="{esc(title)}"{pos_attr}'
             f'{load_attr} decoding="async"></picture></figure>')
         dots.append(f'<button type="button" class="hp-dot{" is-active" if first else ""}" aria-label="Fotka {i + 1}: {esc(title)}"><span></span></button>')
     first_tone = "tone-light" if 'data-tone="light"' in slides[0] else "tone-dark"
@@ -787,7 +789,7 @@ def build_en_home():
     html = html.replace('<a class="lang" href="/en/" hreflang="en" lang="en">EN</a>', '<a class="lang" href="/" hreflang="cs" lang="cs">CZ</a>')
     html = html.replace('<a class="lang" href="/en/" hreflang="en" lang="en">English</a>', '<a class="lang" href="/" hreflang="cs" lang="cs">Česky</a>')
     # relativní cesty (obrázky, styl, skript) musí v /en/ vést do kořene webu
-    html = re.sub(r'(\s(?:src|href|srcset|poster)=")(?!https?:|/|#|mailto:|tel:|data:|javascript:)([^"]+)"', r'\1/\2"', html)
+    html = re.sub(r'(\s(?:src|href|srcset|poster|data-src|data-srcset)=")(?!https?:|/|#|mailto:|tel:|data:|javascript:)([^"]+)"', r'\1/\2"', html)
     (OUT / "en").mkdir(parents=True, exist_ok=True)
     (OUT / "en" / "index.html").write_text(html, "utf-8")
 
