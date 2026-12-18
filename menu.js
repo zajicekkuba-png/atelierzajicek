@@ -22,12 +22,14 @@
   /* ---------- barva stránky: podle slunce / světlá / tmavá ---------- */
   var tb = $("themeBtn");
   if (tb && window.barva) {
-    var MODES = ["", "den", "noc"], NAMES = { "": L("podle slunce", "follows the sun"), den: L("světlá", "light"), noc: L("tmavá", "dark") };
+    var NAMES = { "": L("podle slunce", "follows the sun"), den: L("světlá", "light"), noc: L("tmavá", "dark") };
     var cur = function () { try { return localStorage.getItem("barva") || ""; } catch (e) { return ""; } };
     var paint = function (m) { tb.dataset.mode = m || "auto"; var t = L("Barva stránky: ", "Page colour: ") + NAMES[m]; tb.title = t; tb.setAttribute("aria-label", t); };
     paint(cur());
+    /* Každé ťuknutí viditelně změní barvu: z „podle slunce“ na opak toho, co je teď vidět, a dalším ťuknutím zpět na „podle slunce“. */
+    var isDark = function () { var v = (getComputedStyle(document.documentElement).getPropertyValue("--bg").match(/\d+/g) || [255, 255, 255]).map(Number); return (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255 < 0.45; };
     tb.addEventListener("click", function () {
-      var m = MODES[(MODES.indexOf(cur()) + 1) % MODES.length]; window.barva(m); paint(m);
+      var m = cur() ? "" : (isDark() ? "den" : "noc"); window.barva(m); paint(m);
       toast(L("Barva stránky: ", "Page colour: ") + NAMES[m]);
     });
   }
@@ -48,8 +50,8 @@
     window.matchMedia("(min-width:701px)").addEventListener("change", function (m) { if (m.matches) setOpen(false); });
   }
 
-  /* ---------- boční menu a menu na mobilu ukazují sekci, kde právě jsi ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll(".side-nav a, .mmenu nav a"));
+  /* ---------- menu v hlavičce a menu na mobilu ukazují sekci, kde právě jsi ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".site-head .nav a, .mmenu nav a"));
   var ids = links.map(function (a) { var h = a.getAttribute("href") || ""; return h.charAt(0) === "#" ? h.slice(1) : ""; }).filter(Boolean);
   var secs = ids.filter(function (id, i) { return ids.indexOf(id) === i && $(id); }).map($);
   if (secs.length && "IntersectionObserver" in window) {
