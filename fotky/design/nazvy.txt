@@ -14,10 +14,3 @@ infografika-final.jpg = Včela medonosná |  | infografika
 loho-vertikal-11.jpg = AVE ART – školní televize |  | logo
 mockup-hefaiston.jpg = Hefaiston Helfštýn – vizitky | 2023 | vizuální identita festivalu
 tmava-varianta-bez-spadavek-new-page-0001.jpg = Morphies | 2025 | obal na sušenky
-
-# Starší řádky k fotkám, které teď ve složce nejsou (můžeš smazat):
-simple-wooden-stand-mockup-1cerna-veerze-pozadi.jpg = Kafeza – menu | 2025 | Vizuální identita
-plakat-2.jpg = Kafeza – manuál identity | 2025 | Vizuální identita
-velky-plakat.jpg = Hefaiston Helfštýn – manuál identity | 2023 | Vizuální identita
-banner-300x600.jpg = Hefaiston Helfštýn – banner | 2023 | Online reklama
-tmava-varianta-bez-spadavek-new-page-0002.jpg = Morphies – konstrukce | | Obal na sušenky
