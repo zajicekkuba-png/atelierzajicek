@@ -145,8 +145,8 @@
   }
   /* Mřížka: 6 fotek vedle sebe na PC, 3 na mobilu, jednotný výřez na výšku 4:5. Celá fotka se ukáže po kliknutí. */
   function gridTile(p, i) {
-    return '<figure class="gt"><button type="button" class="j" data-open="' + i + '" aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '">' +
-      media(p, "(max-width:700px) 33vw, 16vw") + "</button></figure>";
+    return '<figure class="gt" style="--i:' + i + '"><button type="button" class="j" data-open="' + i + '" aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '">' +
+      media(p, "(max-width:700px) 33vw, 16vw") + '<span class="gt-cap" aria-hidden="true"><b>' + esc(titleOf(p)) + "</b>" + (p.y ? "<span>" + esc(p.y) + "</span>" : "") + "</span></button></figure>";
   }
   /* Video se rozjede bez zvuku po najetí myší, na mobilu když je dlaždice uprostřed obrazovky. */
   var HOVER = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -174,6 +174,7 @@
     }
     var list = items(), vis = list.slice(0, state.shown);
     g.className = "grid6"; g.innerHTML = vis.map(gridTile).join(""); wireVideos(g);
+    if (!NOMOTION()) { g.classList.remove("reveal"); void g.offsetWidth; g.classList.add("reveal"); }
     m.innerHTML = vis.length < list.length ? '<button type="button" class="link-btn" id="moreBtn">' + L("Načíst další práce ↓", "Load more work ↓") + '</button>' : "";
     var mb = $("moreBtn"); if (mb) mb.onclick = function () { state.shown += PAGE; renderGrid(); nbsp($("grid")); };
   }
