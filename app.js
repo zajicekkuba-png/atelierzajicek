@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var PAGE = 24;
+  var PAGE = 8;
   var DATA = { categories: [], photos: [], reviews: [] };
   var CAT = {};
   /* Anglická verze (/en/): stejný skript, jen texty v angličtině a cesty k obrázkům od kořene webu. */
@@ -47,13 +47,13 @@
 
   /* ---------- gallery ---------- */
   function counts() { var c = {}; DATA.photos.forEach(function (p) { c[p.cat] = (c[p.cat] || 0) + 1; }); return c; }
-  /* Galerie nemíchá obory: místo „Všechny práce“ se otevře první kategorie (Portréty) a filtry přepínají mezi obory. */
-  function firstCat() { var c = counts(), f = DATA.categories.filter(function (x) { return c[x.id]; })[0]; return f ? f.id : "vse"; }
-  function filtered() { if (state.filter === "vse") state.filter = firstCat(); return state.filter === "vse" ? DATA.photos : DATA.photos.filter(function (p) { return p.cat === state.filter; }); }
+  /* „Vše“ ukazuje fotografie bez grafického designu (design má svou kategorii). */
+  var NOT_IN_ALL = { design: 1 };
+  function filtered() { return state.filter === "vse" ? DATA.photos.filter(function (p) { return !NOT_IN_ALL[p.cat]; }) : DATA.photos.filter(function (p) { return p.cat === state.filter; }); }
   function renderFilters() {
     var c = counts(), f = $("filters");
-    if (state.filter === "vse") state.filter = firstCat();
-    var defs = [].concat(
+    if (state.filter !== "vse" && !c[state.filter]) state.filter = "vse";
+    var defs = [{ id: "vse", label: L("Vše", "All") }].concat(
       DATA.categories.filter(function (x) { return c[x.id]; }).map(function (x) { return { id: x.id, label: x.label, n: c[x.id] }; }));
     f.hidden = !DATA.photos.length || state.view === "list";
     if ($("viewtog")) $("viewtog").hidden = !DATA.photos.length;
@@ -161,6 +161,63 @@
       b.addEventListener("mouseleave", function () { v.pause(); b.classList.remove("playing"); try { v.currentTime = 0.1; } catch (e) {} });
     });
   }
+  /* ---------- Výstava: fotky jedna po druhé, celé, s popiskem ---------- */
+  function two(n) { return (n < 9 ? "0" : "") + (n + 1); }
+  function kind(p) { var w = p.tw || p.w, h = p.th || p.h; return w > h * 1.15 ? "L" : h > w * 1.15 ? "P" : "S"; }
+  function ctxOf(p) { return [p.d, p.y].filter(Boolean).join(" · "); }
+  function expoHTML(vis, total) {
+    var alt = 0, POS = ["", "r", "c"];
+    var figs = vis.map(function (p, i) {
+      var k = kind(p), pos = k === "L" ? "" : POS[alt++ % 3], cx = ctxOf(p);
+      var sizes = k === "L" ? "(max-width:900px) 100vw, 80vw" : "(max-width:900px) 86vw, 46vw";
+      return '<figure class="x ' + k + (pos ? " " + pos : "") + '" data-k="' + i + '" style="--r:' + ((p.tw || p.w) / (p.th || p.h)).toFixed(4) + '">' +
+        '<button type="button" class="j" data-open="' + i + '" style="aspect-ratio:' + (p.tw || p.w) + " / " + (p.th || p.h) + '" aria-label="' + L("Otevřít: ", "Open: ") + esc(titleOf(p)) + '">' + media(p, sizes) + "</button>" +
+        '<figcaption><span class="x-t"><b>' + esc(titleOf(p)) + "</b>" + (cx ? "<i>" + esc(cx) + "</i>" : "") + '</span><span class="x-n">' + two(i) + " / " + two(total - 1) + "</span></figcaption></figure>";
+    }).join("");
+    var p0 = vis[0] || {};
+    return '<div class="xpo-bar" aria-hidden="true"><span id="xBarN">01 / ' + two(total - 1) + '</span><button type="button" class="xpo-ov" data-ov>' + L("Přehled všech", "Overview") + "</button></div>" +
+      '<div class="xpo"><aside class="xpo-side" aria-hidden="true"><div><div class="xs-n"><b id="xsN">01</b>' + L("z ", "of ") + two(total - 1) + '</div><div class="xs-t" id="xsT">' + esc(titleOf(p0)) + '</div><div class="xs-c" id="xsC">' + esc(ctxOf(p0)) + '</div>' +
+      '<div class="xs-tk" id="xsTk">' + vis.map(function (_, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("") + '</div></div><button type="button" class="xpo-ov" data-ov>' + L("Přehled všech ", "Overview of all ") + total + " →</button></aside>" +
+      '<div class="xpo-flow">' + figs + "</div></div>";
+  }
+  var xio = null, xin = null;
+  function wireExpo(g, vis) {
+    if (xio) xio.disconnect(); if (xin) xin.disconnect();
+    if (!("IntersectionObserver" in window)) return;
+    var figs = g.querySelectorAll(".x");
+    if (!NOMOTION()) {
+      g.classList.add("anim");
+      xin = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); xin.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+      Array.prototype.forEach.call(figs, function (f) { xin.observe(f); });
+    }
+    xio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) expoSide(+e.target.dataset.k, vis); }); }, { rootMargin: "-45% 0px -45% 0px" });
+    Array.prototype.forEach.call(figs, function (f) { xio.observe(f); });
+  }
+  function expoSide(k, vis) {
+    var p = vis[k]; if (!p) return; var tot = items().length;
+    if ($("xsN")) { $("xsN").textContent = two(k); $("xsT").textContent = titleOf(p); $("xsC").textContent = ctxOf(p);
+      Array.prototype.forEach.call($("xsTk").children, function (t, i) { t.classList.toggle("on", i === k); }); }
+    if ($("xBarN")) $("xBarN").textContent = two(k) + " / " + two(tot - 1);
+  }
+  /* Přehled všech: malé náhledy v plném poměru, kliknutím skok na fotku. */
+  function overview() {
+    var ov = $("xov");
+    if (!ov) {
+      ov = document.createElement("div"); ov.id = "xov"; ov.className = "xov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+      ov.innerHTML = '<div class="xov-h"><b id="xovT"></b><button type="button" class="link-btn" id="xovX">' + L("Zavřít", "Close") + '</button></div><div class="xov-g" id="xovG"></div>';
+      document.body.appendChild(ov);
+      $("xovX").onclick = closeOv;
+      $("xovG").addEventListener("click", function (e) { var b = e.target.closest("[data-j]"); if (!b) return; var j = +b.dataset.j; closeOv();
+        if (j >= state.shown) { state.shown = Math.ceil((j + 1) / PAGE) * PAGE; renderGrid(); nbsp($("grid")); }
+        var f = $("grid").querySelector('.x[data-k="' + j + '"]'); if (f) { f.classList.add("in"); window.scrollTo({ top: f.getBoundingClientRect().top + window.pageYOffset - (MQ.matches ? 110 : 120), behavior: "auto" }); } });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && ov.classList.contains("open")) closeOv(); });
+    }
+    var l = items(), lab = state.filter === "vse" ? L("Vše", "All") : catOf({ cat: state.filter }).label;
+    $("xovT").textContent = lab + " · " + l.length;
+    $("xovG").innerHTML = l.map(function (p, i) { return '<button type="button" data-j="' + i + '" aria-label="' + esc(titleOf(p)) + '">' + (p.thumb ? '<img src="' + p.thumb + '" alt="" width="' + p.tw + '" height="' + p.th + '" loading="lazy">' : '<span class="vid-ph"></span>') + "<span>" + two(i) + "</span></button>"; }).join("");
+    state.lastFocus = document.activeElement; ov.classList.add("open"); document.body.style.overflow = "hidden"; $("xovX").focus();
+  }
+  function closeOv() { var ov = $("xov"); if (!ov) return; ov.classList.remove("open"); document.body.style.overflow = ""; if (state.lastFocus && state.lastFocus.focus) state.lastFocus.focus({ preventScroll: true }); }
   function renderGrid() {
     var g = $("grid"), m = $("more");
     if (!DATA.photos.length) { g.className = ""; g.innerHTML = '<div class="empty">' + L("Galerie se právě připravuje. Ukázky práce rád pošlu e-mailem.", "The gallery is being prepared. I am happy to send samples by e-mail.") + '</div>'; m.innerHTML = ""; return; }
@@ -173,9 +230,8 @@
       return;
     }
     var list = items(), vis = list.slice(0, state.shown);
-    g.className = "grid6"; g.innerHTML = vis.map(gridTile).join(""); wireVideos(g);
-    if (!NOMOTION()) { g.classList.remove("reveal"); void g.offsetWidth; g.classList.add("reveal"); }
-    m.innerHTML = vis.length < list.length ? '<button type="button" class="link-btn" id="moreBtn">' + L("Načíst další práce ↓", "Load more work ↓") + '</button>' : "";
+    g.className = "xpo-wrap"; g.innerHTML = expoHTML(vis, list.length); wireVideos(g); wireExpo(g, vis);
+    m.innerHTML = vis.length < list.length ? '<button type="button" class="xpo-more" id="moreBtn">' + L("Další fotky", "More photos") + " <span>(" + (list.length - vis.length) + ")</span></button>" : "";
     var mb = $("moreBtn"); if (mb) mb.onclick = function () { state.shown += PAGE; renderGrid(); nbsp($("grid")); };
   }
   function syncView() { if (!$("viewtog")) return; Array.prototype.forEach.call($("viewtog").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === state.view)); }); }
@@ -184,9 +240,12 @@
   $("grid").addEventListener("click", function (e) {
     var cr = e.target.closest("[data-cat]");
     if (cr) { state.filter = cr.dataset.cat; state.view = "grid"; state.shown = PAGE; syncView(); renderFilters(); renderGrid(); $("portfolio").scrollIntoView(); return; }
+    if (e.target.closest("[data-ov]")) { overview(); return; }
     var o = e.target.closest("[data-open]"); if (!o) return;
     var l = items(), k = +o.dataset.open;
-    if (MQ.matches && !l[k].vid) openFeed(l, k); else { openFrom(l, k); zoomIn(o, l[k]); }
+    /* Na mobilu je fotka už přes celou šířku: otevírá se jen video nebo projekt. */
+    if (MQ.matches && !l[k].vid && !l[k].proj) return;
+    openFrom(l, k); if (!MQ.matches) zoomIn(o, l[k]);
   });
   if (MQ.addEventListener) MQ.addEventListener("change", function () { if (state.view === "grid") renderGrid(); });
 
